@@ -127,7 +127,8 @@ function SettingsInner() {
 
 /** Waits until the saved state has loaded, so the form starts from the learner's real values. */
 export function Settings() {
-  const { ready, user } = useStore();
-  if (!ready) return <div className="page"><div className="skeleton" style={{ height: 300 }} /></div>;
+  const { ready, user, cloudLoaded } = useStore();
+  // Wait for the account's saved data, so edits made now are not overwritten when it arrives.
+  if (!ready || (user && !cloudLoaded)) return <div className="page"><div className="skeleton" style={{ height: 300 }} /></div>;
   return <SettingsInner key={user?.id || 'local'} />;
 }

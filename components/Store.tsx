@@ -18,6 +18,8 @@ export interface Toast {
 
 interface Ctx {
   ready: boolean;
+  /** False while a signed-in account's saved progress is still being fetched and merged. */
+  cloudLoaded: boolean;
   state: State;
   user: { id: string; email?: string; avatar?: string } | null;
   cloud: boolean;
@@ -57,6 +59,7 @@ function readLocal(): State {
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [cloudLoaded, setCloudLoaded] = useState(true);
   const [state, setState] = useState<State>(emptyState);
   const [user, setUser] = useState<Ctx['user']>(null);
   const [sync, setSync] = useState<SyncStatus>('local');
@@ -92,11 +95,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setUser(null);
         setSync('local');
         loadedFor.current = null;
+        setCloudLoaded(true);
         return;
       }
       setUser({ id: u.id, email: u.email, avatar: u.user_metadata?.avatar_url });
       if (loadedFor.current === u.id) return;
       loadedFor.current = u.id;
+      setCloudLoaded(false);
       try {
         setSync('saving');
         const remote = await loadCloud(u.id);
@@ -110,6 +115,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       } catch (e) {
         console.error(e);
         setSync('error');
+      } finally {
+        setCloudLoaded(true);
       }
     };
     sb.auth.getSession().then(({ data }) => apply(data.session));
@@ -191,6 +198,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const st = streaks(state.activity);
     return {
       ready,
+      cloudLoaded,
       state,
       user,
       cloud: cloudEnabled,
@@ -207,7 +215,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       replaceState: (s: State) => setState(s),
       toast,
     };
-  }, [ready, state, user, sync, toasts, markDone, toggle, setProfile, toast]);
+  }, [ready, cloudLoaded, state, user, sync, toasts, markDone, toggle, setProfile, toast]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
