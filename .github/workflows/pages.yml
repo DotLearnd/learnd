@@ -26,7 +26,7 @@ jobs:
       - run: npm ci
       - run: npm test
       # Where the site lives decides its base path:
-      #   repo named <owner>.github.io (e.g. learnd/learnd.github.io) -> served from the root, ""
+      #   repo named <owner>.github.io (e.g. Dotlearnd/dotlearnd.github.io) -> served from the root, ""
       #   any other repo name (e.g. sachindots/learnd)               -> served from /<repo name>
       # A repository variable PAGES_BASE_PATH overrides this ("/" means the root).
       - name: Work out the base path

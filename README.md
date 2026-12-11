@@ -65,7 +65,7 @@ Every table has row-level security: people can only write their own rows, privat
 - **Google**: in Google Cloud Console create an OAuth client of type *Web application* and add `https://YOUR-PROJECT.supabase.co/auth/v1/callback` as an authorised redirect URI. Paste the client ID and secret into **Authentication → Providers → Google**.
 - **GitHub**: in GitHub **Settings → Developer settings → OAuth Apps → New OAuth App**, use the same callback address. Paste the client ID and secret into **Authentication → Providers → GitHub**.
 
-**5. Set the redirect URLs.** In **Authentication → URL Configuration** set **Site URL** to your live address `https://learnd.github.io/` and add these **Redirect URLs**: `https://learnd.github.io/**` and `http://localhost:3000/**`. (Before the move described in step 11 the address is `https://sachindots.github.io/learnd/`; add that too while you still use it.) Without this, Google, GitHub and email sign-in send people back to the wrong address.
+**5. Set the redirect URLs.** In **Authentication → URL Configuration** set **Site URL** to your live address `https://dotlearnd.github.io/` and add these **Redirect URLs**: `https://dotlearnd.github.io/**` and `http://localhost:3000/**`. (Before the move described in step 11 the address is `https://sachindots.github.io/learnd/`; add that too while you still use it.) Without this, Google, GitHub and email sign-in send people back to the wrong address.
 
 **6. Make yourself the admin.** Sign in to the site once, then in **SQL Editor** run (with your own email):
 
@@ -86,7 +86,7 @@ supabase secrets set CRON_SECRET=make-up-a-long-random-string \
   VAPID_PUBLIC_KEY=your-public-key VAPID_PRIVATE_KEY=your-private-key \
   VAPID_SUBJECT=mailto:you@example.com \
   RESEND_API_KEY=your-resend-key REMINDER_FROM="LearnD <reminders@yourdomain.com>" \
-  SITE_URL=https://learnd.github.io
+  SITE_URL=https://dotlearnd.github.io
 supabase functions deploy reminders --no-verify-jwt
 ```
 
@@ -97,10 +97,10 @@ You can also set the secrets in the dashboard under **Edge Functions → Secrets
 **10. Run the reminders every hour.** In **SQL Editor** paste the block at the bottom of [`supabase/functions/reminders/index.ts`](supabase/functions/reminders/index.ts), replace `PASTE-THE-SAME-CRON_SECRET` with your `CRON_SECRET` and `YOUR-PROJECT` with your project ref, and run it. It turns on `pg_cron` and `pg_net`, stores the secret in Vault and schedules the call at minute 0 of every hour. Each learner gets their reminder at the hour they chose in Settings, in their own time zone, only if they have not studied yet that day; on Sundays they get the weekly summary instead if they turned it on.
 
 **11. It is online with GitHub Pages (free).** The workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds the site and publishes it on every push to `main`. Pages must be set to **Settings → Pages → Source: GitHub Actions**. The repo's name decides the address and the workflow adapts by itself:
-- a repo named `learnd.github.io` inside a GitHub organization (or account) called `learnd` is served at the root, `https://learnd.github.io/`;
+- a repo named `dotlearnd.github.io` inside the GitHub organization `Dotlearnd` is served at the root, `https://dotlearnd.github.io/`;
 - any other repo, like `sachindots/learnd`, is served from a sub-folder, `https://sachindots.github.io/learnd/`.
 
-To move to `learnd.github.io`: create a free GitHub organization named `learnd` (your profile picture → **Your organizations → New organization → Free**), then in this repo open **Settings → General → Danger Zone → Transfer**, transfer it to `learnd` and rename it to `learnd.github.io` (**Settings → General → Repository name**). GitHub redirects the old repo address to the new one. After the move, set **Settings → Pages → Source: GitHub Actions** again in the new repo, re-connect the Supabase GitHub integration to the new repo, update the Supabase redirect URLs (step 5) and run the workflow. A repository variable `PAGES_BASE_PATH` overrides the automatic choice (`/` for the root).
+To move to `dotlearnd.github.io`: in this repo open **Settings → General → Danger Zone → Transfer**, transfer it to the `Dotlearnd` organization, rename it to `dotlearnd.github.io` and make it public (**Settings → General → Repository name**). GitHub redirects the old repo address to the new one. After the move, set **Settings → Pages → Source: GitHub Actions** again in the new repo, re-connect the Supabase GitHub integration to the new repo, update the Supabase redirect URLs (step 5) and run the workflow. A repository variable `PAGES_BASE_PATH` overrides the automatic choice (`/` for the root).
 
 For phone notifications, add the VAPID public key from step 7 as a repository variable named `NEXT_PUBLIC_VAPID_PUBLIC_KEY` and run the workflow again from the **Actions** tab. Never put the VAPID private key, the Resend key or the service role key in the repo, in variables or in chat; they go only into Supabase's **Edge Functions → Secrets**.
 
