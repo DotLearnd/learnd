@@ -4,9 +4,9 @@
 // It must give the same numbers as points() in lib/progress.ts.
 import { ALL_ITEMS, ARTICLES, POINTS, keyFor, pointsForItem } from './dsa';
 import { MODULE_CONTENT, moduleKey } from './modules';
-import { PLACEMENT } from './placement';
+import { PY_EXERCISES, pointsForPyKey } from './py-exercises';
 
-export type ItemKind = 'article' | 'concept' | 'problem' | 'quiz' | 'placement';
+export type ItemKind = 'article' | 'concept' | 'problem' | 'quiz' | 'placement' | 'python';
 
 export interface ItemPoints {
   key: string;
@@ -45,7 +45,9 @@ export function itemPoints(): ItemPoints[] {
         add({ key: moduleKey.article(m.id, a.slug), kind: 'article', points: POINTS.article, max: null });
         if (a.quiz > 0) add({ key: moduleKey.quiz(m.id, a.slug), kind: 'quiz', points: POINTS.quizCorrect, max: a.quiz });
       }
-  add({ key: 'placement', kind: 'placement', points: POINTS.placement, max: PLACEMENT.length });
+  // The placement quiz stores a score out of 100.
+  add({ key: 'placement', kind: 'placement', points: POINTS.placement, max: 100 });
+  for (const e of PY_EXERCISES) add({ key: `py:${e.id}`, kind: 'python', points: pointsForPyKey(`py:${e.id}`), max: null });
   for (const t of EXTRA_TEMPLATES) add(t);
   return [...rows.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
 }

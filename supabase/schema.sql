@@ -649,7 +649,7 @@ grant usage, select on all sequences in schema public to authenticated, service_
 
 create table if not exists public.item_points (
   item_key text primary key check (char_length(item_key) <= 120),
-  kind text not null check (kind in ('article', 'concept', 'problem', 'quiz', 'placement')),
+  kind text not null check (kind in ('article', 'concept', 'problem', 'quiz', 'placement', 'python')),
   -- Flat points, or for quizzes the points for each correct answer.
   points int not null check (points >= 0),
   -- Quizzes and the placement quiz: the number of questions, the most a score can be.
