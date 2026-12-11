@@ -92,7 +92,7 @@ test.describe('Accounts', () => {
     const row = await cloudProfile(a);
     expect(row, 'No profile row for the new account (sign-up trigger missing?)').toBeTruthy();
     expect(row).toMatchObject({ onboarded: true, display_name: NAME_A, handle: H().a, is_public: true });
-    expect(row.points, 'Points were not saved to the profile').toBe(10);
+    expect(row.points, 'The database did not count 10 points from the saved progress').toBe(10);
     await expect(page.getByRole('link', { name: 'Your account' }), 'Avatar link missing after sign-in').toBeVisible();
   });
 

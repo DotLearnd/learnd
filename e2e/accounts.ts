@@ -14,11 +14,13 @@ export const NAME_B = 'E2E Bravo';
 export const KEY_A = 'a:two-pointers';
 export const KEY_B = 'a:how-to-think-like-a-programmer';
 
-/** B: created through the API, public, 10 points from one read article and a 1-day streak. */
+/** B: created through the API, public, 10 points from one read article and a 1-day streak.
+ *  The database counts the points and streak from the progress and activity rows below. */
 export async function setupB(): Promise<SignedIn> {
   const b = await ensureUser(testUser('b'));
   const now = new Date().toISOString();
-  const up = await b.sb.from('profiles').update({ handle: handles().b, display_name: NAME_B, is_public: true, onboarded: true, roles: ['sde'], level: 'beginner', points: 10, streak: 1, longest_streak: 1, updated_at: now }).eq('id', b.id).select('id');
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  const up = await b.sb.from('profiles').update({ handle: handles().b, display_name: NAME_B, is_public: true, onboarded: true, roles: ['sde'], level: 'beginner', time_zone: timeZone, updated_at: now }).eq('id', b.id).select('id');
   if (up.error || !up.data?.length) throw new Error(`Setting up test account B's profile failed: ${up.error?.message || 'no profile row (the sign-up trigger did not create one)'}`);
   const p = await b.sb.from('progress').upsert({ user_id: b.id, item_key: KEY_B, done_at: now }, { onConflict: 'user_id,item_key' });
   if (p.error) throw new Error(`Saving B's progress failed: ${p.error.message}`);

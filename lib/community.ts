@@ -520,8 +520,18 @@ export async function profileVisibility(handle: string): Promise<'public' | 'pri
   return (data as 'public' | 'private' | 'missing') || 'missing';
 }
 
-export async function myRank(): Promise<{ rank: number | null; of: number }> {
+/** Your place on the leaderboard, and the points, streak and solved count the database counted for you. */
+export interface MyRank {
+  rank: number | null;
+  of: number;
+  points?: number | null;
+  streak?: number | null;
+  longest?: number | null;
+  solved?: number | null;
+}
+
+export async function myRank(): Promise<MyRank> {
   const { data, error } = await sb().rpc('my_rank');
   if (error) throw error;
-  return (data as { rank: number | null; of: number }) || { rank: null, of: 0 };
+  return (data as MyRank) || { rank: null, of: 0 };
 }

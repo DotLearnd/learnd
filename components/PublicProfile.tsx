@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useStore } from './Store';
 import { cloudEnabled, fetchPublicProfile } from '@/lib/supabase';
-import { profileVisibility } from '@/lib/community';
+import { myRank, profileVisibility } from '@/lib/community';
 import { badges as badgesOf, emptyState, streaks, points as pointsOf, counts, type State } from '@/lib/progress';
 import { ALL_ITEMS, LEVEL_LABEL, PROBLEMS } from '@/lib/dsa';
 import { ROLES, moduleInfo } from '@/lib/catalog';
@@ -12,7 +12,9 @@ import { MODULE_CONTENT, moduleProgress } from '@/lib/modules';
 import { Heatmap, Badges } from './ProgressBits';
 import { IShare } from './icons';
 
-type Remote = { name: string; handle: string; state: State; joined?: string };
+/** Points, streaks and solved problems as the database counted them (what the leaderboard shows). */
+type Stats = { points: number; streak: number; longest: number; solved: number };
+type Remote = { name: string; handle: string; state: State; joined?: string; stats?: Stats };
 
 function ShareButton({ handle, name }: { handle: string; name: string }) {
   const [msg, setMsg] = useState('');
@@ -34,9 +36,20 @@ function ShareButton({ handle, name }: { handle: string; name: string }) {
 
 export function PublicProfile() {
   const h = (useSearchParams().get('h') || '').toLowerCase();
-  const { state: mine, ready } = useStore();
+  const { state: mine, ready, user, sync } = useStore();
   const [remote, setRemote] = useState<Remote | null | 'missing' | 'private' | 'error'>(null);
+  const [myStats, setMyStats] = useState<Stats | undefined>(undefined);
   const isMe = ready && !!h && mine.profile.handle === h;
+
+  // Your own profile shows the numbers the database counted, once your latest work is saved.
+  useEffect(() => {
+    if (!isMe || !user || !cloudEnabled || sync === 'saving') return;
+    let live = true;
+    myRank()
+      .then(r => { if (live && r.points != null) setMyStats({ points: r.points, streak: r.streak ?? 0, longest: r.longest ?? 0, solved: r.solved ?? 0 }); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [isMe, user, sync]);
 
   useEffect(() => {
     if (!h || isMe || !cloudEnabled) return;
@@ -53,7 +66,8 @@ export function PublicProfile() {
       s.profile = { ...s.profile, name: r.profile.display_name || r.profile.handle, handle: r.profile.handle, roles: r.profile.roles || [], level: r.profile.level };
       for (const d of r.progress) s.done[d.item_key] = { at: d.done_at, ...(d.score != null ? { score: d.score, of: d.max_score } : {}) };
       for (const a of r.activity) s.activity[a.day] = a.count;
-      setRemote({ name: s.profile.name, handle: r.profile.handle, state: s, joined: r.profile.created_at });
+      const stats = { points: r.profile.points ?? 0, streak: r.profile.streak ?? 0, longest: r.profile.longest_streak ?? 0, solved: r.profile.solved ?? 0 };
+      setRemote({ name: s.profile.name, handle: r.profile.handle, state: s, joined: r.profile.created_at, stats });
     }).catch(() => { if (live) setRemote('error'); });
     return () => { live = false; };
   }, [h, isMe]);
@@ -61,7 +75,7 @@ export function PublicProfile() {
   if (!ready) return <div className="page"><div className="skeleton" style={{ height: 240 }} /></div>;
   if (!h) return <div className="page"><div className="empty">No profile named. Profiles live at /u/?h=handle.</div></div>;
 
-  const data: Remote | null = isMe ? { name: mine.profile.name || mine.profile.handle, handle: mine.profile.handle, state: mine } : remote && typeof remote === 'object' ? remote : null;
+  const data: Remote | null = isMe ? { name: mine.profile.name || mine.profile.handle, handle: mine.profile.handle, state: mine, stats: user ? myStats : undefined } : remote && typeof remote === 'object' ? remote : null;
   if (!data) {
     if (!cloudEnabled) return <div className="page"><div className="empty">Public profiles need LearnD&apos;s online database, which isn&apos;t connected on this copy of the site.</div></div>;
     if (remote === 'private') return (
@@ -77,8 +91,12 @@ export function PublicProfile() {
   }
 
   const s = data.state;
-  const st = streaks(s.activity);
+  // Counted by the database when there is a copy there (like the leaderboard); else worked out here.
+  const local = streaks(s.activity);
+  const st = data.stats ? { current: data.stats.streak, longest: data.stats.longest } : local;
+  const totalPoints = data.stats ? data.stats.points : pointsOf(s);
   const c = counts(s);
+  const solved = data.stats ? data.stats.solved : c.problems;
   const all = badgesOf(s);
   const earned = all.filter(b => b.earned).length;
   const roleNames = s.profile.roles.map(r => ROLES.find(x => x.id === r)?.name).filter(Boolean);
@@ -102,7 +120,7 @@ export function PublicProfile() {
       {isMe && !mine.profile.isPublic && <div className="callout small section">This is your profile. It&apos;s private right now, so only you can see it. Turn it public in <Link href="/settings/">Settings</Link> to share it and appear on the leaderboard.</div>}
 
       <div className="grid four section">
-        <div className="card kpi"><span className="label">Points</span><span className="big-number">{pointsOf(s)}</span></div>
+        <div className="card kpi"><span className="label">Points</span><span className="big-number">{totalPoints}</span></div>
         <div className="card kpi"><span className="label">Current streak</span><span className="big-number">{st.current}</span><span className="small muted">{st.current === 1 ? 'day' : 'days'}</span></div>
         <div className="card kpi"><span className="label">Longest streak</span><span className="big-number">{st.longest}</span><span className="small muted">{daysActive} active {daysActive === 1 ? 'day' : 'days'}</span></div>
         <div className="card kpi"><span className="label">Badges</span><span className="big-number">{earned}</span><span className="small muted">of {all.length}</span></div>
@@ -113,7 +131,7 @@ export function PublicProfile() {
       <div className="card section">
         <div className="row between wrap" style={{ marginBottom: 10 }}>
           <h3 style={{ margin: 0 }}>Modules</h3>
-          <span className="small muted">{c.articles} articles read · {c.quizzes} quizzes · {c.problems} of {PROBLEMS.length} problems solved</span>
+          <span className="small muted">{c.articles} articles read · {c.quizzes} quizzes · {solved} of {PROBLEMS.length} problems solved</span>
         </div>
         <div className="grid two">
           <div>
