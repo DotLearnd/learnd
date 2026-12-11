@@ -22,10 +22,11 @@ Tests that are expected to fail today because of a known bug are marked **(bug)*
 |---|---|---|---|---|
 | PUB-01 | Landing page | Open `/` as a new visitor | Pitch heading, "Get started" and second call to action, no console errors. Also on a phone. | yes (public) |
 | PUB-02 | Landing visualizer | On `/`, press Next / Previous on the demo | Step counter moves forward and back | yes (public) |
-| PUB-03 | Sidebar links | Click each sidebar link (Home, Search, Learn, DSA path, Practice, Python, Companies, Mock interview, Resume, Planner, Progress, Leaderboard, Settings) | Each opens its page with a heading, the link is marked current | yes (public, 13 tests) |
+| PUB-03 | Rail links | Click each icon rail link (Home, Learn, DSA, Practice, Python, Companies, Mock, Resume, Planner, Progress, Ranks, Settings) | Each opens its page with a heading, the link is marked current | yes (public, 12 tests) |
+| PUB-03b | Top bar search | Click the top bar search, then press Ctrl K on another page | Both open `/search/` | yes (public) |
 | PUB-04 | 404 | Open `/no-such-page-e2e/` | HTTP 404, "Page not found" and "Go home" link that works | yes (public) |
 | PUB-05 | Theme | Press the theme button, reload | Light theme applied and kept after reload | yes (public) |
-| PUB-06 | Sign-in link | As a visitor, look at the sidebar foot | "Sign in to sync" links to `/signin/` | yes (public) |
+| PUB-06 | Sign-in link | As a visitor, look at the top bar | "Sign in to sync" links to `/signin/` | yes (public) |
 | CON-01 | Console health | Open 23 main pages (including `/code/`, the playground and an exercise) | HTTP 200, page renders, no uncaught errors and no React hydration errors (third-party noise ignored) | yes (public, 23 tests) |
 | CON-02 | Dashboard health | Open `/` after setup | Dashboard renders without errors | yes (public) |
 
@@ -191,7 +192,7 @@ These load Pyodide (about 10 MB) from cdn.jsdelivr.net on the first run, so they
 
 | ID | Flow | Steps | Expected | Auto |
 |---|---|---|---|---|
-| MOB-01 | Menu | Pixel 7: open menu, tap a link | Menu opens, navigates, closes | yes (mobile) |
+| MOB-01 | Bottom tabs and More | Pixel 7: tap the Learn tab, then More and a link, then More and outside | Tabs navigate and mark the current one; More opens the full menu, which closes after a tap or a tap outside | yes (mobile) |
 | MOB-02 | Article | Open a DSA article | No sideways scroll; code and quiz fit | yes (mobile) |
 | MOB-03 | Diagram | Module article with a diagram | Fits the screen | yes (mobile) |
 | MOB-04 | Dashboard / planner | Open both | Usable, no overflow | yes (mobile) |

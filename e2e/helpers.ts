@@ -332,7 +332,7 @@ export async function uiSignIn(page: Page, user: TestUser) {
   await expect(page.getByText(/You.re signed in as/), `Signing in as ${user.email} through the sign-in page did not work`).toBeVisible({ timeout: 20_000 });
 }
 
-/** Waits for the app's cloud sync to settle (the sidebar says "Synced to your account"). */
+/** Waits for the app's cloud sync to settle (the hidden sync status says "Synced to your account"). */
 export async function waitForSync(page: Page) {
-  await expect(page.locator('.sidebar-foot'), 'The app never finished saving to the account (sidebar still says Saving or shows an error)').toContainText('Synced to your account', { timeout: 20_000 });
+  await expect(page.locator('.sync-status'), 'The app never finished saving to the account (status still says Saving or shows an error)').toContainText('Synced to your account', { timeout: 20_000 });
 }

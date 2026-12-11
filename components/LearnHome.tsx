@@ -5,8 +5,9 @@ import { useRouter } from 'next/navigation';
 import { useStore } from './Store';
 import { MODULES, ROLES, modulesFor, roadmapFor, type Module } from '@/lib/catalog';
 import { ARTICLES, STEPS } from '@/lib/dsa';
-import { moduleArticles, moduleProgress, startArticle } from '@/lib/modules';
-import { stepProgress, type State } from '@/lib/progress';
+import { moduleArticles, moduleNeighbours, moduleProgress, parseModuleKey, startArticle } from '@/lib/modules';
+import { addDays, dayKey, stepProgress, type State } from '@/lib/progress';
+import { moduleInfo } from '@/lib/catalog';
 
 /** Articles, and done/total (DSA counts path items, other modules count articles read). */
 function stats(state: State, m: Module) {
@@ -44,12 +45,14 @@ export function LearnHome() {
   const mineIds = new Set(ready && state.profile.onboarded ? modulesFor(state.profile.roles, state.profile.extraModules).map(m => m.id) : []);
   const live = MODULES.filter(m => m.status === 'live');
   return (
-    <div className="page">
+    <div className="page wide">
+      <div className="learn-split">
+      <div className="learn-head">
       <h1 style={{ marginBottom: 4 }}>Learn</h1>
       <p className="muted" style={{ margin: 0 }}>Every subject is written once and shared by the roles that need it. {live.length} of {MODULES.length} subjects are live. Pick a role to see its roadmap.</p>
-      <Link href="/search/" className="search-link" style={{ margin: '16px 0 4px' }} aria-label="Search every article and company guide">
-        <span className="gold">$</span> search articles, subjects and companies…<kbd>/</kbd>
-      </Link>
+      </div>
+      <SidePanel />
+      <div className="learn-body">
       <div className="chip-select" style={{ margin: '16px 0 22px' }}>
         <button aria-pressed={chosen === null} onClick={() => setRole('')}>All subjects</button>
         {ROLES.map(r => <button key={r.id} aria-pressed={chosen === r.id} onClick={() => setRole(r.id)}>{r.name}</button>)}
@@ -83,7 +86,69 @@ export function LearnHome() {
             : <div key={m.id} className="card module-card" style={{ opacity: 0.75 }}>{body}</div>;
         })}
       </div>
+      </div>
+      </div>
     </div>
+  );
+}
+
+/** Where to pick up reading: the article after the one read most recently. */
+function nextUp(state: State): { title: string; where: string; href: string; pct: number } | null {
+  let last: { key: string; at: string } | null = null;
+  for (const [key, v] of Object.entries(state.done)) {
+    if (!key.startsWith('a:')) continue;
+    if (!last || v.at > last.at) last = { key, at: v.at };
+  }
+  if (!last) return null;
+  const mod = parseModuleKey(last.key);
+  if (mod) {
+    const list = moduleArticles(mod.module);
+    const { next } = moduleNeighbours(mod.module, mod.slug);
+    const n = next || list.find(a => !state.done[`a:${mod.module}/${a.slug}`]);
+    if (!n) return null;
+    const i = list.findIndex(a => a.slug === n.slug);
+    return { title: n.title, where: `${moduleInfo(mod.module).name}, article ${i + 1} of ${list.length}`, href: `/learn/${mod.module}/${n.slug}/`, pct: Math.round((i / list.length) * 100) };
+  }
+  const slug = last.key.slice(2);
+  const i = ARTICLES.findIndex(a => a.slug === slug);
+  const n = (i >= 0 ? ARTICLES.slice(i + 1) : ARTICLES).find(a => !state.done[`a:${a.slug}`]) || ARTICLES.find(a => !state.done[`a:${a.slug}`]);
+  if (!n) return null;
+  const at = ARTICLES.indexOf(n);
+  return { title: n.title, where: `DSA, article ${at + 1} of ${ARTICLES.length}`, href: `/learn/dsa/${n.slug}/`, pct: Math.round((at / ARTICLES.length) * 100) };
+}
+
+function SidePanel() {
+  const { ready, state, points, streak } = useStore();
+  if (!ready) return <aside className="learn-side" aria-label="Your reading" />;
+  const up = nextUp(state);
+  const today = dayKey();
+  let week = 0;
+  for (let k = 0; k < 7; k++) week += state.activity[addDays(today, -k)] || 0;
+  return (
+    <aside className="learn-side" aria-label="Your reading">
+      <div className="card">
+        <div className="side-label">{up ? 'Continue' : 'Start here'}</div>
+        {up ? (
+          <Link href={up.href} className="side-next">
+            <strong>{up.title}</strong>
+            <span className="small faint">{up.where}</span>
+            <span className="bar thin" style={{ display: 'block', marginTop: 10 }}><span style={{ width: `${up.pct}%` }} /></span>
+          </Link>
+        ) : (
+          <Link href="/learn/dsa/" className="side-next">
+            <strong>Data structures and algorithms</strong>
+            <span className="small faint">The most asked subject, from Big-O up</span>
+          </Link>
+        )}
+      </div>
+      <div className="card side-week">
+        <div className="side-label">This week</div>
+        <div className="side-row"><span>Things done</span><b className="tnum">{week}</b></div>
+        <div className="side-row"><span>Day streak</span><b className="tnum">{streak}</b></div>
+        <div className="side-row"><span>Points</span><b className="tnum">{points}</b></div>
+        <Link href="/progress/" className="small">See all progress →</Link>
+      </div>
+    </aside>
   );
 }
 

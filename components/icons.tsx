@@ -40,23 +40,17 @@ export const ITrash = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><path d=
 export const IMessage = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><path d="M4 5h16v11H9l-5 4z" /></svg>;
 export const IClock = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>;
 export const ISend = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" /></svg>;
+export const IMore = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><circle cx="5" cy="12" r="1.4" /><circle cx="12" cy="12" r="1.4" /><circle cx="19" cy="12" r="1.4" /></svg>;
 export const ITerminal = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><rect x="2.5" y="4" width="19" height="16" rx="2.5" /><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17" /></svg>;
 export const IPrinter = (p: SVGProps<SVGSVGElement>) => <svg {...base(p)}><path d="M6 9V3h12v6M6 18H4a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 4 9h16a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 20 18h-2" /><path d="M6 14h12v7H6z" /></svg>;
 
 export function Logo({ size = 30 }: { size?: number }) {
-  // A gold "L" whose foot curves into a "D": LearnD.
+  // LearnD's mark: steps going up, one at a time, ending in a dot.
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <defs>
-        <linearGradient id="lg-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#8fe0d2" />
-          <stop offset="1" stopColor="#2f9e8c" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="15" fill="#10151a" />
-      <rect x="1" y="1" width="62" height="62" rx="14" fill="none" stroke="url(#lg-gold)" strokeOpacity="0.55" strokeWidth="2" />
-      <path d="M19 14v32h12c9.4 0 16-6.4 16-16 0-6.3-3-11.3-7.8-13.9" fill="none" stroke="url(#lg-gold)" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="40.5" cy="16.5" r="3.6" fill="url(#lg-gold)" />
+    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" className="logo">
+      <rect width="40" height="40" rx="11" fill="#4fb8a6" />
+      <path d="M10 29h6v-6h6v-6h6v-6" fill="none" stroke="#061210" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="28" cy="11" r="3" fill="#061210" />
     </svg>
   );
 }

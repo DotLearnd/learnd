@@ -3,17 +3,16 @@
 import { test, expect, go, at, seed, onboardedState, readState } from './helpers';
 
 const NAV: { label: string; path: string; h1: RegExp }[] = [
-  { label: 'Search', path: '/search/', h1: /^Search$/ },
   { label: 'Learn', path: '/learn/', h1: /^Learn$/ },
-  { label: 'DSA path', path: '/learn/dsa/', h1: /Data structures and algorithms/ },
+  { label: 'DSA', path: '/learn/dsa/', h1: /Data structures and algorithms/ },
   { label: 'Practice', path: '/practice/', h1: /^Practice$/ },
   { label: 'Python', path: '/code/', h1: /^Python$/ },
   { label: 'Companies', path: '/companies/', h1: /Company guides/ },
-  { label: 'Mock interview', path: '/mock/', h1: /Mock interview/ },
+  { label: 'Mock', path: '/mock/', h1: /Mock interview/ },
   { label: 'Resume', path: '/resume/', h1: /Resume builder/ },
   { label: 'Planner', path: '/planner/', h1: /^Planner$/ },
   { label: 'Progress', path: '/progress/', h1: /^Progress$/ },
-  { label: 'Leaderboard', path: '/leaderboard/', h1: /^Leaderboard$/ },
+  { label: 'Ranks', path: '/leaderboard/', h1: /^Leaderboard$/ },
   { label: 'Settings', path: '/settings/', h1: /^Settings$/ },
   { label: 'Home', path: '/', h1: /Prepare for your interview/ },
 ];
@@ -44,15 +43,26 @@ test.describe('Landing and navigation', () => {
   });
 
   for (const n of NAV) {
-    test(`PUB-03 sidebar link "${n.label}" opens ${n.path}`, async ({ page }) => {
+    test(`PUB-03 rail link "${n.label}" opens ${n.path}`, async ({ page }) => {
       await go(page, n.path === '/' ? '/learn/' : '/');
       const nav = page.getByRole('complementary', { name: 'Main' }).getByRole('navigation');
       await nav.getByRole('link', { name: n.label, exact: true }).click();
       await expect(page, `Sidebar "${n.label}" went to the wrong address`).toHaveURL(at(n.path));
       await expect(page.getByRole('heading', { level: 1, name: n.h1 }).first(), `${n.path} has no matching page heading`).toBeVisible();
-      await expect(nav.getByRole('link', { name: n.label, exact: true }), 'The current page is not highlighted in the sidebar').toHaveAttribute('aria-current', 'page');
+      await expect(nav.getByRole('link', { name: n.label, exact: true }), 'The current page is not highlighted in the rail').toHaveAttribute('aria-current', 'page');
     });
   }
+
+  test('PUB-03b top bar search opens search, and Ctrl K does too', async ({ page }) => {
+    await go(page, '/learn/');
+    await page.getByRole('banner').getByRole('link', { name: 'Search', exact: true }).click();
+    await expect(page).toHaveURL(at('/search/'));
+    await expect(page.getByRole('heading', { level: 1, name: /^Search$/ })).toBeVisible();
+    await go(page, '/practice/');
+    await page.getByRole('heading', { level: 1 }).first().click();
+    await page.keyboard.press('Control+k');
+    await expect(page, 'Ctrl K did not open search').toHaveURL(at('/search/'));
+  });
 
   test('PUB-04 unknown address shows the 404 page with a way home', async ({ page }) => {
     const res = await go(page, '/this-page-does-not-exist-e2e/');
@@ -73,10 +83,10 @@ test.describe('Landing and navigation', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
 
-  test('PUB-06 sign-in link in the sidebar for visitors', async ({ page }) => {
+  test('PUB-06 sign-in link in the top bar for visitors', async ({ page }) => {
     await go(page, '/');
     const cta = page.getByRole('link', { name: 'Sign in to sync' });
-    await expect(cta, 'Sidebar should offer "Sign in to sync" (Supabase is configured on the live site)').toBeVisible();
+    await expect(cta, 'The top bar should offer "Sign in to sync" (Supabase is configured on the live site)').toBeVisible();
     await cta.click();
     await expect(page).toHaveURL(at('/signin/'));
   });

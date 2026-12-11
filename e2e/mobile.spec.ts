@@ -2,24 +2,28 @@
 import { test, expect, go, at, seed, onboardedState } from './helpers';
 
 test.describe('Phone', () => {
-  test('MOB-01 menu opens, a link navigates and the menu closes @mobile', async ({ page }) => {
+  test('MOB-01 bottom tabs work and More opens and closes the full menu @mobile', async ({ page }) => {
     await go(page, '/');
-    const sidebar = page.getByRole('complementary', { name: 'Main' });
-    const menu = page.getByRole('button', { name: 'Open menu' });
-    await expect(menu, 'No menu button on a phone-sized screen').toBeVisible();
-    await expect(sidebar).not.toHaveClass(/\bopen\b/);
-    await menu.click();
-    await expect(sidebar, 'Menu did not open').toHaveClass(/\bopen\b/);
-    await expect(sidebar.getByRole('link', { name: 'Practice', exact: true })).toBeInViewport();
-    await sidebar.getByRole('link', { name: 'Learn', exact: true }).click();
+    const tabs = page.getByRole('navigation', { name: 'Quick links' });
+    await expect(tabs, 'No bottom tabs on a phone-sized screen').toBeVisible();
+    await tabs.getByRole('link', { name: 'Learn', exact: true }).click();
     await expect(page).toHaveURL(at('/learn/'));
     await expect(page.getByRole('heading', { level: 1, name: 'Learn' })).toBeVisible();
-    await expect(sidebar, 'Menu stayed open after navigating').not.toHaveClass(/\bopen\b/);
+    await expect(tabs.getByRole('link', { name: 'Learn', exact: true })).toHaveAttribute('aria-current', 'page');
+    const sheet = page.getByRole('complementary', { name: 'Main' });
+    const more = tabs.getByRole('button', { name: 'More' });
+    await expect(sheet).not.toHaveClass(/\bopen\b/);
+    await more.click();
+    await expect(sheet, 'More did not open the menu').toHaveClass(/\bopen\b/);
+    await expect(sheet.getByRole('link', { name: 'Companies', exact: true })).toBeInViewport();
+    await sheet.getByRole('link', { name: 'Companies', exact: true }).click();
+    await expect(page).toHaveURL(at('/companies/'));
+    await expect(sheet, 'Menu stayed open after navigating').not.toHaveClass(/\bopen\b/);
     // Tapping outside closes it too.
-    await menu.click();
-    await expect(sidebar).toHaveClass(/\bopen\b/);
-    await page.locator('.scrim').click({ position: { x: 380, y: 400 } });
-    await expect(sidebar).not.toHaveClass(/\bopen\b/);
+    await more.click();
+    await expect(sheet).toHaveClass(/\bopen\b/);
+    await page.locator('.scrim').click({ position: { x: 200, y: 60 } });
+    await expect(sheet).not.toHaveClass(/\bopen\b/);
   });
 
   test('MOB-02 an article is readable: no sideways scrolling, code and quiz fit @mobile', async ({ page }) => {
