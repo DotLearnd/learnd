@@ -8,6 +8,8 @@ import { modulesFor } from '@/lib/catalog';
 import { Heatmap } from './ProgressBits';
 import { Logo, IFlame, IStar, ICheck } from './icons';
 import { Visualizer } from './Visualizer';
+import { TerminalHero } from './TerminalHero';
+import { CountUp } from './Motion';
 
 export function Home() {
   const { ready, state } = useStore();
@@ -19,14 +21,16 @@ function Landing() {
   return (
     <div className="page">
       <section className="hero">
-        <div className="hero-glow" />
-        <div className="row" style={{ marginBottom: 18 }}><Logo size={44} /><span className="badge gold">Free. No ads. No paywall.</span></div>
-        <h1>Prepare for your interview, <em>one clear step</em> at a time.</h1>
-        <p className="lead">LearnD builds a plan around your role, your target companies and your interview date. Learn each pattern with step-by-step visuals, practise on LeetCode, and watch your streak grow.</p>
-        <div className="row wrap" style={{ marginTop: 22 }}>
-          <Link href="/start/" className="btn primary lg">Get started, it takes 3 minutes</Link>
-          <Link href="/learn/dsa/" className="btn lg">Browse the DSA path</Link>
+        <div className="hero-text">
+          <div className="row" style={{ marginBottom: 18 }}><Logo size={44} /><span className="badge gold">Free. No ads. No paywall.</span></div>
+          <h1>Prepare for your interview, <em>one clear step</em> at a time.<span className="caret big" aria-hidden="true" /></h1>
+          <p className="lead">LearnD builds a plan around your role, your target companies and your interview date. Learn each pattern with step-by-step visuals, practise on LeetCode, and watch your streak grow.</p>
+          <div className="row wrap" style={{ marginTop: 22 }}>
+            <Link href="/start/" className="btn primary lg">Get started, it takes 3 minutes</Link>
+            <Link href="/learn/dsa/" className="btn lg">Browse the DSA path</Link>
+          </div>
         </div>
+        <TerminalHero />
       </section>
       <section className="section grid three">
         {[
@@ -45,7 +49,7 @@ function Landing() {
         <Visualizer id="two-pointers" />
       </section>
       <section className="section card" style={{ textAlign: 'center' }}>
-        <h2>{STEPS.length} steps, {ARTICLES.length} articles, {PROBLEMS.length} problems</h2>
+        <h2><CountUp value={STEPS.length} /> steps, <CountUp value={ARTICLES.length} /> articles, <CountUp value={PROBLEMS.length} ms={1400} /> problems</h2>
         <p className="muted">DSA is live now. Databases, OS, networks, system design and 14 role paths are on the way.</p>
         <Link href="/start/" className="btn primary">Start my plan</Link>
       </section>
@@ -71,7 +75,7 @@ function Dashboard() {
     <div className="page">
       <div className="row between wrap" style={{ marginBottom: 22 }}>
         <div>
-          <h1 style={{ marginBottom: 4 }}>{greeting()}{p.name ? `, ${p.name.split(' ')[0]}` : ''}</h1>
+          <h1 style={{ marginBottom: 4 }}>{greeting()}{p.name ? `, ${p.name.split(' ')[0]}` : ''}<span className="caret" aria-hidden="true" /></h1>
           <p className="muted" style={{ margin: 0 }}>
             {daysLeft !== null && daysLeft >= 0 ? `${daysLeft} day${daysLeft === 1 ? '' : 's'} to your interview. ` : ''}
             {doneToday ? `You've done ${doneToday} thing${doneToday > 1 ? 's' : ''} today.` : streak ? 'Do one thing today to keep your streak going.' : 'Do one thing today to start a streak.'}
@@ -81,10 +85,10 @@ function Dashboard() {
       </div>
 
       <div className="grid four">
-        <div className="card kpi"><span className="label">Day streak</span><span className="big-number row" style={{ gap: 6 }}><IFlame width={26} style={{ color: 'var(--gold)' }} />{streak}</span><span className="small muted">Longest: {longest}</span></div>
-        <div className="card kpi"><span className="label">Points</span><span className="big-number row" style={{ gap: 6 }}><IStar width={26} style={{ color: 'var(--gold)' }} />{points}</span><Link href="/leaderboard/" className="small">See leaderboard</Link></div>
-        <div className="card kpi"><span className="label">Problems solved</span><span className="big-number">{c.problems}</span><span className="small muted">of {PROBLEMS.length}</span></div>
-        <div className="card kpi"><span className="label">Articles read</span><span className="big-number">{c.articles}</span><span className="small muted">of {ARTICLES.length}</span></div>
+        <div className="card kpi"><span className="label">Day streak</span><span className="big-number row" style={{ gap: 6 }}><IFlame width={26} className="flame-live" style={{ color: 'var(--gold)' }} /><CountUp value={streak} /></span><span className="small muted">Longest: {longest}</span></div>
+        <div className="card kpi"><span className="label">Points</span><span className="big-number row" style={{ gap: 6 }}><IStar width={26} className="star-live" style={{ color: 'var(--gold)' }} /><CountUp value={points} /></span><Link href="/leaderboard/" className="small">See leaderboard</Link></div>
+        <div className="card kpi"><span className="label">Problems solved</span><span className="big-number"><CountUp value={c.problems} /></span><span className="small muted">of {PROBLEMS.length}</span></div>
+        <div className="card kpi"><span className="label">Articles read</span><span className="big-number"><CountUp value={c.articles} /></span><span className="small muted">of {ARTICLES.length}</span></div>
       </div>
 
       <div className="grid two section">

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useStore } from './Store';
+import { Prompt, Reveal } from './Motion';
 import { IHome, IBook, IPath, ICode, ICalendar, IChart, ITrophy, ISettings, ISun, IMoon, IMenu, IFlame, IStar, Logo } from './icons';
 
 const NAV = [
@@ -24,7 +25,7 @@ export function useTheme() {
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('learnd:theme', next); } catch {}
     const meta = document.querySelector('meta[name="theme-color"]');
-    meta?.setAttribute('content', next === 'dark' ? '#0a0a0b' : '#faf8f3');
+    meta?.setAttribute('content', next === 'dark' ? '#050505' : '#f6f5f0');
     setTheme(next);
   };
   const toggle = () => set(theme === 'dark' ? 'light' : 'dark');
@@ -71,10 +72,11 @@ export function Shell({ children }: { children: ReactNode }) {
         <header className="topbar">
           <button className="icon-btn mobile-only" aria-label="Open menu" onClick={() => setOpen(true)}><IMenu /></button>
           <Link href="/" className="brand mobile-only" style={{ padding: 0 }}><Logo size={26} /></Link>
+          <Prompt />
           <div className="spacer" />
           {ready && state.profile.onboarded && (
             <>
-              <Link href="/progress/" className="stat-pill" title="Day streak" style={{ color: 'var(--text)' }}><IFlame width={16} className="flame" /> {streak}</Link>
+              <Link href="/progress/" className="stat-pill" title="Day streak" style={{ color: 'var(--text)' }}><IFlame width={16} className="flame flame-live" /> {streak}</Link>
               <Link href="/progress/" className="stat-pill" title="Points" style={{ color: 'var(--text)' }}><IStar width={16} className="flame" /> {points}</Link>
             </>
           )}
@@ -88,8 +90,9 @@ export function Shell({ children }: { children: ReactNode }) {
         {children}
       </div>
       <div className="toasts" aria-live="polite">
-        {toasts.map(t => <div key={t.id} className={`toast ${t.tone}`}>{t.text}</div>)}
+        {toasts.map(t => <div key={t.id} className={`toast ${t.tone}`}><span className="toast-p">&gt;</span> {t.text}</div>)}
       </div>
+      <Reveal />
     </div>
   );
 }

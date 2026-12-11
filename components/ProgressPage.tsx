@@ -4,6 +4,7 @@ import { useStore } from './Store';
 import { counts, stepProgress } from '@/lib/progress';
 import { ARTICLES, PROBLEMS, STEPS } from '@/lib/dsa';
 import { Heatmap, Badges } from './ProgressBits';
+import { CountUp } from './Motion';
 
 export function ProgressPage() {
   const { ready, state, points, streak, longest, badges } = useStore();
@@ -19,10 +20,10 @@ export function ProgressPage() {
         {state.profile.handle && state.profile.isPublic && <Link className="btn" href={`/u/?h=${state.profile.handle}`}>View my public profile</Link>}
       </div>
       <div className="grid four">
-        <div className="card kpi"><span className="label">Points</span><span className="big-number">{points}</span></div>
-        <div className="card kpi"><span className="label">Streak</span><span className="big-number">{streak}</span><span className="small muted">Longest {longest}</span></div>
-        <div className="card kpi"><span className="label">Problems</span><span className="big-number">{c.problems}</span><span className="small muted">of {PROBLEMS.length}</span></div>
-        <div className="card kpi"><span className="label">Quizzes passed</span><span className="big-number">{c.quizzes}</span><span className="small muted">of {ARTICLES.length}</span></div>
+        <div className="card kpi"><span className="label">Points</span><span className="big-number"><CountUp value={points} /></span></div>
+        <div className="card kpi"><span className="label">Streak</span><span className="big-number"><CountUp value={streak} /></span><span className="small muted">Longest {longest}</span></div>
+        <div className="card kpi"><span className="label">Problems</span><span className="big-number"><CountUp value={c.problems} /></span><span className="small muted">of {PROBLEMS.length}</span></div>
+        <div className="card kpi"><span className="label">Quizzes passed</span><span className="big-number"><CountUp value={c.quizzes} /></span><span className="small muted">of {ARTICLES.length}</span></div>
       </div>
       <div className="card section"><h3>Activity, last 26 weeks</h3><Heatmap activity={state.activity} /></div>
       <div className="grid two section">

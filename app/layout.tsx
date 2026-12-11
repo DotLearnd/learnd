@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
+import './terminal.css';
 import { StoreProvider } from '@/components/Store';
 import { Shell } from '@/components/Shell';
 import { ServiceWorker } from '@/components/ServiceWorker';
@@ -17,7 +20,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0a0a0b',
+  themeColor: '#050505',
 };
 
 // Applies the saved theme before the first paint, so there is no flash.

@@ -9,7 +9,7 @@ export function Heatmap({ activity, weeks = 26 }: { activity: Record<string, num
     <div>
       <div className="heatmap" role="img" aria-label={`Activity over the last ${weeks} weeks: ${active} active days`}>
         {cols.map((col, k) => (
-          <div className="col" key={k}>
+          <div className="col" key={k} style={{ ["--i" as string]: k }}>
             {col.map(d => <div key={d.day} className={`d ${level(d.n)} ${d.future ? 'future' : ''}`} title={`${d.day}: ${d.n} done`} />)}
           </div>
         ))}

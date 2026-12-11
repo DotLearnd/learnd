@@ -1,6 +1,6 @@
 # LearnD
 
-Free interview prep, built for people preparing on their own. Black and gold, no ads, no paywall.
+Free interview prep, built for people preparing on their own. A dark terminal look in black and gold, no ads, no paywall.
 
 ![Dashboard](docs/dashboard.png)
 

@@ -1,4 +1,5 @@
 'use client';
+import { confetti } from './Motion';
 // App-wide state: the learner's profile and progress. Always saved in this browser;
 // also synced to Supabase when the learner is signed in.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -145,7 +146,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     (before: State, after: State, gained?: number) => {
       if (gained) toast(`+${gained} points`, 'gold');
       const had = new Set(badgesOf(before).filter(b => b.earned).map(b => b.id));
-      for (const b of badgesOf(after)) if (b.earned && !had.has(b.id)) toast(`Badge earned: ${b.name}`, 'gold');
+      let earned = false;
+      for (const b of badgesOf(after)) if (b.earned && !had.has(b.id)) { toast(`Badge earned: ${b.name}`, 'gold'); earned = true; }
+      if (earned) confetti(110);
+      else if (gained) confetti(26);
     },
     [toast],
   );
