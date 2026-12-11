@@ -1,17 +1,30 @@
 'use client';
 // Bring-your-own-key AI for the mock interview and resume review.
 // The key is kept only in this browser's localStorage and is sent only to the provider the
-// learner picked (Anthropic, or an OpenAI-compatible endpoint). It never goes to Supabase or
-// to LearnD. Both providers are called straight from the browser with streaming.
+// learner picked (see lib/ai-providers.ts). It never goes to Supabase or to LearnD.
+// Every provider is called straight from the browser with streaming; there is no LearnD proxy.
 
-export type ProviderKind = 'anthropic' | 'openai';
+import { PROVIDERS, PROVIDER_IDS, chatUrl, providerInfo, type ProviderId, type ProviderInfo } from './ai-providers';
 
-export interface AiConfig {
-  provider: ProviderKind;
+export { PROVIDERS, providerInfo, type ProviderId, type ProviderInfo } from './ai-providers';
+
+/** What one provider was last set to, so switching back and forth keeps each key and model. */
+export interface ProviderSlot {
   apiKey: string;
   model: string;
-  /** OpenAI-compatible only, e.g. https://api.openai.com/v1 */
+  baseUrl?: string;
+}
+
+export interface AiConfig {
+  /** Storage format version. Configs saved before named providers had none. */
+  v: 2;
+  provider: ProviderId;
+  apiKey: string;
+  model: string;
+  /** Only used by the "custom" provider; named providers use their own fixed base URL. */
   baseUrl: string;
+  /** Keys and models of the providers not selected right now. */
+  saved: Partial<Record<ProviderId, ProviderSlot>>;
 }
 
 export interface ChatMessage {
@@ -21,30 +34,98 @@ export interface ChatMessage {
 
 const STORE = 'learnd:ai';
 
-export const ANTHROPIC_MODELS = [
-  { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 (recommended)' },
-  { id: 'claude-opus-5-5', label: 'Claude Opus 5.5 (most capable, costs more)' },
-  { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 (fastest, cheapest)' },
-];
-export const DEFAULT_ANTHROPIC_MODEL = 'claude-sonnet-5-5';
+export const ANTHROPIC_MODELS = providerInfo('anthropic')!.models;
+export const DEFAULT_ANTHROPIC_MODEL = providerInfo('anthropic')!.defaultModel;
 
-/** Base URLs of popular OpenAI-compatible APIs. The model name comes from the provider's docs. */
-export const OPENAI_PRESETS = [
-  { id: 'openai', label: 'OpenAI', baseUrl: 'https://api.openai.com/v1', keyHint: 'sk-…' },
-  { id: 'openrouter', label: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', keyHint: 'sk-or-…' },
-  { id: 'groq', label: 'Groq', baseUrl: 'https://api.groq.com/openai/v1', keyHint: 'gsk_…' },
-  { id: 'gemini', label: 'Google Gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', keyHint: 'AIza…' },
-  { id: 'custom', label: 'Other (any OpenAI-compatible API)', baseUrl: '', keyHint: '' },
-];
+export const emptyConfig = (): AiConfig => ({ v: 2, provider: 'anthropic', apiKey: '', model: DEFAULT_ANTHROPIC_MODEL, baseUrl: '', saved: {} });
 
-export const emptyConfig = (): AiConfig => ({ provider: 'anthropic', apiKey: '', model: DEFAULT_ANTHROPIC_MODEL, baseUrl: OPENAI_PRESETS[0].baseUrl });
+const str = (x: unknown) => (typeof x === 'string' ? x : '');
+const trimUrl = (u: string) => u.trim().replace(/\/+$/, '').toLowerCase();
+
+/** The named provider whose base URL matches, or 'custom'. */
+export function providerForBaseUrl(baseUrl: string): ProviderId {
+  const u = trimUrl(baseUrl);
+  if (!u) return 'custom';
+  return PROVIDERS.find(p => p.baseUrl && p.kind === 'openai' && trimUrl(p.baseUrl) === u)?.id ?? 'custom';
+}
+
+function cleanSlot(x: unknown): ProviderSlot | null {
+  if (!x || typeof x !== 'object') return null;
+  const o = x as Record<string, unknown>;
+  const slot: ProviderSlot = { apiKey: str(o.apiKey), model: str(o.model) };
+  if (typeof o.baseUrl === 'string') slot.baseUrl = o.baseUrl;
+  return slot;
+}
+
+/**
+ * Turns whatever was saved (this version, an older one, or junk) into a valid config.
+ * Older configs had provider 'anthropic' or 'openai' plus a base URL; 'openai' then meant
+ * "any OpenAI-compatible API", so it is matched to a named provider by its base URL.
+ */
+export function normalizeConfig(raw: unknown): AiConfig {
+  if (!raw || typeof raw !== 'object') return emptyConfig();
+  const o = raw as Record<string, unknown>;
+  const apiKey = str(o.apiKey);
+  const model = str(o.model);
+  const baseUrl = str(o.baseUrl);
+
+  if (o.v !== 2) {
+    if (o.provider === 'anthropic' || o.provider === undefined) {
+      return { ...emptyConfig(), apiKey, model: model || DEFAULT_ANTHROPIC_MODEL };
+    }
+    if (o.provider === 'openai') {
+      const id = providerForBaseUrl(baseUrl);
+      return { v: 2, provider: id, apiKey, model, baseUrl: id === 'custom' ? baseUrl.trim() : '', saved: {} };
+    }
+    return emptyConfig();
+  }
+
+  const p = providerInfo(str(o.provider));
+  // An unknown provider id: start over rather than send the key somewhere the learner did not pick.
+  if (!p) return emptyConfig();
+  const saved: AiConfig['saved'] = {};
+  if (o.saved && typeof o.saved === 'object') {
+    for (const [k, val] of Object.entries(o.saved as Record<string, unknown>)) {
+      const slot = cleanSlot(val);
+      if (slot && (PROVIDER_IDS as string[]).includes(k) && k !== p.id) saved[k as ProviderId] = slot;
+    }
+  }
+  return { v: 2, provider: p.id, apiKey, model, baseUrl: p.id === 'custom' ? baseUrl : '', saved };
+}
+
+/** Selects another provider, keeping the current key and model aside for when the learner comes back. */
+export function switchProvider(c: AiConfig, id: ProviderId): AiConfig {
+  if (id === c.provider) return c;
+  const p = providerInfo(id);
+  if (!p) return c;
+  const saved = { ...c.saved };
+  const here: ProviderSlot = { apiKey: c.apiKey, model: c.model };
+  if (c.provider === 'custom') here.baseUrl = c.baseUrl;
+  if (here.apiKey || here.model || here.baseUrl) saved[c.provider] = here;
+  const back = saved[id];
+  delete saved[id];
+  return {
+    v: 2,
+    provider: id,
+    apiKey: back?.apiKey ?? '',
+    model: back?.model || p.defaultModel,
+    baseUrl: id === 'custom' ? (back?.baseUrl ?? '') : '',
+    saved,
+  };
+}
+
+/** The base URL requests go to for this config. */
+export function baseUrlFor(c: AiConfig): string {
+  const p = providerInfo(c.provider);
+  if (!p) return '';
+  return (p.id === 'custom' ? c.baseUrl : p.baseUrl).trim().replace(/\/+$/, '');
+}
 
 export function loadAiConfig(): AiConfig {
   try {
     const raw = localStorage.getItem(STORE);
     if (!raw) return emptyConfig();
-    const c = JSON.parse(raw) as Partial<AiConfig>;
-    return { ...emptyConfig(), ...c };
+    return normalizeConfig(JSON.parse(raw));
   } catch {
     return emptyConfig();
   }
@@ -54,15 +135,30 @@ export function saveAiConfig(c: AiConfig) {
   try { localStorage.setItem(STORE, JSON.stringify(c)); } catch { /* storage blocked: the key lives only for this visit */ }
 }
 
+/** Removes every saved key and model, for all providers. */
 export function forgetAiConfig() {
   try { localStorage.removeItem(STORE); } catch {}
 }
 
+/** A provider whose keys this one looks like, when it is not the provider selected. */
+export function keyLooksLike(c: AiConfig): ProviderInfo | null {
+  const key = c.apiKey.trim();
+  if (!key || c.provider === 'custom') return null;
+  const match = PROVIDERS.filter(p => p.keyPrefix && key.startsWith(p.keyPrefix))
+    .sort((a, b) => b.keyPrefix!.length - a.keyPrefix!.length)[0];
+  return match && match.id !== c.provider ? match : null;
+}
+
 export function configProblem(c: AiConfig): string | null {
+  const p = providerInfo(c.provider);
+  if (!p) return 'Choose a provider.';
   if (!c.apiKey.trim()) return 'Paste your API key first.';
+  if (/\s/.test(c.apiKey.trim())) return 'The key has a space or line break in it. Paste just the key.';
+  const other = keyLooksLike(c);
+  if (other) return `This looks like a ${other.label} key. Choose ${other.label} above so the key goes to the right place.`;
   if (!c.model.trim()) return 'Choose or type a model name.';
-  if (c.provider === 'openai') {
-    if (!/^https:\/\/[^\s]+$/i.test(c.baseUrl.trim())) return 'The base URL must start with https://';
+  if (p.id === 'custom') {
+    if (!/^https:\/\/[^\s/]+\.[^\s]+$/i.test(c.baseUrl.trim())) return 'The base URL must be a full https:// address, like https://api.example.com/v1';
   }
   return null;
 }
@@ -90,7 +186,8 @@ export interface StreamOptions {
 export async function streamChat(o: StreamOptions): Promise<string> {
   const bad = configProblem(o.config);
   if (bad) throw new AiError(bad);
-  return o.config.provider === 'anthropic' ? streamAnthropic(o) : streamOpenAI(o);
+  const p = providerInfo(o.config.provider)!;
+  return p.kind === 'anthropic' ? streamAnthropic(o, p) : streamOpenAI(o, p);
 }
 
 /** Reads a server-sent-events body and calls onEvent with each event's data. */
@@ -131,12 +228,15 @@ async function httpError(res: Response, provider: string): Promise<AiError> {
   return new AiError(`${provider} returned an error (${s}).${detail ? ` ${detail}` : ''}`, s);
 }
 
-function networkError(e: unknown, provider: string): never {
+function networkError(e: unknown, p: ProviderInfo): never {
   if ((e as Error)?.name === 'AbortError') throw e;
-  throw new AiError(`Could not reach ${provider}. Check your connection. Some providers do not allow calls straight from a browser; if this keeps happening, try another provider.`);
+  if (p.browser === 'blocked') {
+    throw new AiError(`${p.label} refuses calls made from a web page (its servers send no CORS permission), so it cannot work in LearnD yet. Your key was not sent anywhere else. Choose another provider.`);
+  }
+  throw new AiError(`Could not reach ${p.label}. Check your connection. Some providers do not allow calls straight from a browser; if this keeps happening, try another provider.`);
 }
 
-async function streamAnthropic(o: StreamOptions): Promise<string> {
+async function streamAnthropic(o: StreamOptions, p: ProviderInfo): Promise<string> {
   const model = o.config.model.trim();
   const known = KNOWN_CLAUDE.has(model);
   const body: Record<string, unknown> = {
@@ -162,8 +262,8 @@ async function streamAnthropic(o: StreamOptions): Promise<string> {
 
   let res: Response;
   try {
-    res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers, body: JSON.stringify(body), signal: o.signal });
-  } catch (e) { networkError(e, 'Anthropic'); }
+    res = await fetch(chatUrl(p), { method: 'POST', headers, body: JSON.stringify(body), signal: o.signal });
+  } catch (e) { networkError(e, p); }
   if (!res!.ok) throw await httpError(res!, 'Anthropic');
 
   let text = '';
@@ -188,8 +288,20 @@ async function streamAnthropic(o: StreamOptions): Promise<string> {
   return text;
 }
 
-async function streamOpenAI(o: StreamOptions): Promise<string> {
-  const base = o.config.baseUrl.trim().replace(/\/+$/, '');
+/** Values for the optional headers a provider asks for (see extraHeaders in lib/ai-providers.ts). */
+function extraHeaderValues(p: ProviderInfo): Record<string, string> {
+  const h: Record<string, string> = {};
+  for (const name of p.extraHeaders ?? []) {
+    // OpenRouter's optional app attribution, shown on its rankings page.
+    if (name === 'http-referer') h['HTTP-Referer'] = typeof location !== 'undefined' ? location.origin : 'https://dotlearnd.github.io';
+    if (name === 'x-title') h['X-Title'] = 'LearnD';
+  }
+  return h;
+}
+
+async function streamOpenAI(o: StreamOptions, p: ProviderInfo): Promise<string> {
+  const url = chatUrl(p, baseUrlFor(o.config));
+  const who = p.id === 'custom' ? 'Your provider' : p.label;
   const body = {
     model: o.config.model.trim(),
     stream: true,
@@ -197,14 +309,14 @@ async function streamOpenAI(o: StreamOptions): Promise<string> {
   };
   let res: Response;
   try {
-    res = await fetch(`${base}/chat/completions`, {
+    res = await fetch(url, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${o.config.apiKey.trim()}` },
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${o.config.apiKey.trim()}`, ...extraHeaderValues(p) },
       body: JSON.stringify(body),
       signal: o.signal,
     });
-  } catch (e) { networkError(e, 'your provider'); }
-  if (!res!.ok) throw await httpError(res!, 'The provider');
+  } catch (e) { networkError(e, p); }
+  if (!res!.ok) throw await httpError(res!, who);
 
   let text = '';
   let finish = '';
@@ -212,7 +324,7 @@ async function streamOpenAI(o: StreamOptions): Promise<string> {
     if (data.trim() === '[DONE]') return;
     let ev: any;
     try { ev = JSON.parse(data); } catch { return; }
-    if (ev.error) throw new AiError(`The provider: ${ev.error.message || 'stream error'}`);
+    if (ev.error) throw new AiError(`${who}: ${ev.error.message || 'stream error'}`);
     const c = ev.choices?.[0];
     const piece = c?.delta?.content;
     if (typeof piece === 'string' && piece) {
@@ -221,6 +333,6 @@ async function streamOpenAI(o: StreamOptions): Promise<string> {
     }
     if (c?.finish_reason) finish = c.finish_reason;
   });
-  if (!text.trim() && finish === 'content_filter') throw new AiError('The provider filtered this reply. Try rephrasing.');
+  if (!text.trim() && finish === 'content_filter') throw new AiError(`${who} filtered this reply. Try rephrasing.`);
   return text;
 }

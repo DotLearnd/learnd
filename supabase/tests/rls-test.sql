@@ -165,6 +165,27 @@ set role authenticated;
 select pg_temp.expect((select count(*) from public.push_subscriptions) = 0, 'cannot read another learner''s push subscription');
 reset role;
 
+-- Account deletion: anon is refused; a learner deletes only themselves, and their rows go too
+do $$ begin
+  perform pg_temp.as_user('');
+  set local role anon;
+  begin
+    perform public.delete_my_account();
+    raise exception 'RLS TEST FAILED: anon could call delete_my_account';
+  exception when insufficient_privilege then raise notice 'ok: anon cannot call delete_my_account';
+  end;
+end $$;
+reset role;
+insert into auth.users (id, raw_user_meta_data) values ('00000000-0000-0000-0000-00000000000d', '{"user_name":"dave"}');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000d');
+set role authenticated;
+insert into public.progress (user_id, item_key) values ('00000000-0000-0000-0000-00000000000d', 'a:os/paging');
+select public.delete_my_account();
+reset role;
+select pg_temp.expect(not exists (select 1 from auth.users where id = '00000000-0000-0000-0000-00000000000d'), 'learner can delete their own account');
+select pg_temp.expect(not exists (select 1 from public.progress where user_id = '00000000-0000-0000-0000-00000000000d'), 'deleting an account removes its progress');
+select pg_temp.expect(exists (select 1 from auth.users where id = '00000000-0000-0000-0000-00000000000a'), 'deleting one account leaves other accounts alone');
+
 -- Every table in public has row level security on
 select pg_temp.expect(not exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
   where n.nspname = 'public' and c.relkind = 'r' and not c.relrowsecurity), 'row level security is on for every table');

@@ -10,7 +10,7 @@ Free interview prep, built for people preparing on their own. A dark terminal lo
 - Subject modules (databases, OS, networks, design, backend, data and more) as their content is written, 14 roles built from shared subjects, and a planner built from your interview date.
 - Company guides for 32 companies, with interview experiences shared by learners (filter by role, result and year).
 - Comments under articles, with reporting, automatic hiding after three reports, and an admin panel for moderation, users, stats and extra articles with quizzes.
-- An AI mock interview (DSA, system design, low-level design, behavioural with Amazon's Leadership Principles, role-specific and HR) with a scorecard at the end. You bring your own API key (Anthropic or any OpenAI-compatible service); it stays in your browser.
+- An AI mock interview (DSA, system design, low-level design, behavioural with Amazon's Leadership Principles, role-specific and HR) with a scorecard at the end. You bring your own API key (Anthropic, Gemini, OpenRouter, Groq, OpenAI and more); it stays in your browser.
 - A resume builder with four original templates, print to PDF, copy as text or Markdown, a 30-point checklist and an optional AI review.
 - Streaks, points, badges, an activity heatmap, one global leaderboard, public profiles, and daily reminders by phone notification or email with a Sunday summary.
 - Installable on phones and laptops, with offline reading.
@@ -138,6 +138,6 @@ public/sw.js         offline support and push notifications
 
 - Points are counted in the browser and saved with the learner's own account, so a determined person could inflate their score. Fine for a friendly leaderboard; checks on the server can come later.
 - There is no code runner on purpose: solve on LeetCode, tick it here.
-- AI calls go straight from the learner's browser to their provider. Anthropic allows this with the browser-access header LearnD sends; some OpenAI-compatible services block calls from web pages, so check your provider's docs if one fails to connect.
+- AI calls go straight from the learner's browser to their provider (Anthropic, Google Gemini, NVIDIA NIM, OpenCode Zen, OpenRouter, Groq, OpenAI, or any OpenAI-compatible URL; see `lib/ai-providers.ts`). Each provider must allow calls from web pages (CORS); `node scripts/probe-cors.mjs` checks them. NVIDIA's API is believed to refuse them, so the panel warns that it will not work yet.
 - Reminders go out at minute 0 of each hour (UTC). In half-hour time zones such as India (UTC+5:30) they arrive 30 minutes into the chosen hour.
 - The reminders function, push and email were written carefully but could not be run in the build environment; test them once with step 12.

@@ -113,7 +113,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       }
     };
     sb.auth.getSession().then(({ data }) => apply(data.session));
-    const { data } = sb.auth.onAuthStateChange((_event, session) => {
+    const { data } = sb.auth.onAuthStateChange((event, session) => {
+      // Signing out leaves this browser clean, so the next person to sign in here does not
+      // inherit (and upload) the previous account's progress. Their data stays in the cloud.
+      if (event === 'SIGNED_OUT') setState(emptyState());
       apply(session);
     });
     return () => data.subscription.unsubscribe();

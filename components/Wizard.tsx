@@ -11,7 +11,7 @@ import { Quiz } from './Quiz';
 
 const STAGES = ['About you', 'Goal', 'Timeline', 'Placement', 'Your plan'];
 
-export function Wizard() {
+function WizardInner() {
   const { state, setProfile, markDone, ready } = useStore();
   const router = useRouter();
   const p = state.profile;
@@ -88,7 +88,7 @@ export function Wizard() {
             <div className="chip-select">
               {MODULES.map(m => <button key={m.id} aria-pressed={extra.includes(m.id)} onClick={() => toggle(extra, setExtra, m.id)}>{m.short}</button>)}
             </div>
-            <p className="small muted" style={{ marginTop: 14 }}>DSA is ready now. The other subjects arrive in the next updates and will join your plan automatically.</p>
+            <p className="small muted" style={{ marginTop: 14 }}>Your roles decide which subjects go into your plan. Add any extra subject here, and you can change this later in Settings.</p>
             <div className="row" style={{ marginTop: 24 }}><button className="btn" onClick={back}>Back</button><button className="btn primary" onClick={next} disabled={!roles.length && !extra.length}>Next</button></div>
           </div>
         )}
@@ -154,4 +154,11 @@ export function Wizard() {
       </div>
     </div>
   );
+}
+
+/** Waits until the saved state has loaded, so the form starts from the learner's real values. */
+export function Wizard() {
+  const { ready, user } = useStore();
+  if (!ready) return <div className="page"><div className="skeleton" style={{ height: 300 }} /></div>;
+  return <WizardInner key={user?.id || 'local'} />;
 }

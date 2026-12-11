@@ -8,6 +8,7 @@
     "start": "node scripts/serve.mjs",
     "test": "tsx --test tests/*.test.ts",
     "lint": "tsc --noEmit",
+    "e2e": "playwright test",
     "predev": "node scripts/build-content.mjs && tsx scripts/check-modules.ts",
     "prebuild": "node scripts/build-content.mjs && tsx scripts/check-modules.ts",
     "pretest": "node scripts/build-content.mjs && tsx scripts/check-modules.ts"
@@ -24,6 +25,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

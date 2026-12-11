@@ -3,9 +3,9 @@
 // - Pages are fetched fresh when online and kept for offline reading.
 // - "Save for offline" on the DSA page asks this worker to store every article.
 // - Streak reminders and the weekly summary arrive as push messages (see supabase/functions/reminders).
-const VERSION = 'learnd-v2';
+const VERSION = 'learnd-v3';
 const SCOPE = new URL(self.registration.scope).pathname; // "/" or "/learnd/"
-const SHELL = ['', 'learn/', 'learn/dsa/', 'practice/', 'planner/', 'progress/', 'settings/', 'start/', 'companies/', 'resume/', 'manifest.webmanifest', 'icons/icon-192.png'].map(p => SCOPE + p);
+const SHELL = ['', 'learn/', 'learn/dsa/', 'practice/', 'planner/', 'progress/', 'settings/', 'start/', 'companies/', 'resume/', 'offline.html', 'manifest.webmanifest', 'icons/icon-192.png'].map(p => SCOPE + p);
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -31,8 +31,13 @@ async function networkFirst(req) {
     if (res.ok) (await caches.open(VERSION)).put(req, res.clone());
     return res;
   } catch (e) {
-    const hit = (await caches.match(req, { ignoreSearch: true })) || (await caches.match(SCOPE));
+    const hit = await caches.match(req, { ignoreSearch: true });
     if (hit) return hit;
+    // A page that was never saved: say so plainly instead of showing a different page.
+    if (req.mode === 'navigate') {
+      const offline = await caches.match(SCOPE + 'offline.html');
+      if (offline) return offline;
+    }
     throw e;
   }
 }

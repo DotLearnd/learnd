@@ -1,0 +1,73 @@
+# Runs the end-to-end tests (e2e/, see e2e/TEST-CASES.md) against the live site after each
+# deploy, and checks which AI providers accept calls from a web page (scripts/probe-cors.mjs).
+# Results: the job log, plus the "e2e-results" artifact (results.json, traces, screenshots).
+# Account tests sign up throwaway @example.com users only when the Supabase project has
+# "Confirm email" off; global teardown deletes them and their posts.
+name: End-to-end tests
+on:
+  workflow_run:
+    workflows: [Deploy to GitHub Pages]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Site to test
+        default: https://dotlearnd.github.io/
+permissions:
+  contents: read
+concurrency:
+  group: e2e
+  cancel-in-progress: false
+jobs:
+  e2e:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      E2E_BASE_URL: ${{ inputs.base_url || 'https://dotlearnd.github.io/' }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL || 'https://dxnbmqaezqgsqsouqshb.supabase.co' }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_KFuYMgeREFsoE8AHd6hsjg_zxut5Oub' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check AI providers accept browser calls (CORS)
+        run: node scripts/probe-cors.mjs "${E2E_BASE_URL%/}" || true
+      - name: Wait for the new deploy to be live
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$E2E_BASE_URL") || true
+            echo "try $i: $code"; [ "$code" = "200" ] && break; sleep 10
+          done
+      - run: npx playwright install --with-deps chromium
+      - name: Run end-to-end tests
+        run: npm run e2e
+      - name: Summary
+        if: always()
+        run: |
+          node -e '
+            const r = require("./e2e-results/results.json");
+            const out = [];
+            const walk = (s, path) => { for (const sp of s.specs || []) for (const t of sp.tests) {
+                const st = t.results.at(-1)?.status || "skipped";
+                const ann = (t.annotations || []).map(a => a.description).filter(Boolean).join("; ");
+                out.push(`RESULT ${t.projectName} ${st} ${path}${sp.title}${ann ? "  ("+ann+")" : ""}`);
+                if (st === "failed" || st === "timedOut") { const e = t.results.at(-1)?.error?.message || ""; out.push("  " + e.split("\n").slice(0,4).join(" | ").slice(0,400)); }
+              }
+              for (const c of s.suites || []) walk(c, path + c.title + " > ");
+            };
+            for (const s of r.suites) walk(s, "");
+            console.log(out.join("\n"));
+            console.log("STATS", JSON.stringify(r.stats));
+          ' || echo "no results.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-results
+          path: e2e-results/
+          retention-days: 14

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline · LearnD</title>
+<meta name="theme-color" content="#000000">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #e8e6e1; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 460px; margin: 0 auto; padding: 18vh 24px 40px; }
+  .prompt { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; color: #ffc53d; margin-bottom: 18px; }
+  h1 { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 1.9rem; margin: 0 0 10px; }
+  p { color: #a8a49c; }
+  a { display: inline-block; margin-top: 14px; padding: 10px 16px; background: #ffc53d; color: #000; font-weight: 700; text-decoration: none; border-radius: 8px; font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <div class="prompt">learnd:~$ ping learnd</div>
+  <h1>You're offline</h1>
+  <p>This page wasn't saved on this device, so it can't open without a connection. Pages you've opened before, and subjects you saved with "Save for offline", still work.</p>
+  <a id="home" href="/">Go to home</a>
+</main>
+<script>navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(function (r) { if (r) document.getElementById("home").href = r.scope; });</script>
+</body>
+</html>

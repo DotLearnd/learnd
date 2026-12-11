@@ -70,6 +70,15 @@ export async function setNewPassword(password: string) {
   if (error) throw error;
 }
 
+/** Deletes the signed-in account and everything it owns, then signs out. */
+export async function deleteMyAccount() {
+  const sb = supabase();
+  if (!sb) throw new Error('Accounts are not set up.');
+  const { error } = await sb.rpc('delete_my_account');
+  if (error) throw error;
+  await sb.auth.signOut();
+}
+
 export async function signOut() {
   await supabase()?.auth.signOut();
 }
@@ -162,6 +171,16 @@ export async function saveCloud(userId: string, s: State, stats: { points: numbe
 
 export async function removeCloudItem(userId: string, key: string) {
   await supabase()?.from('progress').delete().eq('user_id', userId).eq('item_key', key);
+}
+
+/** Removes all of a learner's progress and activity rows (their profile row stays). */
+export async function resetCloud(userId: string) {
+  const sb = supabase();
+  if (!sb) return;
+  const a = await sb.from('progress').delete().eq('user_id', userId);
+  if (a.error) throw a.error;
+  const b = await sb.from('activity').delete().eq('user_id', userId);
+  if (b.error) throw b.error;
 }
 
 export interface LeaderRow {

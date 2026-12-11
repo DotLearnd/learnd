@@ -7,9 +7,9 @@ import { ReminderSettings } from './ReminderSettings';
 import { ROLES, COMPANIES, MODULES } from '@/lib/catalog';
 import { LEVEL_LABEL, type Level } from '@/lib/dsa';
 import { emptyState, cleanHandle, type State } from '@/lib/progress';
-import { cloudEnabled, handleTaken, removeCloudItem, signOut } from '@/lib/supabase';
+import { cloudEnabled, deleteMyAccount, handleTaken, resetCloud, signOut } from '@/lib/supabase';
 
-export function Settings() {
+function SettingsInner() {
   const { ready, state, setProfile, replaceState, user, sync, toast } = useStore();
   const { theme, setTheme } = useTheme();
   const p = state.profile;
@@ -42,10 +42,21 @@ export function Settings() {
       toast('Progress imported');
     } catch { toast('That file is not a LearnD export'); }
   };
+  const removeAccount = async () => {
+    if (!confirm('Delete your LearnD account? Your progress, comments, interview experiences and profile are removed for good. This cannot be undone.')) return;
+    try { await deleteMyAccount(); toast('Your account has been deleted'); }
+    catch { toast('Could not delete your account. Check your connection and try again.'); }
+  };
+
   const reset = async () => {
     if (!confirm('Delete all your progress and start again? This cannot be undone.')) return;
-    if (user) await Promise.all(Object.keys(state.done).map(k => removeCloudItem(user.id, k)));
-    replaceState({ ...emptyState(), updatedAt: new Date().toISOString() });
+    if (user) {
+      try { await resetCloud(user.id); }
+      catch { toast('Could not clear your saved progress online. Check your connection and try again.'); return; }
+    }
+    // Keep who you are (name, handle, public or private); clear everything you've done.
+    const keep = { name: state.profile.name, handle: state.profile.handle, isPublic: state.profile.isPublic };
+    replaceState({ ...emptyState(), profile: { ...emptyState().profile, ...keep }, updatedAt: new Date().toISOString() });
     toast('Progress cleared');
   };
 
@@ -107,8 +118,16 @@ export function Settings() {
           <button className="btn" onClick={() => file.current?.click()}>Import a file</button>
           <input ref={file} type="file" accept="application/json" hidden onChange={e => e.target.files?.[0] && importData(e.target.files[0])} />
           <button className="btn" style={{ color: 'var(--red)' }} onClick={reset}>Delete all progress</button>
+          {user && <button className="btn" style={{ color: 'var(--red)' }} onClick={removeAccount}>Delete my account</button>}
         </div>
       </section>
     </div>
   );
+}
+
+/** Waits until the saved state has loaded, so the form starts from the learner's real values. */
+export function Settings() {
+  const { ready, user } = useStore();
+  if (!ready) return <div className="page"><div className="skeleton" style={{ height: 300 }} /></div>;
+  return <SettingsInner key={user?.id || 'local'} />;
 }
