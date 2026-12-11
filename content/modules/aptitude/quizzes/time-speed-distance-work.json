@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A 360 m long train crosses a pole in 18 seconds. What is its speed in km/h?",
+    "options": ["64.8 km/h", "72 km/h", "80 km/h", "90 km/h"],
+    "answer": 1,
+    "why": "Speed = 360/18 = 20 m/s, and 20 × 18/5 = 72 km/h."
+  },
+  {
+    "q": "A 150 m train running at 63 km/h overtakes a person walking at 9 km/h in the same direction. How long does it take to pass the person?",
+    "options": ["8 s", "9 s", "10 s", "12 s"],
+    "answer": 2,
+    "why": "Same direction, so relative speed = 63 - 9 = 54 km/h = 15 m/s. Time = 150/15 = 10 s."
+  },
+  {
+    "q": "A boat goes 40 km downstream in 2 hours and 24 km upstream in 2 hours. What is the speed of the stream?",
+    "options": ["4 km/h", "8 km/h", "6 km/h", "16 km/h"],
+    "answer": 0,
+    "why": "Downstream speed = 20 km/h and upstream = 12 km/h. Stream speed = (20 - 12)/2 = 4 km/h."
+  },
+  {
+    "q": "A cyclist rides to a village at 30 km/h and returns along the same road at 20 km/h. What is the average speed for the round trip?",
+    "options": ["25 km/h", "24 km/h", "22.5 km/h", "26 km/h"],
+    "answer": 1,
+    "why": "For equal distances, average speed = 2 × 30 × 20 / (30 + 20) = 1200/50 = 24 km/h."
+  },
+  {
+    "q": "A, B and C can finish a job alone in 10, 15 and 30 days. How long do they take working together?",
+    "options": ["6 days", "4 days", "5 days", "5.5 days"],
+    "answer": 2,
+    "why": "Take work = 30 units. Rates are 3, 2 and 1 units a day, total 6, so 30/6 = 5 days."
+  },
+  {
+    "q": "A pipe can fill a tank in 12 hours. A leak can empty the full tank in 36 hours. With both working, how long does the tank take to fill?",
+    "options": ["15 hours", "16 hours", "24 hours", "18 hours"],
+    "answer": 3,
+    "why": "Take the tank as 36 units. The pipe adds 3 an hour, the leak removes 1, so the net rate is 2 an hour: 36/2 = 18 hours."
+  },
+  {
+    "q": "15 workers finish a job in 20 days working 8 hours a day. How many days will 20 workers take working 6 hours a day?",
+    "options": ["15", "20", "25", "18"],
+    "answer": 1,
+    "why": "Total effort is fixed: 15 × 20 × 8 = 2400 = 20 × 6 × D, so D = 20 days."
+  },
+  {
+    "q": "Two trains start at the same time from cities 450 km apart and run towards each other at 70 km/h and 80 km/h. How far from the slower train's city do they meet?",
+    "options": ["210 km", "240 km", "225 km", "200 km"],
+    "answer": 0,
+    "why": "Relative speed = 150 km/h, so they meet after 450/150 = 3 hours. The slower train has covered 70 × 3 = 210 km."
+  }
+]

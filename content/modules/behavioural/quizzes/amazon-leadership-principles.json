@@ -1,0 +1,44 @@
+[
+  {
+    "q": "An interviewer asks: \"Tell me about a time you strongly disagreed with a team decision.\" Which Leadership Principle is mainly being tested?",
+    "options": ["Frugality", "Think Big", "Have Backbone; Disagree and Commit", "Learn and Be Curious"],
+    "answer": 2,
+    "why": "This principle is about challenging decisions respectfully with evidence and then fully supporting the decision once it is made."
+  },
+  {
+    "q": "In a Disagree and Commit story, the team chose the option you argued against. What should the end of your story show?",
+    "options": ["That you fully supported the decision and helped make it succeed", "That you were proved right later", "That you escalated to a senior manager", "That you quietly kept using your own approach"],
+    "answer": 0,
+    "why": "The \"commit\" half matters as much as the disagreement: once the decision is made, you back it wholeheartedly."
+  },
+  {
+    "q": "What is the role of a Bar Raiser in an Amazon interview loop?",
+    "options": ["A recruiter who negotiates salary", "The hiring manager's direct report", "An interviewer, usually from another team, who acts as an objective steward of the hiring bar and the Leadership Principles", "An external consultant who reviews the online assessment"],
+    "answer": 2,
+    "why": "Amazon describes the Bar Raiser as an objective third party, usually from a different team, who helps keep the hiring bar high and works with the hiring manager on the decision."
+  },
+  {
+    "q": "During an outage, with the owner unreachable, you rolled back a recent change that could easily be re-applied. Which principle does this story fit best?",
+    "options": ["Hire and Develop the Best", "Bias for Action", "Frugality", "Think Big"],
+    "answer": 1,
+    "why": "Bias for Action values speed when a decision is reversible; a rollback that can be redone is a calculated risk."
+  },
+  {
+    "q": "Which two Leadership Principles were added most recently, in 2021?",
+    "options": ["Dive Deep and Deliver Results", "Ownership and Earn Trust", "Invent and Simplify and Think Big", "Strive to be Earth's Best Employer and Success and Scale Bring Broad Responsibility"],
+    "answer": 3,
+    "why": "Amazon added these two in 2021, bringing the list to 16."
+  },
+  {
+    "q": "A metric looked healthy, but you traced the raw data and found it excluded failed requests. Which principle does this best show?",
+    "options": ["Dive Deep", "Customer Obsession", "Frugality", "Think Big"],
+    "answer": 0,
+    "why": "Dive Deep is about staying close to details and being sceptical when a metric and real-world reports disagree."
+  },
+  {
+    "q": "How many separate stories do you need to prepare for the 16 principles?",
+    "options": ["Exactly 16, one per principle", "Two or three general stories", "About eight to ten strong stories, each mapped to two or three principles", "None; Amazon only asks hypothetical questions"],
+    "answer": 2,
+    "why": "Good stories usually show several principles, so a bank of eight to ten well-chosen stories can cover all 16 with some overlap."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A program divides by zero. How does control reach the kernel?",
+    "options": ["Through an interrupt from a device", "Through a synchronous exception (trap) caused by the instruction", "Through a system call made by libc", "It does not; the program just gets 0"],
+    "answer": 1,
+    "why": "Exceptions are synchronous events caused by the current instruction; interrupts come asynchronously from hardware."
+  },
+  {
+    "q": "Why do buffered I/O libraries collect many small writes before writing?",
+    "options": ["To reduce the number of system calls, each of which costs a mode switch and kernel work", "To encrypt the data", "Because the kernel forbids small writes", "To avoid page faults"],
+    "answer": 0,
+    "why": "A system call is much more expensive than a function call, so batching many small writes into one call saves time."
+  },
+  {
+    "q": "Two processes on one machine must exchange gigabytes of data per second. Which IPC mechanism gives the highest bandwidth?",
+    "options": ["Signals", "A named pipe", "Shared memory, with a semaphore for coordination", "TCP over loopback"],
+    "answer": 2,
+    "why": "Shared memory maps the same physical pages into both processes, so data is not copied through the kernel; the processes must synchronise themselves."
+  },
+  {
+    "q": "A CPU-bound Python job runs no faster with 8 threads on an 8-core machine. Why, and what helps?",
+    "options": ["Python threads are not real OS threads; use more threads", "The OS limits Python to one core; change the scheduler", "Context switches are too slow; use fewer threads", "CPython's GIL lets one thread run bytecode at a time; use multiple processes"],
+    "answer": 3,
+    "why": "In the default CPython build the GIL serialises bytecode execution, so CPU-bound work needs multiprocessing or a process pool."
+  },
+  {
+    "q": "What does epoll give a server that select does not?",
+    "options": ["It registers descriptors once and returns only the ready ones, so cost tracks activity rather than total connections", "It makes reads blocking", "It encrypts connections", "It works only with files, not sockets"],
+    "answer": 0,
+    "why": "select and poll scan the whole descriptor list on every call; epoll keeps interest in the kernel and reports only ready descriptors."
+  },
+  {
+    "q": "An async web handler calls a synchronous HTTP client that takes 2 seconds. What happens to other requests on that event loop?",
+    "options": ["They run normally on other threads", "They wait, because the blocking call freezes the single event loop thread", "They are cancelled", "The event loop automatically spawns a thread"],
+    "answer": 1,
+    "why": "The event loop can switch tasks only at awaits; a blocking call holds the thread, so every other request stalls."
+  },
+  {
+    "q": "A program calls malloc for 8 GB on a machine with 4 GB of RAM and it succeeds. Why?",
+    "options": ["malloc compresses memory", "The program was given swap space only", "The kernel reserves virtual addresses; physical frames are assigned on first touch through page faults", "malloc ignores the size argument"],
+    "answer": 2,
+    "why": "Virtual memory and demand paging mean untouched pages need no physical frames; problems appear only when the memory is actually used."
+  },
+  {
+    "q": "Kubernetes wants a container to shut down gracefully. Which signal does it send first?",
+    "options": ["SIGKILL", "SIGSEGV", "SIGCHLD", "SIGTERM"],
+    "answer": 3,
+    "why": "SIGTERM can be caught so the app can finish work and exit; SIGKILL, sent after the grace period, cannot be caught."
+  }
+]

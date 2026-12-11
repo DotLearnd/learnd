@@ -1,0 +1,44 @@
+[
+  {
+    "q": "SELECT DISTINCT salary FROM employee ORDER BY salary DESC LIMIT 1 OFFSET 1 returns no rows when everyone earns the same. How do you return NULL instead?",
+    "options": ["Add WHERE salary IS NOT NULL", "Wrap it as a scalar subquery: SELECT (…) AS second_highest", "Use OFFSET 0", "Replace DISTINCT with GROUP BY"],
+    "answer": 1,
+    "why": "A scalar subquery that returns no rows evaluates to NULL, so the outer SELECT returns one row containing NULL."
+  },
+  {
+    "q": "Department salaries are 180, 130, 120, 120, 95. With DENSE_RANK() <= 3 per department, how many employees are returned?",
+    "options": ["3", "5", "2", "4"],
+    "answer": 3,
+    "why": "DENSE_RANK gives 1, 2, 3, 3, 4, so the two employees tied at 120 both have rank 3 and four rows qualify."
+  },
+  {
+    "q": "Weather has readings for 3 Jan and 5 Jan but not 4 Jan. Why is LAG(temperature) wrong for 'warmer than the previous day'?",
+    "options": ["LAG compares 5 Jan with 3 Jan, which is not the previous calendar day", "LAG cannot be used with dates", "LAG skips the first row only", "LAG requires PARTITION BY"],
+    "answer": 0,
+    "why": "LAG returns the previous row, not the previous day. Join on record_date minus one day, or check the lagged date."
+  },
+  {
+    "q": "Which query finds emails that appear more than once in person(id, email)?",
+    "options": ["SELECT email FROM person WHERE COUNT(*) > 1", "SELECT DISTINCT email FROM person", "SELECT email FROM person GROUP BY email HAVING COUNT(*) > 1", "SELECT email FROM person ORDER BY email LIMIT 2"],
+    "answer": 2,
+    "why": "Conditions on aggregates go in HAVING, after GROUP BY. WHERE cannot use COUNT."
+  },
+  {
+    "q": "In gaps and islands, why does login_date minus ROW_NUMBER() identify a streak?",
+    "options": ["It sorts users alphabetically", "ROW_NUMBER resets every week", "It removes duplicate dates", "Inside a run both values rise by one per row, so their difference stays constant until a gap"],
+    "answer": 3,
+    "why": "A gap advances the date by more than one while the row number advances by one, changing the difference and starting a new group."
+  },
+  {
+    "q": "For 'highest salary in each department' where two people tie for the top, which function keeps both?",
+    "options": ["ROW_NUMBER", "RANK", "NTILE", "LAG"],
+    "answer": 1,
+    "why": "RANK (and DENSE_RANK) give tied rows the same rank, so both get rank 1. ROW_NUMBER would drop one arbitrarily."
+  },
+  {
+    "q": "DELETE p FROM person p JOIN person q ON p.email = q.email AND p.id > q.id deletes which rows?",
+    "options": ["Every row except the lowest id for each email", "Every duplicate including the original", "Only the highest id per email", "Rows with unique emails"],
+    "answer": 0,
+    "why": "A row is deleted if some other row has the same email and a smaller id, so only the smallest id per email survives."
+  }
+]

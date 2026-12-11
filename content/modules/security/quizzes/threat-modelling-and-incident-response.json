@@ -1,0 +1,50 @@
+[
+  {
+    "q": "In a threat model, a user can deny having approved a refund because the system keeps no record of who approved it. Which STRIDE category is this?",
+    "options": ["Spoofing", "Tampering", "Repudiation", "Elevation of privilege"],
+    "answer": 2,
+    "why": "Repudiation threats break non-repudiation: without trustworthy audit logs, actions cannot be tied to the person who did them."
+  },
+  {
+    "q": "A malicious image exploits a bug in the resizing library and runs code inside the resizer service. Which STRIDE category best describes it, and what limits the damage?",
+    "options": ["Denial of service; a bigger server", "Elevation of privilege; a patched library and a sandboxed resizer with no credentials or network", "Information disclosure; HTTPS", "Spoofing; stronger passwords"],
+    "answer": 1,
+    "why": "The attacker gains code execution they should not have. Patching removes the bug, and sandboxing means compromise of the resizer yields little."
+  },
+  {
+    "q": "A developer pushes a cloud access key to a public GitHub repository. What is the first thing to do?",
+    "options": ["Revoke or deactivate the key", "Rewrite Git history to remove it", "Make the repository private", "Write the post-incident review"],
+    "answer": 0,
+    "why": "Bots harvest public secrets within minutes, and history rewrites do not reach forks or caches. Kill the key first, then investigate and clean up."
+  },
+  {
+    "q": "How can a CI pipeline deploy to the cloud without storing any long-lived access key?",
+    "options": ["Put the key in the repository's README", "Base64 encode the key in the workflow file", "Use one shared admin key for all pipelines", "Exchange the pipeline's OIDC identity token for short-lived credentials on a narrowly scoped role"],
+    "answer": 3,
+    "why": "Workload identity federation issues temporary credentials per run, so no static secret exists to leak."
+  },
+  {
+    "q": "Which of these should NOT appear in an application's security logs?",
+    "options": ["The source IP of a failed login", "The password that was typed in the failed login", "The request ID of an admin action", "The user ID whose role was changed"],
+    "answer": 1,
+    "why": "Logs are widely accessible and long-lived, so they must never contain passwords, tokens or keys. Context like IPs and IDs is what makes logs useful."
+  },
+  {
+    "q": "A cloud network ACL allows inbound HTTPS, but responses to the server's own outbound API calls are being dropped. Why?",
+    "options": ["Network ACLs are stateless, so return traffic must be allowed by its own rule", "HTTPS cannot pass through ACLs", "The server needs a VPN", "Security groups block all outbound traffic"],
+    "answer": 0,
+    "why": "Stateless filters judge each packet independently. A stateful firewall such as a security group would allow the replies automatically."
+  },
+  {
+    "q": "During an incident, which action belongs to the containment phase?",
+    "options": ["Writing a blameless review", "Running a tabletop exercise", "Isolating compromised hosts and disabling the attacker's access", "Buying cyber insurance"],
+    "answer": 2,
+    "why": "Containment limits further damage. Reviews come after recovery, and exercises and insurance belong to preparation."
+  },
+  {
+    "q": "What is the purpose of publishing a security.txt file and a vulnerability disclosure policy?",
+    "options": ["To hide vulnerabilities from researchers", "To replace penetration testing", "To list every known bug in your product", "To give researchers a clear, safe way to report vulnerabilities to you"],
+    "answer": 3,
+    "why": "A clear contact and good-faith safe harbour make it likely that finders report privately to you instead of disclosing publicly or giving up."
+  }
+]

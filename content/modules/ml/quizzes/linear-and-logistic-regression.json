@@ -1,0 +1,44 @@
+[
+  {
+    "q": "During gradient descent, the gradient of the loss with respect to w is -18. With learning rate 0.1, what happens to w?",
+    "options": ["It decreases by 1.8", "It stays the same", "It increases by 1.8", "It is set to -1.8"],
+    "answer": 2,
+    "why": "The update is w = w - lr * gradient = w - 0.1 * (-18) = w + 1.8. Moving against a negative slope means increasing w."
+  },
+  {
+    "q": "Your training loss grows larger after every epoch. What is the most likely cause?",
+    "options": ["The learning rate is too high", "The model has too few parameters", "The validation set is too small", "You used L2 regularisation"],
+    "answer": 0,
+    "why": "A learning rate that is too large overshoots the minimum each step, so the loss oscillates and diverges."
+  },
+  {
+    "q": "Why is binary cross-entropy preferred over MSE for logistic regression?",
+    "options": ["It is faster to compute", "It gives a convex loss with strong gradients for confident wrong predictions", "It does not need labels", "It always gives 100% accuracy"],
+    "answer": 1,
+    "why": "With a sigmoid output, MSE is non-convex and has flat regions; log loss is convex for logistic regression and penalises confident mistakes heavily."
+  },
+  {
+    "q": "A logistic regression coefficient on 'missed payments' is 0.7. What does it mean?",
+    "options": ["Each missed payment adds 0.7 to the probability of default", "Each missed payment adds 70% to the probability", "The feature explains 70% of the variance", "Each missed payment multiplies the odds of default by about e^0.7, roughly 2"],
+    "answer": 3,
+    "why": "Logistic coefficients act on log-odds, so exponentiating gives an odds ratio; e^0.7 is about 2."
+  },
+  {
+    "q": "Why should you standardise features before gradient descent?",
+    "options": ["Features on very different scales make the loss surface a narrow valley, slowing convergence", "It turns a regression problem into classification", "It removes the need for a bias term", "Gradient descent cannot handle negative numbers"],
+    "answer": 0,
+    "why": "Unscaled features stretch the loss surface so gradient descent zig-zags; scaling makes steps more balanced across parameters."
+  },
+  {
+    "q": "Logistic regression is trained on raw features x1 and x2. What shape is its decision boundary?",
+    "options": ["A circle", "Any curve the data needs", "A straight line in the x1-x2 plane", "A step function along x1 only"],
+    "answer": 2,
+    "why": "The boundary is where w1*x1 + w2*x2 + b = 0, which is a straight line; curved boundaries need engineered features."
+  },
+  {
+    "q": "On perfectly separable data with no regularisation, what happens to logistic regression's weights as training continues?",
+    "options": ["They converge to zero", "They keep growing without limit", "They become negative", "They match the linear regression weights"],
+    "answer": 1,
+    "why": "Larger weights push probabilities closer to exactly 0 and 1, which always lowers log loss on separable data, so weights grow forever unless regularised."
+  }
+]

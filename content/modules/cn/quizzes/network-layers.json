@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A packet travels from your laptop through three routers to a web server. Which addresses in it stay the same the whole way (ignoring NAT)?",
+    "options": ["Source and destination MAC addresses", "Source and destination IP addresses", "Both MAC and IP addresses", "Neither; every router rewrites both"],
+    "answer": 1,
+    "why": "Each router builds a new layer 2 frame for the next link, so MAC addresses change per hop. The IP addresses carry end-to-end meaning and stay the same."
+  },
+  {
+    "q": "A device forwards traffic only to the port where the destination MAC address was last seen, and floods when it does not know. What is it?",
+    "options": ["A hub", "A router", "A switch", "A DNS resolver"],
+    "answer": 2,
+    "why": "A switch learns MAC-to-port mappings from source addresses and floods unknown destinations. A hub repeats everything everywhere; a router uses IP addresses."
+  },
+  {
+    "q": "Which statement about encapsulation is correct?",
+    "options": ["Each layer adds its own header to the data it receives from the layer above", "Only the application layer adds a header", "The physical layer adds the IP header", "Headers are added on the receiving side and removed on the sending side"],
+    "answer": 0,
+    "why": "On the way down, each layer wraps the payload from above with its own header (Ethernet also adds a trailer). The receiver peels them off in reverse."
+  },
+  {
+    "q": "You want to send requests for /api to one server pool and /images to another, based on the URL path. Which component can do that?",
+    "options": ["A layer 2 switch", "An L4 load balancer", "A hub", "An L7 load balancer or reverse proxy"],
+    "answer": 3,
+    "why": "The URL path is inside the HTTP request, so only a device that parses layer 7 can route by it. An L4 balancer sees only IPs and ports."
+  },
+  {
+    "q": "Why is the common TCP MSS on Ethernet 1,460 bytes?",
+    "options": ["It is the largest value a 16-bit field can hold", "1,500-byte MTU minus a 20-byte IPv4 header and a 20-byte TCP header", "TCP always reserves 40 bytes for options", "Ethernet frames are 1,460 bytes in total"],
+    "answer": 1,
+    "why": "Ethernet allows 1,500 bytes of payload. Without options, IPv4 and TCP headers take 20 bytes each, leaving 1,460 for data."
+  },
+  {
+    "q": "Which device separates broadcast domains, so an ARP broadcast on one side does not reach the other?",
+    "options": ["A router", "A hub", "A plain switch", "A repeater"],
+    "answer": 0,
+    "why": "Routers do not forward layer 2 broadcasts. Hubs, repeaters and switches (within one VLAN) all pass broadcasts along."
+  },
+  {
+    "q": "At which layer does a port number like 443 identify something, and what does it identify?",
+    "options": ["Layer 2; the network card", "Layer 3; the machine", "Layer 4; the process or service on the machine", "Layer 7; the web page"],
+    "answer": 2,
+    "why": "The IP address finds the machine; the transport-layer port finds the process (for example the HTTPS server) on that machine."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Why does a parameterised query stop the input ' OR '1'='1 from returning every user?",
+    "options": ["The driver removes all quote characters", "The database parses the query structure first and binds the input purely as a value", "Parameterised queries reject any input containing OR", "The input is hashed before it reaches the database"],
+    "answer": 1,
+    "why": "With placeholders the SQL is compiled before the value arrives, so the value can only ever be compared as data; it cannot add conditions."
+  },
+  {
+    "q": "A user chooses which column to sort a table by. How should the code build the ORDER BY clause safely?",
+    "options": ["Use a ? placeholder for the column name", "Escape quotes in the column name", "Map the user's choice to an allow list of known column names", "Wrap the column name in backticks"],
+    "answer": 2,
+    "why": "Placeholders only bind values, not identifiers. An allow list means only identifiers you wrote can ever reach the query."
+  },
+  {
+    "q": "Client-side code does element.innerHTML = 'Hello ' + new URLSearchParams(location.search).get('name'). What kind of bug is this?",
+    "options": ["DOM-based XSS", "Stored XSS", "CSRF", "SSRF"],
+    "answer": 0,
+    "why": "Untrusted data from the URL is written into the page as HTML by client-side JavaScript, without the server being involved."
+  },
+  {
+    "q": "Which change is the most direct fix for the bug in the previous question?",
+    "options": ["Add a CSRF token", "Switch the page to HTTPS", "Validate the name on the server", "Use textContent instead of innerHTML"],
+    "answer": 3,
+    "why": "textContent inserts the string as text, so markup in it is displayed, not executed. HTTPS and CSRF tokens do not address it."
+  },
+  {
+    "q": "A malicious page auto-submits a form to bank.example/transfer. What makes this CSRF attack work against a vulnerable bank?",
+    "options": ["The attacker can read the bank's response", "The browser automatically attaches the user's bank session cookie to the request", "The bank uses HTTP/2", "The user's password is sent in the form"],
+    "answer": 1,
+    "why": "Cookies go with requests to their site regardless of which page started the request. The attacker never needs to read the response."
+  },
+  {
+    "q": "Which cookie setting blocks the classic cross-site form POST version of CSRF?",
+    "options": ["HttpOnly", "Secure", "SameSite=Lax or Strict", "A longer Max-Age"],
+    "answer": 2,
+    "why": "SameSite=Lax stops the cookie being sent on cross-site POSTs; Strict stops it on all cross-site requests. HttpOnly and Secure do not affect this."
+  },
+  {
+    "q": "A 'fetch link preview' feature blocks any URL containing '127.0.0.1' or 'localhost'. Why is this weak against SSRF?",
+    "options": ["Attackers can use other encodings, internal ranges or domains that resolve to internal IPs, plus redirects", "Link previews cannot be attacked", "It blocks too many legitimate public sites", "SSRF only works over UDP"],
+    "answer": 0,
+    "why": "String checks miss alternative IP formats, private ranges, cloud metadata addresses and DNS tricks. Validate the resolved IP, pin it and block redirects."
+  },
+  {
+    "q": "Which is the safest way to run ping with a user-supplied host in Python?",
+    "options": ["subprocess.run(f'ping -c 1 {host}', shell=True)", "os.system('ping -c 1 ' + host)", "subprocess.run('ping -c 1 ' + host.replace(';', ''), shell=True)", "Validate host as an IP address, then subprocess.run(['ping', '-c', '1', host])"],
+    "answer": 3,
+    "why": "An argument list avoids the shell, so metacharacters are never interpreted, and validation stops option-style input like a leading dash."
+  }
+]

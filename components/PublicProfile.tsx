@@ -4,60 +4,136 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useStore } from './Store';
 import { cloudEnabled, fetchPublicProfile } from '@/lib/supabase';
+import { profileVisibility } from '@/lib/community';
 import { badges as badgesOf, emptyState, streaks, points as pointsOf, counts, type State } from '@/lib/progress';
-import { LEVEL_LABEL, PROBLEMS } from '@/lib/dsa';
-import { ROLES } from '@/lib/catalog';
+import { ALL_ITEMS, LEVEL_LABEL, PROBLEMS } from '@/lib/dsa';
+import { ROLES, moduleInfo } from '@/lib/catalog';
+import { MODULE_CONTENT, moduleProgress } from '@/lib/modules';
 import { Heatmap, Badges } from './ProgressBits';
+import { IShare } from './icons';
+
+type Remote = { name: string; handle: string; state: State; joined?: string };
+
+function ShareButton({ handle, name }: { handle: string; name: string }) {
+  const [msg, setMsg] = useState('');
+  const share = async () => {
+    const url = `${window.location.origin}${window.location.pathname}?h=${encodeURIComponent(handle)}`;
+    const data = { title: `${name} on LearnD`, text: `${name}'s interview prep progress on LearnD`, url };
+    try {
+      if (navigator.share && window.matchMedia('(pointer: coarse)').matches) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(url);
+      setMsg('Link copied');
+    } catch (e) {
+      if ((e as Error)?.name === 'AbortError') return;
+      setMsg('Could not copy');
+    }
+    setTimeout(() => setMsg(''), 2000);
+  };
+  return <button className="btn" onClick={share}><IShare width={15} height={15} aria-hidden="true" /> {msg || 'Share profile'}</button>;
+}
 
 export function PublicProfile() {
   const h = (useSearchParams().get('h') || '').toLowerCase();
   const { state: mine, ready } = useStore();
-  const [remote, setRemote] = useState<{ name: string; handle: string; state: State } | null | 'missing'>(null);
-  const isMe = ready && h && mine.profile.handle === h;
+  const [remote, setRemote] = useState<Remote | null | 'missing' | 'private' | 'error'>(null);
+  const isMe = ready && !!h && mine.profile.handle === h;
 
   useEffect(() => {
     if (!h || isMe || !cloudEnabled) return;
-    fetchPublicProfile(h).then(r => {
-      if (!r) return setRemote('missing');
+    let live = true;
+    setRemote(null);
+    fetchPublicProfile(h).then(async r => {
+      if (!live) return;
+      if (!r) {
+        const v = await profileVisibility(h).catch(() => 'missing' as const);
+        if (live) setRemote(v === 'private' ? 'private' : 'missing');
+        return;
+      }
       const s = emptyState();
       s.profile = { ...s.profile, name: r.profile.display_name || r.profile.handle, handle: r.profile.handle, roles: r.profile.roles || [], level: r.profile.level };
       for (const d of r.progress) s.done[d.item_key] = { at: d.done_at, ...(d.score != null ? { score: d.score, of: d.max_score } : {}) };
       for (const a of r.activity) s.activity[a.day] = a.count;
-      setRemote({ name: s.profile.name, handle: r.profile.handle, state: s });
-    }).catch(() => setRemote('missing'));
+      setRemote({ name: s.profile.name, handle: r.profile.handle, state: s, joined: r.profile.created_at });
+    }).catch(() => { if (live) setRemote('error'); });
+    return () => { live = false; };
   }, [h, isMe]);
 
   if (!ready) return <div className="page"><div className="skeleton" style={{ height: 240 }} /></div>;
   if (!h) return <div className="page"><div className="empty">No profile named. Profiles live at /u/?h=handle.</div></div>;
-  const data = isMe ? { name: mine.profile.name, handle: mine.profile.handle, state: mine } : remote && remote !== 'missing' ? remote : null;
+
+  const data: Remote | null = isMe ? { name: mine.profile.name || mine.profile.handle, handle: mine.profile.handle, state: mine } : remote && typeof remote === 'object' ? remote : null;
   if (!data) {
-    if (!cloudEnabled || remote === 'missing') return <div className="page"><div className="empty">I couldn&apos;t find a public profile called @{h}.</div></div>;
+    if (!cloudEnabled) return <div className="page"><div className="empty">Public profiles need LearnD&apos;s online database, which isn&apos;t connected on this copy of the site.</div></div>;
+    if (remote === 'private') return (
+      <div className="page"><div className="empty">
+        <h3 style={{ marginTop: 0 }}>This profile is private</h3>
+        <p className="muted">@{h} has chosen to keep their progress to themselves.</p>
+        <Link className="btn" href="/leaderboard/">See the leaderboard</Link>
+      </div></div>
+    );
+    if (remote === 'missing') return <div className="page"><div className="empty">I couldn&apos;t find a profile called @{h}.</div></div>;
+    if (remote === 'error') return <div className="page"><div className="empty">I couldn&apos;t load this profile just now. Check your connection and try again.</div></div>;
     return <div className="page"><div className="skeleton" style={{ height: 240 }} /></div>;
   }
+
   const s = data.state;
   const st = streaks(s.activity);
   const c = counts(s);
+  const all = badgesOf(s);
+  const earned = all.filter(b => b.earned).length;
   const roleNames = s.profile.roles.map(r => ROLES.find(x => x.id === r)?.name).filter(Boolean);
-  const share = typeof window !== 'undefined' ? window.location.href : '';
+  const dsaDone = ALL_ITEMS.filter(i => s.done[`p:${i.key}`]).length;
+  const started = MODULE_CONTENT
+    .map(m => ({ id: m.id, name: moduleInfo(m.id).name, p: moduleProgress(s.done, m.id) }))
+    .filter(m => m.p.total > 0 && (m.p.read > 0 || m.p.quizzes > 0));
+  const daysActive = Object.values(s.activity).filter(n => n > 0).length;
+
   return (
     <div className="page">
       <div className="card profile-head">
-        <div className="avatar">{(data.name || data.handle).slice(0, 1).toUpperCase()}</div>
-        <div style={{ flex: 1 }}>
+        <div className="avatar lg">{(data.name || data.handle).slice(0, 1).toUpperCase()}</div>
+        <div style={{ flex: 1, minWidth: 180 }}>
           <h1 style={{ margin: 0 }}>{data.name}</h1>
           <p className="muted" style={{ margin: '2px 0 0' }}>@{data.handle}{s.profile.level ? ` · ${LEVEL_LABEL[s.profile.level]}` : ''}{roleNames.length ? ` · ${roleNames.join(', ')}` : ''}</p>
+          {data.joined ? <p className="tiny faint" style={{ margin: '4px 0 0' }}>Learning on LearnD since {new Date(data.joined).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</p> : null}
         </div>
-        {isMe && <button className="btn" onClick={() => navigator.clipboard?.writeText(share)}>Copy link</button>}
+        {(isMe ? mine.profile.isPublic : true) && data.handle ? <ShareButton handle={data.handle} name={data.name} /> : null}
       </div>
-      {isMe && !mine.profile.isPublic && <div className="callout small section">This is your profile. It&apos;s private right now, so only you see it. Turn it public in <Link href="/settings/">Settings</Link>.</div>}
+      {isMe && !mine.profile.isPublic && <div className="callout small section">This is your profile. It&apos;s private right now, so only you can see it. Turn it public in <Link href="/settings/">Settings</Link> to share it and appear on the leaderboard.</div>}
+
       <div className="grid four section">
         <div className="card kpi"><span className="label">Points</span><span className="big-number">{pointsOf(s)}</span></div>
-        <div className="card kpi"><span className="label">Streak</span><span className="big-number">{st.current}</span><span className="small muted">Longest {st.longest}</span></div>
-        <div className="card kpi"><span className="label">Solved</span><span className="big-number">{c.problems}</span><span className="small muted">of {PROBLEMS.length}</span></div>
-        <div className="card kpi"><span className="label">Articles</span><span className="big-number">{c.articles}</span></div>
+        <div className="card kpi"><span className="label">Current streak</span><span className="big-number">{st.current}</span><span className="small muted">{st.current === 1 ? 'day' : 'days'}</span></div>
+        <div className="card kpi"><span className="label">Longest streak</span><span className="big-number">{st.longest}</span><span className="small muted">{daysActive} active {daysActive === 1 ? 'day' : 'days'}</span></div>
+        <div className="card kpi"><span className="label">Badges</span><span className="big-number">{earned}</span><span className="small muted">of {all.length}</span></div>
       </div>
+
       <div className="card section"><h3>Activity</h3><Heatmap activity={s.activity} /></div>
-      <div className="section"><h2>Badges</h2><Badges badges={badgesOf(s).filter(b => b.earned)} />{badgesOf(s).every(b => !b.earned) && <p className="muted">No badges yet.</p>}</div>
+
+      <div className="card section">
+        <div className="row between wrap" style={{ marginBottom: 10 }}>
+          <h3 style={{ margin: 0 }}>Modules</h3>
+          <span className="small muted">{c.articles} articles read · {c.quizzes} quizzes · {c.problems} of {PROBLEMS.length} problems solved</span>
+        </div>
+        <div className="grid two">
+          <div>
+            <div className="row between small"><span>DSA path</span><span className="muted">{dsaDone}/{ALL_ITEMS.length}</span></div>
+            <div className="bar thin"><span style={{ width: `${ALL_ITEMS.length ? (dsaDone / ALL_ITEMS.length) * 100 : 0}%` }} /></div>
+          </div>
+          {started.map(m => (
+            <div key={m.id}>
+              <div className="row between small"><span>{m.name}</span><span className="muted">{m.p.read}/{m.p.total}{m.p.quizTotal ? ` · quizzes ${m.p.quizzes}/${m.p.quizTotal}` : ''}</span></div>
+              <div className="bar thin"><span style={{ width: `${m.p.total ? (m.p.read / m.p.total) * 100 : 0}%` }} /></div>
+            </div>
+          ))}
+        </div>
+        {!started.length ? <p className="small muted" style={{ marginBottom: 0 }}>No subject modules started yet.</p> : null}
+      </div>
+
+      <div className="section">
+        <div className="row between wrap"><h2>Badges</h2><span className="small muted">{earned} of {all.length} earned</span></div>
+        <Badges badges={all} />
+      </div>
     </div>
   );
 }

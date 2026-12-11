@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A team has 40 UI tests, 10 integration tests and 5 unit tests. Their pipeline takes an hour and fails randomly. What shape is this and what would you change?",
+    "options": ["A healthy test pyramid; add more UI tests", "The ice-cream cone anti-pattern; push most checks down to unit and integration tests", "A testing trophy; remove the unit tests", "A balanced suite; just add retries"],
+    "answer": 1,
+    "why": "Mostly UI tests with few unit tests is the inverted pyramid, or ice-cream cone. Moving logic checks down makes the suite faster, more stable and better at pinpointing failures."
+  },
+  {
+    "q": "In a test you replace the payment gateway with an object that always returns 'declined', and then you check the order status. What kind of test double is this?",
+    "options": ["A mock, because it verifies interactions", "A dummy", "A stub, because it supplies a canned answer", "A fake database"],
+    "answer": 2,
+    "why": "A stub feeds a canned response into the code under test so it takes a path. You then check the resulting state, not the calls."
+  },
+  {
+    "q": "Which test is most likely to be flaky?",
+    "options": ["A UI test that sleeps 2 seconds and then clicks a button that appears after an API call", "A pure function test with fixed inputs", "A unit test using an in-memory fake repository", "A parameterised test of a tax calculation"],
+    "answer": 0,
+    "why": "A fixed sleep assumes the API is always fast enough. When it is slower, the click fails. Waiting for a condition instead of a duration fixes it."
+  },
+  {
+    "q": "In TDD, why do you watch the new test fail before writing the code?",
+    "options": ["To measure how slow the test is", "To make the coverage report higher", "Because the framework requires one failure per run", "To prove the test can actually fail and checks the new behaviour"],
+    "answer": 3,
+    "why": "A test that passes before the code exists checks nothing useful. Seeing it fail for the right reason shows it really tests the new behaviour."
+  },
+  {
+    "q": "Why is the Checkout class in the examples easy to unit test?",
+    "options": ["It uses a global payment gateway", "It receives its payment gateway through the constructor, so a test can pass a double", "It catches every exception", "It has no return value"],
+    "answer": 1,
+    "why": "Dependency injection lets a test hand in a stub, mock or fake instead of a real gateway, so the unit can be tested in isolation."
+  },
+  {
+    "q": "A flaky test is blocking every merge. What is the best immediate step?",
+    "options": ["Delete it", "Add three automatic retries permanently", "Quarantine it so it still runs but does not block merges, assign an owner and fix the root cause", "Ask developers to re-run the pipeline until it passes"],
+    "answer": 2,
+    "why": "Quarantine keeps the signal without blocking the team, and an owner with a deadline makes sure the cause is fixed. Permanent retries and re-runs hide real failures."
+  },
+  {
+    "q": "In GoogleTest, what is the difference between EXPECT_EQ and ASSERT_EQ?",
+    "options": ["EXPECT_EQ records a failure and continues; ASSERT_EQ stops the current test", "ASSERT_EQ only works on integers", "EXPECT_EQ is for floating point values", "There is no difference"],
+    "answer": 0,
+    "why": "EXPECT_* is non-fatal so later checks still run. ASSERT_* is fatal and returns from the test, useful when continuing makes no sense."
+  }
+]

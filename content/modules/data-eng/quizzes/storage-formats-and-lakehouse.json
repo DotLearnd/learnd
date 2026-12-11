@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A query reads 3 of a table's 30 columns over a billion rows. Why is it much faster on columnar storage?",
+    "options": ["Only the 3 needed columns are read, and they compress well", "Columnar storage keeps everything in memory", "Columnar storage has no need for a WHERE clause", "Row storage cannot run GROUP BY"],
+    "answer": 0,
+    "why": "Columnar layouts store each column together, so the engine reads only the columns the query touches, and similar values compress tightly."
+  },
+  {
+    "q": "Your team sends order events through Kafka and the event schema gains new fields every few months. Which format suits the messages best?",
+    "options": ["CSV", "Parquet", "Avro", "Gzip-compressed JSON"],
+    "answer": 2,
+    "why": "Avro is row-based, fast to write one record at a time, and has clear schema evolution rules, which is why it is common for Kafka messages."
+  },
+  {
+    "q": "A Parquet query for 10 December skips a row group without decompressing it. What made that possible?",
+    "options": ["The file was gzip-compressed", "Min and max statistics in the file footer", "Hive-style partition folders", "The table has a primary key"],
+    "answer": 1,
+    "why": "Parquet stores per-row-group column statistics in the footer. If the range excludes the filter value, the reader skips the row group: predicate pushdown."
+  },
+  {
+    "q": "A lake table is partitioned by user_id and queries have become very slow. What is the most likely cause?",
+    "options": ["Parquet does not support integer partition columns", "Partition pruning only works on strings", "Columnar storage cannot filter by user", "Millions of folders full of tiny files"],
+    "answer": 3,
+    "why": "High-cardinality partition columns create huge numbers of small files. Engines then spend their time listing and opening files: the small files problem."
+  },
+  {
+    "q": "A Spark job reading one 20 GB .csv.gz file uses only one core. Why?",
+    "options": ["Gzip files cannot be split, so one task must read it all", "Spark reads CSV on the driver only", "CSV files have no schema", "Spark limits each file to one executor by default for all formats"],
+    "answer": 0,
+    "why": "Gzip must be decompressed from the beginning, so the file is not splittable. Parquet compresses blocks independently and stays splittable."
+  },
+  {
+    "q": "Which capability does a table format like Delta Lake or Iceberg add on top of plain Parquet files in a lake?",
+    "options": ["Columnar compression", "Atomic commits, so readers never see a half-written write", "The ability to store data in object storage", "SQL support in Spark"],
+    "answer": 1,
+    "why": "The metadata layer records which files form each table version; a commit is one atomic metadata change, which gives ACID behaviour, MERGE and time travel."
+  },
+  {
+    "q": "On BigQuery's on-demand pricing, which change most directly cuts the cost of a frequent query?",
+    "options": ["Adding more rows to the table", "Using SELECT * so the result is cached", "Selecting only needed columns and filtering on the partition column", "Running the query at night"],
+    "answer": 2,
+    "why": "On-demand BigQuery bills by bytes scanned. Reading fewer columns and pruning partitions reduces the bytes processed."
+  }
+]

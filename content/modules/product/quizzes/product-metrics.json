@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Which is the best north-star candidate for an exam-prep app?",
+    "options": ["Total app downloads since launch", "Number of ads shown", "Weekly active learners who complete at least one practice test", "Number of employees"],
+    "answer": 2,
+    "why": "It reflects the moment users get value, teams can influence it, and it leads long-term revenue. Total downloads is a vanity metric that only goes up."
+  },
+  {
+    "q": "1,000 users install the app and only 150 place a first order. Where is the biggest leak in the AARRR funnel?",
+    "options": ["Activation", "Referral", "Revenue", "Acquisition"],
+    "answer": 0,
+    "why": "Most new users never have a successful first experience. Spending more on acquisition would pour users into the same leak."
+  },
+  {
+    "q": "A retention table shows the newest cohort is worse at every week than older cohorts. What does this most likely mean?",
+    "options": ["Retention is measured wrongly for all cohorts", "Something changed for users who joined that week, such as a campaign, onboarding change or bug", "Older users are leaving", "The product has perfect retention"],
+    "answer": 1,
+    "why": "Cohorts isolate users by join date. A uniformly worse new cohort points to a change affecting new users, which an overall active-user number would hide."
+  },
+  {
+    "q": "Orders dropped sharply on one day. Segmenting shows the drop is only on Android app version 7.3, at the payment step. What is the most likely cause and action?",
+    "options": ["A competitor's discount; launch a counter-offer", "Seasonality; wait it out", "Users dislike the menu; redesign it", "A bug in that release's payment flow; check errors, pause the rollout and fix or roll back"],
+    "answer": 3,
+    "why": "A drop limited to one app version and one funnel step, starting at its rollout, points to a release bug rather than demand."
+  },
+  {
+    "q": "What does a p-value of 0.03 in an A/B test mean?",
+    "options": ["There is a 97% chance the treatment is better", "If the change had no real effect, a difference this large would appear about 3% of the time", "The treatment improved the metric by 3%", "3% of users saw the treatment"],
+    "answer": 1,
+    "why": "A p-value is computed assuming no real effect. It is not the probability that the treatment works."
+  },
+  {
+    "q": "A test planned for a 50/50 split ends with 53% of users in control and 47% in treatment, on a large sample. What should you do?",
+    "options": ["Investigate sample ratio mismatch before trusting the results", "Ship the treatment if it won", "Ignore it, splits never match exactly", "Re-weight the groups and report the result"],
+    "answer": 0,
+    "why": "A significant deviation from the planned split signals a bug in assignment or logging, which can bias the comparison."
+  },
+  {
+    "q": "Baseline conversion is 10% and you want 80% power to detect a 1 percentage point absolute lift at 5% significance. Using the 16 x p(1-p) / d squared rule, about how many users per group do you need?",
+    "options": ["About 1,440", "About 144", "About 14,400", "About 1,440,000"],
+    "answer": 2,
+    "why": "16 x 0.1 x 0.9 / 0.01 squared = 1.44 / 0.0001 = 14,400 users per group."
+  },
+  {
+    "q": "In a food delivery marketplace, why can a simple user-level A/B test of a new dispatch algorithm give misleading results?",
+    "options": ["Users cannot be randomised", "Treatment and control users share the same delivery partners, so one group's change affects the other", "Delivery apps have no metrics", "p-values do not work for delivery times"],
+    "answer": 1,
+    "why": "Network effects break independence between groups. Geographic or time-based (switchback) randomisation is used instead."
+  }
+]

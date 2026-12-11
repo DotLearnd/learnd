@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A user changes /api/orders/5512 to /api/orders/5513 in their browser and sees another customer's order. Which OWASP Top 10:2025 category is this?",
+    "options": ["A05 Injection", "A01 Broken Access Control", "A04 Cryptographic Failures", "A09 Security Logging and Alerting Failures"],
+    "answer": 1,
+    "why": "This is an IDOR: the server fetched the object without checking ownership, a classic access control failure."
+  },
+  {
+    "q": "In the 2025 edition, where does server-side request forgery (SSRF) belong?",
+    "options": ["It is still its own category at A10", "It was removed from the list entirely", "It is part of A01 Broken Access Control", "It moved into A05 Injection"],
+    "answer": 2,
+    "why": "The 2025 edition consolidated SSRF into Broken Access Control, and A10 is now Mishandling of Exceptional Conditions."
+  },
+  {
+    "q": "A popular npm package's maintainer account is hijacked and a malicious version is published. Your build pulls it automatically. Which category fits best?",
+    "options": ["A03 Software Supply Chain Failures", "A02 Security Misconfiguration", "A07 Authentication Failures", "A06 Insecure Design"],
+    "answer": 0,
+    "why": "The weakness is in the chain of third-party code and build inputs your software depends on, which A03 covers."
+  },
+  {
+    "q": "A password reset sends a 4-digit code and allows unlimited guesses. The code itself has no bugs. Which category describes the root problem?",
+    "options": ["A05 Injection", "A04 Cryptographic Failures", "A08 Software or Data Integrity Failures", "A06 Insecure Design"],
+    "answer": 3,
+    "why": "The flaw is in the design (too few combinations, no attempt limit), so even perfect implementation is insecure."
+  },
+  {
+    "q": "During a funds transfer, the debit succeeds, an exception is thrown before the credit, and nothing is rolled back. Which 2025 category covers this?",
+    "options": ["A09 Security Logging and Alerting Failures", "A10 Mishandling of Exceptional Conditions", "A01 Broken Access Control", "A03 Software Supply Chain Failures"],
+    "answer": 1,
+    "why": "A10 covers failures to anticipate and handle abnormal conditions, including leaving multi-step operations in an inconsistent state."
+  },
+  {
+    "q": "An application loads a script from a third-party CDN. What protects users if that CDN file is replaced with malicious code?",
+    "options": ["Serving the page over HTTP/2", "A longer Cache-Control max-age", "Subresource Integrity, so the browser refuses a file whose hash does not match", "Setting the cookie to HttpOnly"],
+    "answer": 2,
+    "why": "The integrity attribute pins the expected hash; a tampered file fails the check and is not executed. This is an A08 integrity control."
+  },
+  {
+    "q": "Which is the best first defence against SQL injection?",
+    "options": ["Parameterised queries that keep data separate from the SQL code", "Escaping single quotes by hand", "Hiding database error messages", "Using POST instead of GET"],
+    "answer": 0,
+    "why": "Parameters are sent separately from the query text, so input can never change the query's structure. The others are partial or irrelevant."
+  },
+  {
+    "q": "A production site shows full stack traces with file paths and library versions when an error occurs. Which category is this mainly?",
+    "options": ["A07 Authentication Failures", "A04 Cryptographic Failures", "A08 Software or Data Integrity Failures", "A02 Security Misconfiguration"],
+    "answer": 3,
+    "why": "Debug output left on in production is a deployment and configuration problem. It also overlaps with A10 when errors are mishandled."
+  }
+]

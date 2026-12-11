@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Where should a service's database password come from in a twelve-factor app?",
+    "options": ["A constant in the source code", "A config file committed to the repository", "The environment, injected at runtime from a secrets manager", "The first request's headers"],
+    "answer": 2,
+    "why": "Config, especially secrets, lives outside the code and is provided by the environment, so the same build runs everywhere and secrets stay out of the repository."
+  },
+  {
+    "q": "A payment provider is having a brief outage. 10,000 clients retry every 100 ms with no jitter. What is the risk?",
+    "options": ["Synchronised retry waves that keep the provider overloaded", "Retries will be ignored", "Clients will run out of memory immediately", "Nothing; fixed retries are always safe"],
+    "answer": 0,
+    "why": "Fixed, simultaneous retries multiply load in waves; exponential backoff with jitter spreads them out and lets the service recover."
+  },
+  {
+    "q": "Which response should a client NOT retry unchanged?",
+    "options": ["503 Service Unavailable", "504 Gateway Timeout", "A connection reset", "400 Bad Request"],
+    "answer": 3,
+    "why": "A 400 means the request itself is wrong, so repeating it will fail again; the others are typically transient."
+  },
+  {
+    "q": "A circuit breaker is open. What happens to new calls to the dependency?",
+    "options": ["They are queued until the dependency recovers", "They fail fast or use a fallback without being sent", "They are retried three times each", "They are sent to a random other service"],
+    "answer": 1,
+    "why": "The open state stops sending calls so the caller stays responsive and the failing dependency gets room to recover."
+  },
+  {
+    "q": "You want a bad release to affect as few users as possible and roll back automatically based on metrics. Which strategy fits?",
+    "options": ["Big-bang deploy to all servers", "Blue-green with a manual switch", "Canary release with automated analysis", "Rolling deploy with no monitoring"],
+    "answer": 2,
+    "why": "A canary exposes a small share of traffic first and only widens if its errors and latency match the stable version."
+  },
+  {
+    "q": "Your liveness probe checks the database. The database has a 2-minute outage. What happens?",
+    "options": ["Kubernetes restarts every healthy app instance repeatedly, making recovery worse", "Nothing", "Traffic is moved to another region automatically", "The database restarts"],
+    "answer": 0,
+    "why": "Liveness failures trigger restarts; checking dependencies there turns a database blip into a restart loop. Use readiness for dependency checks."
+  },
+  {
+    "q": "During every deploy a few requests fail with connection errors. What is the most likely missing piece?",
+    "options": ["A bigger database", "More replicas", "Longer cache TTLs", "Graceful shutdown: fail readiness, drain in-flight requests, then exit on SIGTERM"],
+    "answer": 3,
+    "why": "Exiting immediately on SIGTERM drops in-flight requests and any traffic still routed before the load balancer updates."
+  },
+  {
+    "q": "A client gave your API a 2-second deadline and you have used 1.6 seconds. How long should your call to the next service wait at most?",
+    "options": ["Its normal 5-second timeout", "About 0.4 seconds, the remaining budget", "No timeout", "2 seconds"],
+    "answer": 1,
+    "why": "Propagating the deadline avoids doing work after the caller has already given up; the downstream call gets only the remaining time."
+  }
+]

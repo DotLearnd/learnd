@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Why is a per-user salt added before hashing passwords?",
+    "options": ["It makes each hash slower to compute", "It lets the server decrypt the password later", "It makes identical passwords produce different hashes and defeats precomputed tables", "It replaces the need for a slow hash function"],
+    "answer": 2,
+    "why": "Salts make every hash unique, so rainbow tables and spotting shared passwords fail. Slowness comes from the work factor, not the salt."
+  },
+  {
+    "q": "Which is the best choice for storing passwords in a new system, according to current OWASP guidance?",
+    "options": ["SHA-256 with a salt", "Argon2id", "AES-256 encryption", "MD5 with a pepper"],
+    "answer": 1,
+    "why": "Argon2id is slow and memory-hard, which makes guessing expensive. Fast hashes and encryption are the wrong tools."
+  },
+  {
+    "q": "A team must be able to log a user out of every device instantly after a stolen laptop is reported. Which design makes this easiest?",
+    "options": ["Long-lived JWTs with no server-side state", "Storing the password in localStorage", "HS256 JWTs signed with a longer secret", "Server-side sessions that can be deleted from the store"],
+    "answer": 3,
+    "why": "Deleting the sessions revokes them on the next request. Stateless JWTs stay valid until they expire unless you add a deny list."
+  },
+  {
+    "q": "A JWT arrives with header {\"alg\": \"none\"}. What should a correctly written server do?",
+    "options": ["Reject it, because the server must enforce its expected algorithm and never trust the token's alg", "Accept it if the payload's exp is in the future", "Accept it and treat it as read-only", "Re-sign it with the server's key"],
+    "answer": 0,
+    "why": "Letting the token choose its algorithm enabled the classic 'none' and algorithm-confusion attacks. Verify with the fixed, expected algorithm and key."
+  },
+  {
+    "q": "In the authorisation code flow with PKCE, what stops an attacker who intercepts the authorisation code from using it?",
+    "options": ["The code is encrypted with the user's password", "The token request must include the code_verifier whose hash matches the earlier code_challenge", "The code expires after one year", "The resource server checks the user's IP address"],
+    "answer": 1,
+    "why": "Only the client that generated the verifier knows it. The authorisation server hashes it and compares with the challenge sent at the start."
+  },
+  {
+    "q": "Your app wants to know who the user is when they click 'Sign in with Google'. What should it rely on?",
+    "options": ["The OAuth access token alone", "The user's email from the URL", "A validated OpenID Connect ID token (signature, iss, aud, exp, nonce)", "A cookie set by Google on your domain"],
+    "answer": 2,
+    "why": "OIDC's ID token is designed to tell the client who logged in. An access token is meant for an API and is not proof of identity for your app."
+  },
+  {
+    "q": "Which MFA method is resistant to real-time phishing through a look-alike website?",
+    "options": ["SMS one-time codes", "TOTP codes from an authenticator app", "Security questions", "Passkeys or WebAuthn security keys"],
+    "answer": 3,
+    "why": "WebAuthn credentials are bound to the site's origin by the browser, so a fake domain cannot get a usable signature. Codes can be typed into a fake site and relayed."
+  },
+  {
+    "q": "A rule says nurses may view records only for patients in their own ward during their shift. Which model expresses this most naturally?",
+    "options": ["ABAC, using user, resource and time attributes", "Plain RBAC with a single 'nurse' role", "A shared admin password", "Discretionary access set by each patient"],
+    "answer": 0,
+    "why": "The decision depends on ward and time, which are attributes. Pure RBAC would need a role per ward and shift."
+  }
+]

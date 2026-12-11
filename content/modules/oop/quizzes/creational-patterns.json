@@ -1,0 +1,44 @@
+[
+  {
+    "q": "In Java double-checked locking, what goes wrong if the instance field is not declared volatile?",
+    "options": ["Nothing, synchronized is enough", "The class cannot be loaded", "Another thread may see a non-null reference to an object whose constructor has not finished", "Two locks are created"],
+    "answer": 2,
+    "why": "Without volatile, the write of the reference can be reordered before the constructor's writes. A thread on the fast path, which takes no lock, can then use a half-built object."
+  },
+  {
+    "q": "Which C++ singleton is thread-safe without any explicit mutex (C++11 or later)?",
+    "options": ["A static pointer checked with if (!p) p = new T;", "A function returning a reference to a function-local static object", "A global object in a header file", "A class with a public constructor"],
+    "answer": 1,
+    "why": "C++11 guarantees that a block-scope static is initialised exactly once even under concurrent calls; other threads wait for initialisation to finish."
+  },
+  {
+    "q": "A UI kit must guarantee that dark-theme buttons are only ever used with dark-theme checkboxes and sliders. Which pattern fits?",
+    "options": ["Abstract factory", "Prototype", "Singleton", "Builder"],
+    "answer": 0,
+    "why": "An abstract factory creates a whole family of related products, so a client given DarkFactory can only get matching dark components."
+  },
+  {
+    "q": "A Pizza constructor takes size, crust, cheese, and six optional toppings, and callers keep passing arguments in the wrong order. What is the best fix?",
+    "options": ["Factory method", "Make Pizza a singleton", "Prototype", "Builder with named, chainable steps and validation in build()"],
+    "answer": 3,
+    "why": "Builder replaces long, error-prone constructor calls with readable named steps and can validate the combination before creating the object."
+  },
+  {
+    "q": "You clone a Document prototype with a shallow copy and append a section to the clone's sections list. What happens to the original?",
+    "options": ["Nothing, copies are always independent", "Its sections list also gains the new section", "The program throws an error", "The original's title changes"],
+    "answer": 1,
+    "why": "A shallow copy shares nested mutable objects. Both documents point to the same list, so a change through one is visible through the other."
+  },
+  {
+    "q": "What distinguishes the GoF factory method from a 'simple factory'?",
+    "options": ["Factory method relies on subclasses overriding a creation method; a simple factory is usually one function with a switch", "They are identical", "A simple factory always returns a singleton", "Factory method can only create one class"],
+    "answer": 0,
+    "why": "In factory method the base class defines an overridable creation method and each subclass picks the concrete product. A simple factory centralises the choice in one place, typically with conditionals."
+  },
+  {
+    "q": "Why do many teams avoid singletons even when only one instance is needed?",
+    "options": ["Singletons are slower to call", "They cannot hold state", "They are not allowed in Java", "Global access hides dependencies and makes tests share state; creating one instance and injecting it avoids that"],
+    "answer": 3,
+    "why": "The single instance is fine; the global access point is the problem. Injecting one instance keeps dependencies visible and lets tests pass fakes."
+  }
+]

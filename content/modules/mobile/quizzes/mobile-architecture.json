@@ -1,0 +1,50 @@
+[
+  {
+    "q": "What is the key difference between a presenter in MVP and a ViewModel in MVVM?",
+    "options": ["The ViewModel holds no reference to the view; the view observes its state", "The presenter cannot call the repository", "ViewModels can only be used with Compose", "Presenters survive configuration changes automatically"],
+    "answer": 0,
+    "why": "A presenter calls methods on a view interface it holds. A ViewModel only exposes observable state, so it cannot leak the view and is simpler to test."
+  },
+  {
+    "q": "A UIKit view controller has grown to 3,000 lines with networking, parsing and formatting logic. Which nickname describes this?",
+    "options": ["Spaghetti MVP", "Massive View Controller", "God ViewModel", "Clean MVC"],
+    "answer": 1,
+    "why": "UIKit's MVC tends to push all logic into the view controller, which is tightly bound to its view and hard to test."
+  },
+  {
+    "q": "A screen sometimes shows a spinner and an error at the same time because two separate observable fields update independently. Which approach prevents this?",
+    "options": ["Adding more LiveData fields", "Moving logic into the activity", "Modelling the screen as one immutable state produced by a reducer (MVI style)", "Using a service locator"],
+    "answer": 2,
+    "why": "A single state object updated through one function makes impossible combinations easy to rule out and every transition explicit."
+  },
+  {
+    "q": "In clean architecture, which direction do source code dependencies point?",
+    "options": ["From domain to data", "From data to presentation", "In any direction as long as there are no cycles", "Inward, toward the domain layer"],
+    "answer": 3,
+    "why": "Presentation and data depend on the domain; the domain depends on nothing platform-specific. Interfaces in the domain are implemented by the data layer."
+  },
+  {
+    "q": "How can a domain use case call a repository without depending on Retrofit or Room?",
+    "options": ["By using reflection", "The domain defines a repository interface and the data layer implements it", "By copying the network code into the use case", "Use cases never need data"],
+    "answer": 1,
+    "why": "This is dependency inversion: the inner layer owns the abstraction, the outer layer provides the implementation."
+  },
+  {
+    "q": "What is the main practical benefit of constructor injection?",
+    "options": ["Tests can pass fake dependencies, and each class's dependencies are visible in its constructor", "It makes apps start faster", "It removes the need for interfaces", "It is required by Kotlin"],
+    "answer": 0,
+    "why": "A class that receives its dependencies can be given fakes in tests and different implementations in production, with nothing hidden."
+  },
+  {
+    "q": "In unidirectional data flow, how does a button tap change what the screen shows?",
+    "options": ["The button edits the text view directly", "The view writes into the database", "The UI sends an event up; the state holder produces new state that flows down to the UI", "The repository calls the view"],
+    "answer": 2,
+    "why": "Events go up and state comes down. The UI never mutates state itself, so there is one source of truth."
+  },
+  {
+    "q": "A team adds a use case class that only forwards one call to a repository, for every method in the app. What is a fair criticism?",
+    "options": ["Use cases must be written in Java", "The domain layer is optional; add use cases when logic is reused or complex", "Use cases should call the UI", "Repositories should be removed instead"],
+    "answer": 1,
+    "why": "Google's architecture guidance treats the domain layer as optional. Pass-through use cases add files without adding value."
+  }
+]

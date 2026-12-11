@@ -1,0 +1,44 @@
+[
+  {
+    "q": "You add a second app server behind a load balancer and users start getting logged out at random. What is the most likely cause?",
+    "options": ["Sessions are stored in each server's memory", "The load balancer uses round robin", "The database is too slow", "TLS is terminated at the load balancer"],
+    "answer": 0,
+    "why": "In-memory sessions exist only on the server that created them; a request routed to the other server finds no session. Move sessions to a shared store."
+  },
+  {
+    "q": "Which is a real limitation of vertical scaling?",
+    "options": ["It requires rewriting the app to be stateless", "It needs a load balancer", "There is a ceiling on machine size and the machine is still a single point of failure", "It cannot be used for databases"],
+    "answer": 2,
+    "why": "Scaling up is simple but bounded by the largest machine you can buy, and one machine failing still takes everything down."
+  },
+  {
+    "q": "Some requests to your service are file uploads that take 30 seconds, others take 20 ms. Which balancing algorithm suits this best?",
+    "options": ["Round robin", "Random", "IP hash", "Least connections"],
+    "answer": 3,
+    "why": "Least connections sends new work to the server with the fewest requests in flight, so slow uploads do not pile up on one server."
+  },
+  {
+    "q": "You want /api/* to go to one pool of servers and /static/* to another. What do you need?",
+    "options": ["A layer 4 load balancer", "A layer 7 load balancer or reverse proxy", "DNS round robin", "A push CDN"],
+    "answer": 1,
+    "why": "Routing by URL path requires understanding HTTP, which is layer 7; a layer 4 balancer only sees IPs and ports."
+  },
+  {
+    "q": "You changed app.js but users still get the old version from the CDN. What is the cleanest long-term fix?",
+    "options": ["Set the cache lifetime to zero for all files", "Ask users to clear their browser cache", "Serve the file from the origin only", "Publish files under versioned names such as app.8c1f2e.js and reference the new name"],
+    "answer": 3,
+    "why": "A new content-based name is a new URL, so caches fetch it fresh while old copies expire harmlessly; you keep long cache lifetimes."
+  },
+  {
+    "q": "Which job is a reverse proxy typically NOT used for?",
+    "options": ["Letting employees' browsers reach the internet through a company gateway", "Terminating TLS", "Compressing responses", "Serving static files"],
+    "answer": 0,
+    "why": "Acting on behalf of clients going out to the internet is a forward proxy; a reverse proxy acts on behalf of servers."
+  },
+  {
+    "q": "Why is horizontal scaling usually applied to app servers before databases?",
+    "options": ["Databases cannot run on more than one machine", "Stateless app servers are interchangeable, while splitting a database's data is much harder", "App servers are more expensive", "Load balancers cannot talk to databases"],
+    "answer": 1,
+    "why": "Stateless servers can be cloned freely; a database holds state, so scaling it out needs replication or sharding, which brings consistency trade-offs."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A model's 'transactions in the last hour' feature is computed with a nightly SQL job for training but with streaming code in production, and the two disagree slightly. What is this problem called?",
+    "options": ["Concept drift", "Train-serve skew", "Label delay", "Position bias"],
+    "answer": 1,
+    "why": "Different computation paths for training and serving give the model different inputs in production than it learned from."
+  },
+  {
+    "q": "A bank needs a fraud decision during payment authorisation. Which serving mode fits?",
+    "options": ["Online inference with low-latency feature lookups", "Weekly batch scoring", "Monthly batch scoring with manual review", "No model; only quarterly reports"],
+    "answer": 0,
+    "why": "The decision is part of the request and must use fresh context within a tight latency budget, so it needs real-time inference."
+  },
+  {
+    "q": "Fraudsters change tactics so that previously predictive signals stop working, even though input distributions look similar. What is this?",
+    "options": ["Data drift", "Feature leakage", "A cold start", "Concept drift"],
+    "answer": 3,
+    "why": "Concept drift is a change in the relationship between inputs and the label, which can happen without visible input changes."
+  },
+  {
+    "q": "Fraud labels arrive about four weeks after each transaction. Which is the best early warning that the model is degrading?",
+    "options": ["Waiting for next quarter's chargeback report", "Training loss on last year's data", "Drift in input features and in the score distribution", "The number of features in the model"],
+    "answer": 2,
+    "why": "Input and prediction drift can be measured immediately without labels, so they signal trouble long before labels confirm it."
+  },
+  {
+    "q": "Why does a recommender use a cheap candidate-generation stage before a heavy ranking model?",
+    "options": ["Ranking every one of millions of items per request would be too slow", "Ranking models cannot use user features", "Candidate generation improves label quality", "It removes the need for A/B tests"],
+    "answer": 0,
+    "why": "Retrieval narrows millions of items to hundreds cheaply so the expensive ranker fits within the latency budget."
+  },
+  {
+    "q": "What does 'point-in-time correct' mean when building training data from a feature store?",
+    "options": ["Features are recomputed with today's values for all rows", "Each training row uses only feature values that existed at that row's timestamp", "All timestamps are rounded to the nearest hour", "Rows are sorted by time before shuffling"],
+    "answer": 1,
+    "why": "Using later values would leak future information into training and inflate offline metrics."
+  },
+  {
+    "q": "A new fraud model looks better offline. What is the safest next step before it makes live decisions?",
+    "options": ["Replace the production model immediately", "Delete the old model to save cost", "Retrain it on the test set", "Run it in shadow mode on live traffic, then canary it with rollback ready"],
+    "answer": 3,
+    "why": "Shadow and canary deployments reveal real-traffic differences, latency and business impact while limiting risk."
+  },
+  {
+    "q": "A brand-new user opens the shopping app. What is a sensible way to recommend items?",
+    "options": ["Show nothing until they have 50 purchases", "Use the ranker with all history features set to zero and no fallback", "Fall back to popular or trending items, optionally by location, until behaviour accumulates", "Recommend random items forever"],
+    "answer": 2,
+    "why": "This is the cold-start problem; popularity and context-based candidates work until personal history exists."
+  }
+]

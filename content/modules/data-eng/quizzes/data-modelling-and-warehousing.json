@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A dashboard query reads two years of orders, groups them by city and week, and sums the amount. Which kind of workload is this?",
+    "options": ["OLTP, because it reads the orders table", "OLAP, because it scans and aggregates many rows", "OLTP, because it needs exact numbers", "Neither; it is a streaming workload"],
+    "answer": 1,
+    "why": "Scanning and aggregating large amounts of history for analysis is the defining OLAP pattern. OLTP is many small reads and writes by key."
+  },
+  {
+    "q": "You are asked to design a fact table for an e-commerce site. What should you decide first?",
+    "options": ["Which columns to index", "Whether to use a star or snowflake schema", "Which BI tool will read it", "The grain: what one row represents"],
+    "answer": 3,
+    "why": "Every dimension and measure has to be true at the chosen grain, so the grain comes first. Getting it wrong causes double counting."
+  },
+  {
+    "q": "A customer moved from Pune to Bengaluru. Reports must show old orders under Pune and new ones under Bengaluru. Which SCD type fits?",
+    "options": ["Type 2: close the old row and insert a new version", "Type 1: overwrite the city", "Type 3: add a previous_city column", "Type 0: never change the row"],
+    "answer": 0,
+    "why": "Type 2 keeps each version as its own row with its own surrogate key, so every fact stays linked to the city that was true when it happened."
+  },
+  {
+    "q": "After joining fact_orders to a Type 2 dim_customer, total revenue is three times too high. What is the most likely cause?",
+    "options": ["The fact table uses a periodic snapshot grain", "The join used the natural customer_id instead of the surrogate key", "Order amount is a semi-additive measure", "The dimension was snowflaked"],
+    "answer": 1,
+    "why": "A natural key matches every historical version of the customer, so each order is repeated once per version. Joining on the surrogate key matches exactly one row."
+  },
+  {
+    "q": "Which measure is semi-additive?",
+    "options": ["Order amount", "Number of items sold", "Account balance at end of day", "Conversion rate"],
+    "answer": 2,
+    "why": "Balances can be summed across accounts but not across days. Amount and item count are fully additive; conversion rate is non-additive."
+  },
+  {
+    "q": "Why do most teams prefer a star schema over a snowflake schema in a columnar warehouse?",
+    "options": ["Snowflake schemas cannot have a date dimension", "Star schemas store less data", "Star schemas avoid the need for fact tables", "Fewer joins make queries simpler, and compression makes repeated text cheap"],
+    "answer": 3,
+    "why": "Flat dimensions mean one join per dimension, which is easier for analysts, and columnar compression removes most of the storage cost of repetition."
+  },
+  {
+    "q": "In a data vault, where are a customer's changing attributes such as email and city stored?",
+    "options": ["In a hub", "In a link", "In a satellite", "In a fact table"],
+    "answer": 2,
+    "why": "Satellites hold descriptive attributes with load timestamps, keeping full history. Hubs hold business keys and links hold relationships."
+  }
+]

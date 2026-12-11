@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A bank wants to group customers by spending behaviour, but has no labels saying which group anyone belongs to. Which kind of learning fits?",
+    "options": ["Supervised classification", "Unsupervised clustering", "Reinforcement learning", "Supervised regression"],
+    "answer": 1,
+    "why": "There are no labels and the goal is to discover structure, which is exactly what unsupervised clustering does."
+  },
+  {
+    "q": "Training error is 2% and validation error is 25%. What is the most likely diagnosis?",
+    "options": ["Underfitting, so add features", "Irreducible noise in the labels", "The learning rate is too low", "Overfitting, so the model has high variance"],
+    "answer": 3,
+    "why": "A large gap between low training error and high validation error means the model has memorised the training sample rather than generalised."
+  },
+  {
+    "q": "Both training and validation error are high and close together. Which action is most likely to help?",
+    "options": ["Use a more flexible model or add better features", "Collect more data of the same kind", "Increase the regularisation strength", "Add dropout"],
+    "answer": 0,
+    "why": "This is underfitting (high bias). More data and more regularisation help variance, not bias; you need more model capacity or more informative features."
+  },
+  {
+    "q": "You are forecasting daily demand. How should you build the validation set?",
+    "options": ["Random 20% of days", "Every fifth day", "The most recent period after the training period", "The days with the highest demand"],
+    "answer": 2,
+    "why": "Time-ordered data must be split by time so the model never trains on the future of the period it is evaluated on."
+  },
+  {
+    "q": "Which regularisation tends to set many weights to exactly zero?",
+    "options": ["L2 (ridge)", "L1 (lasso)", "Early stopping", "Data augmentation"],
+    "answer": 1,
+    "why": "The absolute-value penalty of L1 has a corner at zero, so the optimum often puts weights exactly at zero, producing a sparse model."
+  },
+  {
+    "q": "Why use stratified k-fold cross-validation for a fraud dataset where 1% of rows are fraud?",
+    "options": ["It trains faster", "It removes the need for a test set", "It balances the classes to 50/50 in each fold", "It keeps roughly the same 1% fraud rate in every fold"],
+    "answer": 3,
+    "why": "Stratification preserves the class ratio per fold, so no fold ends up with almost no fraud cases and the scores stay comparable."
+  },
+  {
+    "q": "A fraud model scores brilliantly offline but fails in production. The training data had a column 'chargeback_filed'. What went wrong?",
+    "options": ["Data leakage: the column is only known after the outcome", "The model underfits", "The test set was too small", "The learning rate was too high"],
+    "answer": 0,
+    "why": "A chargeback is filed after fraud happens, so it is not available at prediction time; the model learned to rely on information from the future."
+  }
+]

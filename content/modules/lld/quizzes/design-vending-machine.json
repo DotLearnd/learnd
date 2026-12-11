@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A vending machine written with an enum has a switch over 4 states in each of 5 action methods. Product asks for a new 'card payment pending' state. Why is the State pattern better here?",
+    "options": ["It runs faster", "Each state's behaviour lives in one class, so the new state is mostly one new class instead of edits to every switch", "It removes the need for transitions", "Enums cannot have more than 4 values"],
+    "answer": 1,
+    "why": "With switches, rules for one state are spread across all methods. The State pattern groups them and keeps the machine free of state checks."
+  },
+  {
+    "q": "In the State pattern design, who decides that the machine moves from Collecting money to Idle after dispensing?",
+    "options": ["The Collecting money state object, as part of handling insertMoney", "The client code that pressed the button", "The Inventory class", "A global scheduler"],
+    "answer": 0,
+    "why": "States trigger their own transitions. This is what distinguishes State from Strategy, where the client picks the behaviour."
+  },
+  {
+    "q": "A customer inserts a ₹50 note for a ₹37 item, and the cash box has no ₹1 or ₹2 coins. What should the machine do?",
+    "options": ["Dispense and give ₹10 change", "Dispense and owe the customer ₹13", "Keep the ₹50 and dispense nothing", "Refuse the sale and return the ₹50 note"],
+    "answer": 3,
+    "why": "₹13 needs a ₹1 or ₹2 coin. Change must be checked before dispensing, and if it can't be made, the inserted money is returned."
+  },
+  {
+    "q": "On cancel, why should the machine return the exact coins and notes inserted rather than the same amount in any denominations?",
+    "options": ["It is faster to count", "Laws require it", "The inserted coins are known to be available, while other denominations might not be", "Customers prefer new coins"],
+    "answer": 2,
+    "why": "Returning the inserted money always succeeds. Recomputing change from the cash box could fail or drain coins needed for other sales."
+  },
+  {
+    "q": "₹6 change is due and the cash box holds one ₹5 coin and three ₹2 coins. What does greedy change-making do?",
+    "options": ["Gives 5 and then fails, though 2+2+2 would work", "Gives 2+2+2", "Gives 5+1", "Gives 5 and a ₹2 coin"],
+    "answer": 0,
+    "why": "Greedy takes the largest coin first, leaving ₹1 that can't be made. With limited coin counts, a small dynamic-programming search finds 2+2+2."
+  },
+  {
+    "q": "The State classes in this design hold no fields; all sale data is on VendingMachine. What does that allow?",
+    "options": ["States can be deleted after use", "One shared instance of each state can be reused by every machine", "Each state must be a singleton by law", "Nothing, it is just style"],
+    "answer": 1,
+    "why": "Stateless state objects can be shared safely, which avoids creating new objects on every transition."
+  },
+  {
+    "q": "When should an admin be allowed to restock and collect cash?",
+    "options": ["At any time", "Only while a customer is in Collecting money", "Only in the Out-of-service state, after authentication, so no sale is in progress", "Only when the machine is completely empty"],
+    "answer": 2,
+    "why": "Restricting admin actions to a maintenance state prevents changes to stock or cash in the middle of a customer's sale."
+  }
+]

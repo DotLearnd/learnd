@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Monthly salaries are 30, 35, 40, 45, 50, 55 and 400 thousand. Which statistic best describes a typical salary?",
+    "options": ["The mean, about 93.6", "The range, 370", "The median, 45", "The standard deviation"],
+    "answer": 2,
+    "why": "One extreme value pulls the mean above six of the seven salaries. The median is robust to that outlier."
+  },
+  {
+    "q": "You need to forecast next quarter's total revenue from the number of expected orders. Which average of order value should you multiply by?",
+    "options": ["The mean, because mean times count gives the total", "The median, because it ignores outliers", "The mode", "The p90"],
+    "answer": 0,
+    "why": "Totals are sums, and the mean is exactly sum divided by count. The median would understate a right-skewed total."
+  },
+  {
+    "q": "Why is sample variance computed by dividing by n − 1 instead of n?",
+    "options": ["To make the number smaller", "Because one value is always an outlier", "Because variance is measured in squared units", "Because deviations from the sample mean underestimate spread around the true mean"],
+    "answer": 3,
+    "why": "The sample mean is fitted to the sample, so deviations from it are slightly too small on average. Dividing by n − 1 removes that bias."
+  },
+  {
+    "q": "An API has a mean latency of 100 ms but users complain about slowness. Which metric is most likely to reveal the problem?",
+    "options": ["The mode latency", "p99 latency", "The minimum latency", "The mean latency per hour"],
+    "answer": 1,
+    "why": "Percentiles show the tail. A slow 1% of requests is invisible in the mean but obvious in p99."
+  },
+  {
+    "q": "A histogram of daily orders has two clear peaks. What is the best next step?",
+    "options": ["Report the mean, since it lies between the peaks", "Remove the smaller peak as outliers", "Look for two mixed groups, such as weekdays and weekends, and summarise them separately", "Log-transform the data"],
+    "answer": 2,
+    "why": "Bimodal data usually mixes two populations. A single mean would describe neither."
+  },
+  {
+    "q": "Umbrella sales and dengue cases rise together across months. What is the most likely explanation?",
+    "options": ["A confounder, the monsoon, drives both", "Umbrellas cause dengue", "Dengue causes umbrella purchases", "Simpson's paradox"],
+    "answer": 0,
+    "why": "Rain increases both umbrella purchases and mosquito breeding. A third variable creates the correlation."
+  },
+  {
+    "q": "Two variables follow a perfect U-shape. What Pearson correlation would you expect?",
+    "options": ["Close to +1", "Close to −1", "Exactly 0.5", "Close to 0, because Pearson only captures linear relationships"],
+    "answer": 3,
+    "why": "The rising and falling halves cancel out in a linear fit, so r is near 0 even though the relationship is strong."
+  },
+  {
+    "q": "A new checkout raises conversion on both Android and iOS, yet overall conversion falls. What explains this?",
+    "options": ["A data error, since this is impossible", "Simpson's paradox: the traffic mix shifted toward the lower-converting platform", "Regression to the mean", "The novelty effect"],
+    "answer": 1,
+    "why": "Aggregates depend on group sizes. If more traffic moved to the weaker platform, the combined rate can drop while each group improves."
+  }
+]

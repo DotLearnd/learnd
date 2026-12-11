@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A Node.js API becomes slow for every user whenever one user uploads a large CSV that is parsed synchronously. Why?",
+    "options": ["Node.js limits uploads to one at a time", "The database locks during parsing", "The synchronous parse blocks the single event loop thread, so no other request can run", "The CSV is too large for TCP"],
+    "answer": 2,
+    "why": "All JavaScript in the process shares one thread; a long synchronous task stalls every other request until it finishes."
+  },
+  {
+    "q": "A handler calls three independent services taking 200 ms, 400 ms and 300 ms. With async/await, what is the best achievable wait if they are started together?",
+    "options": ["About 400 ms", "About 900 ms", "About 300 ms", "About 100 ms"],
+    "answer": 0,
+    "why": "Running the calls concurrently means the handler waits only for the slowest one, about 400 ms, instead of the sum."
+  },
+  {
+    "q": "You need to resize thousands of images in a Python service. What gives a real speed-up on a multi-core machine with standard CPython?",
+    "options": ["More threads in a ThreadPoolExecutor", "Converting the code to async/await", "Running the work in a process pool or separate worker processes", "Increasing the database pool size"],
+    "answer": 2,
+    "why": "The GIL lets only one thread run Python bytecode at a time, so CPU-bound work needs multiple processes to use multiple cores."
+  },
+  {
+    "q": "A web app runs on 6 servers. Which fix stops two users from booking the same seat?",
+    "options": ["A threading.Lock around the booking code", "A unique constraint on (show_id, seat_no) in the bookings table", "Checking availability twice before inserting", "Running the booking code in a background job"],
+    "answer": 1,
+    "why": "In-process locks do not coordinate across servers; a database unique constraint rejects the second insert however the requests interleave."
+  },
+  {
+    "q": "Which pattern is a check-then-act race condition?",
+    "options": ["UPDATE stock SET qty = qty - 1 WHERE id = 5 AND qty > 0", "Inserting with a unique constraint", "Using an idempotency key", "Reading whether a coupon is used, then marking it used in a separate step"],
+    "answer": 3,
+    "why": "Between the read and the write another request can pass the same check; the conditional UPDATE does both in one atomic step."
+  },
+  {
+    "q": "A worker crashed after sending an invoice email but before acknowledging the job. The job runs again. What design principle handles this?",
+    "options": ["Jobs must be idempotent, for example by recording that the invoice email was already sent", "Jobs must never be retried", "Jobs should run inside the HTTP request instead", "The queue should delete jobs when they are picked up"],
+    "answer": 0,
+    "why": "Most queues deliver at least once, so a job must detect or tolerate repeats; deleting on pickup would lose jobs when workers crash."
+  },
+  {
+    "q": "Why enqueue a background job after the database transaction commits rather than inside it?",
+    "options": ["Queues cannot be used inside transactions", "If the transaction rolls back, the worker may process data that was never saved", "It makes the transaction faster to roll back", "Workers can only read committed data from Redis"],
+    "answer": 1,
+    "why": "A job enqueued before commit can run against a rolled-back or not-yet-visible row; enqueue after commit or use the outbox pattern."
+  },
+  {
+    "q": "What do Java 21 virtual threads mainly change for a thread-per-request server?",
+    "options": ["They remove the need for a database", "They make CPU-bound code run faster on one core", "They prevent all race conditions", "Blocked requests become cheap, so a server can handle far more concurrent blocking requests"],
+    "answer": 3,
+    "why": "Virtual threads are lightweight and parked cheaply on I/O, keeping the simple blocking style while scaling to many concurrent requests."
+  }
+]

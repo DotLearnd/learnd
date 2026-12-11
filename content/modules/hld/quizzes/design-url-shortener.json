@@ -1,0 +1,44 @@
+[
+  {
+    "q": "You expect about 12 billion links over 10 years. What is the shortest base62 code length that fits them?",
+    "options": ["5 characters", "6 characters", "7 characters", "8 characters"],
+    "answer": 1,
+    "why": "62^6 is about 56.8 billion, which exceeds 12 billion; 62^5 is only about 916 million. Many designs still pick 7 for headroom and harder guessing."
+  },
+  {
+    "q": "Why do analytics-focused shorteners usually prefer 302 over 301 redirects?",
+    "options": ["302 is faster for the browser", "301 is not supported by mobile browsers", "302 responses are smaller", "Browsers may cache a 301, so repeat clicks never reach the server and cannot be counted"],
+    "answer": 3,
+    "why": "A cached 301 skips the shortener entirely on repeat visits, losing click data and the ability to change or expire the link."
+  },
+  {
+    "q": "What is the main drawback of generating codes by truncating a hash of the long URL?",
+    "options": ["Truncated hashes can collide, so every write needs an existence check and retry", "Hashes cannot be base62-encoded", "The same URL gets a different code each time", "Hashing is too slow for 40 writes per second"],
+    "answer": 0,
+    "why": "Keeping only 7 characters of a hash means two different URLs can produce the same code, which must be detected and resolved."
+  },
+  {
+    "q": "In counter-based generation, what does range allocation solve?",
+    "options": ["Guessable codes", "Cache stampedes on hot links", "Every app server hitting one central counter for every new link", "Link expiry"],
+    "answer": 2,
+    "why": "Each server takes a block of IDs at once and uses them locally, so the central allocator is contacted rarely and is no longer a bottleneck."
+  },
+  {
+    "q": "A viral link gets 50,000 clicks a second. How should click counts be recorded?",
+    "options": ["Increment a counter column in the links table on every click", "Publish click events to a queue and aggregate them in batches", "Store clicks in the browser", "Use a 301 redirect so clicks are not counted"],
+    "answer": 1,
+    "why": "Per-click row updates create a write hotspot and slow redirects; async events aggregated by consumers keep redirects fast."
+  },
+  {
+    "q": "Which component carries most of the redirect traffic in a well-designed shortener?",
+    "options": ["The ID allocator", "The link creation service", "The analytics store", "The cache in front of the links store"],
+    "answer": 3,
+    "why": "Reads dominate and popularity is skewed, so a cache with a high hit ratio serves most redirects without touching the database."
+  },
+  {
+    "q": "Sequential counter IDs encoded in base62 make codes guessable. What is a good fix that keeps them unique?",
+    "options": ["Pass the counter through a reversible scrambling function before encoding", "Use only 4 characters", "Add the current date to the code", "Store codes in a relational database"],
+    "answer": 0,
+    "why": "A reversible (one-to-one) scramble keeps every code unique while making consecutive links look unrelated."
+  }
+]

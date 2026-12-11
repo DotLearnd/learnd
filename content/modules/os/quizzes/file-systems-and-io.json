@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Which of these is NOT stored in a Unix inode?",
+    "options": ["Permissions", "The file name", "Pointers to data blocks", "The link count"],
+    "answer": 1,
+    "why": "Names live in directory entries that map names to inode numbers; that separation is what allows several hard links to one inode."
+  },
+  {
+    "q": "You delete the original file that a symbolic link points to. What happens to the symlink?",
+    "options": ["It dangles: following it fails because the path no longer exists", "It keeps the data alive", "It is deleted automatically", "It becomes a hard link"],
+    "answer": 0,
+    "why": "A symlink stores only a path. A hard link would keep the data alive because it refers to the inode itself."
+  },
+  {
+    "q": "Block size 4 KB and block pointers 4 bytes. How much data can one single indirect block address?",
+    "options": ["4 KB", "1 MB", "4 MB", "4 GB"],
+    "answer": 2,
+    "why": "One block holds 4096 / 4 = 1024 pointers, each to a 4 KB block: 1024 × 4 KB = 4 MB."
+  },
+  {
+    "q": "Head at 50, requests 45, 52, 90. Which request does SSTF serve first?",
+    "options": ["45", "90", "Whichever arrived first", "52"],
+    "answer": 3,
+    "why": "SSTF picks the request with the shortest seek from the current position: 52 is 2 cylinders away, 45 is 5."
+  },
+  {
+    "q": "What problem does journaling solve?",
+    "options": ["Keeping on-disk structures consistent after a crash without a full-disk scan", "Making files larger than 4 GB possible", "Speeding up random reads", "Encrypting data at rest"],
+    "answer": 0,
+    "why": "Intended updates are logged first, so after a crash the system replays or discards them quickly instead of running a long fsck."
+  },
+  {
+    "q": "A RAID 5 array has 6 disks of 2 TB each. How much usable capacity is there, and how many failures can it survive?",
+    "options": ["12 TB, none", "6 TB, three", "8 TB, two", "10 TB, one"],
+    "answer": 3,
+    "why": "RAID 5 uses one disk's worth of space for distributed parity: (6 − 1) × 2 TB = 10 TB, and it survives one disk failure."
+  },
+  {
+    "q": "What does DMA allow?",
+    "options": ["Processes to share memory directly", "A device controller to move data between the device and RAM without the CPU copying each byte", "The CPU to skip interrupts entirely", "Disks to reorder requests"],
+    "answer": 1,
+    "why": "The CPU sets up the transfer; the DMA controller copies the data and raises one interrupt when finished."
+  },
+  {
+    "q": "df shows free blocks, but creating a new file fails with 'No space left on device'. What is the likely cause?",
+    "options": ["The disk needs defragmenting", "The page cache is full", "The file system has run out of inodes", "RAID parity is out of date"],
+    "answer": 2,
+    "why": "Many file systems fix the inode count at creation; millions of tiny files can exhaust inodes before blocks. df -i shows inode use."
+  }
+]

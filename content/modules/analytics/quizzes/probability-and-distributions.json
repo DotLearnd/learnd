@@ -1,0 +1,50 @@
+[
+  {
+    "q": "1% of transactions are fraud. A model flags 99% of fraud and 5% of legitimate transactions. A transaction is flagged. Roughly how likely is it to be fraud?",
+    "options": ["99%", "95%", "About 17%", "1%"],
+    "answer": 2,
+    "why": "Out of 10,000 transactions, 99 fraud and 495 legitimate ones are flagged, so 99 / 594 is about 16.7%. The low base rate produces many false positives."
+  },
+  {
+    "q": "Each of 5 independent servers fails on a day with probability 0.02. What is the probability that at least one fails?",
+    "options": ["1 − 0.98⁵, about 0.096", "5 × 0.02 = 0.10 exactly", "0.02⁵", "0.98⁵, about 0.904"],
+    "answer": 0,
+    "why": "Use the complement: the probability that none fail is 0.98⁵, and at least one fails is 1 minus that."
+  },
+  {
+    "q": "A help desk receives on average 3 tickets an hour, arriving independently. Which distribution models the number of tickets in an hour?",
+    "options": ["Normal", "Binomial with n = 3", "Geometric", "Poisson with λ = 3"],
+    "answer": 3,
+    "why": "Counts of independent events in a fixed interval at a constant average rate follow a Poisson distribution."
+  },
+  {
+    "q": "Order values are heavily right-skewed. You take many random samples of 200 orders and plot their means. What shape do you expect?",
+    "options": ["Right-skewed like the orders", "Approximately normal, centred on the true mean", "Uniform", "Bimodal"],
+    "answer": 1,
+    "why": "The central limit theorem says sample means are approximately normal for large enough samples, whatever the population's shape (with finite variance)."
+  },
+  {
+    "q": "To cut the standard error of a sample mean in half, how much more data do you need?",
+    "options": ["Twice as much", "Half as much", "Four times as much", "Ten times as much"],
+    "answer": 2,
+    "why": "The standard error is σ / √n. Halving it requires √n to double, so n must be multiplied by four."
+  },
+  {
+    "q": "What is the expected number of fair coin tosses needed to get two heads in a row?",
+    "options": ["6", "4", "3", "2"],
+    "answer": 0,
+    "why": "Conditioning on the first tosses gives E = ½(1 + E) + ¼(2 + E) + ¼ × 2, which solves to E = 6."
+  },
+  {
+    "q": "Ten people pick hats at random from a pile of their own hats. What is the expected number who get their own hat?",
+    "options": ["0", "0.1", "It cannot be computed because the events are dependent", "1"],
+    "answer": 3,
+    "why": "Each person matches with probability 1/10, and linearity of expectation holds even for dependent events: 10 × 1/10 = 1."
+  },
+  {
+    "q": "Of 1,000 users, 400 use iOS and 60 of them pay for premium. What is P(premium | iOS)?",
+    "options": ["0.06", "0.15", "0.40", "It depends on the number of premium users overall"],
+    "answer": 1,
+    "why": "Restrict to iOS users: 60 / 400 = 0.15. It is P(iOS | premium) that would depend on the total number of premium users."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A file shows -rw-r----- in ls -l. What is its octal mode?",
+    "options": ["644", "640", "740", "600"],
+    "answer": 1,
+    "why": "Owner rw- is 4+2 = 6, group r-- is 4, others --- is 0, so the mode is 640."
+  },
+  {
+    "q": "Your service ignores SIGTERM. What happens when Kubernetes stops its pod?",
+    "options": ["The pod runs forever", "Kubernetes sends SIGHUP to reload it", "After the grace period it is killed with SIGKILL, with no cleanup", "Kubernetes waits until the process exits on its own"],
+    "answer": 2,
+    "why": "Docker and Kubernetes send SIGTERM, wait a grace period (30 seconds by default for pods), then send SIGKILL, which cannot be caught."
+  },
+  {
+    "q": "df -h shows a disk 100% full but du on every directory adds up to far less. What is the most likely cause?",
+    "options": ["A process is holding a deleted file open", "The disk is faulty", "du does not count log files", "The inode table is corrupted"],
+    "answer": 0,
+    "why": "Deleted files still open by a process keep their blocks allocated; lsof +L1 finds them and restarting the process frees the space."
+  },
+  {
+    "q": "Writing a new file fails with 'No space left on device', yet df -h shows 40% free. What should you check?",
+    "options": ["Network latency", "The load average", "File permissions", "Inode usage with df -i"],
+    "answer": 3,
+    "why": "Running out of inodes, usually from millions of tiny files, blocks new files even when blocks are free."
+  },
+  {
+    "q": "A 4-core server has load average 12, but top shows CPUs mostly idle with high 'wa'. What does this suggest?",
+    "options": ["CPU-bound application code", "Processes stuck waiting on I/O, likely disk or network storage", "Too little swap space", "A DNS problem"],
+    "answer": 1,
+    "why": "On Linux, load counts processes in uninterruptible I/O wait; high load with idle CPUs and high wa points at storage."
+  },
+  {
+    "q": "Which command shows which process is listening on TCP port 5432?",
+    "options": ["ss -tlnp", "ip route", "dig", "df -i"],
+    "answer": 0,
+    "why": "ss -tlnp lists listening TCP sockets numerically with the owning process."
+  },
+  {
+    "q": "Why can't you kill a zombie process with kill -9?",
+    "options": ["Zombies ignore all signals by design of the application", "Only root can kill zombies", "It has already exited; only its parent reaping it, or the parent's death, removes the entry", "kill -9 only works on stopped processes"],
+    "answer": 2,
+    "why": "A zombie is just a leftover exit status. The parent must wait() for it, or the parent dies and PID 1 reaps it."
+  },
+  {
+    "q": "Everyone can create files in /tmp, but users cannot delete each other's files there. Which mechanism provides this?",
+    "options": ["setuid", "umask", "setgid", "The sticky bit"],
+    "answer": 3,
+    "why": "The sticky bit on a directory restricts deletion and renaming to the file's owner (or the directory owner or root)."
+  }
+]

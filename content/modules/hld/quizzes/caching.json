@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Your database handles 3,000 reads per second and you expect 60,000. Roughly what cache hit ratio do you need?",
+    "options": ["50 percent", "80 percent", "95 percent", "99.9 percent"],
+    "answer": 2,
+    "why": "With a 95 percent hit ratio, only 5 percent of 60,000, which is 3,000 reads per second, reach the database."
+  },
+  {
+    "q": "In cache-aside, why does a write usually delete the cache key rather than set the new value?",
+    "options": ["Deleting is faster than setting", "Concurrent writers could update the cache in a different order than the database, leaving a stale value", "Caches cannot store updated values", "Setting a value would bypass the TTL"],
+    "answer": 1,
+    "why": "Deleting forces the next reader to load the current database value, avoiding a stale entry left by out-of-order cache updates."
+  },
+  {
+    "q": "Which pattern acknowledges a write from the cache immediately and saves it to the database later?",
+    "options": ["Write-back", "Write-through", "Cache-aside", "Read-through"],
+    "answer": 0,
+    "why": "Write-back (write-behind) defers the database write, which is fast but can lose acknowledged writes if the cache fails first."
+  },
+  {
+    "q": "At midnight, the cached homepage feed expires and the database CPU hits 100 percent with thousands of identical queries. What is the best targeted fix?",
+    "options": ["Increase the cache's memory", "Switch eviction from LRU to LFU", "Remove the TTL entirely so it never expires", "Let only one request rebuild the value (lock or single-flight) while others get the stale value"],
+    "answer": 3,
+    "why": "This is a cache stampede; letting a single request rebuild while others wait or get stale data stops the flood of duplicate queries."
+  },
+  {
+    "q": "A bot requests millions of random product IDs that do not exist. Each one reaches the database. What helps most?",
+    "options": ["Cache 'not found' results briefly and check a Bloom filter of valid IDs", "Use write-through caching", "Increase the TTL of existing products", "Move the cache closer to users"],
+    "answer": 0,
+    "why": "This is cache penetration; negative caching and a Bloom filter stop lookups for absent keys from reaching the database."
+  },
+  {
+    "q": "You warm the cache with 50,000 keys at deploy time, all with a 10-minute TTL. What problem should you expect, and what fixes it?",
+    "options": ["Hot keys; replicate them", "Cache penetration; add a Bloom filter", "They all expire together and cause a load spike; add random jitter to each TTL", "Data loss; switch to write-back"],
+    "answer": 2,
+    "why": "Identical TTLs make keys expire at the same moment; jitter spreads expiries out so the database load stays smooth."
+  },
+  {
+    "q": "Which data is the worst candidate for a cache with a 5-minute TTL and no other invalidation?",
+    "options": ["A product's description", "A user's profile picture URL", "The list of countries for a sign-up form", "A wallet balance checked before approving a payment"],
+    "answer": 3,
+    "why": "A payment decision needs the exact current balance; a value up to 5 minutes old could approve a payment the account cannot cover."
+  }
+]

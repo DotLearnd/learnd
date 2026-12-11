@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Three jobs arrive at time 0 with bursts 24, 3 and 3, in that order. What is the average waiting time under FCFS?",
+    "options": ["3", "17", "9", "27"],
+    "answer": 1,
+    "why": "Waits are 0, 24 and 27, so the average is 51 / 3 = 17. Running the short jobs first (SJF) would give (0 + 3 + 6) / 3 = 3."
+  },
+  {
+    "q": "A process arrives at 2, needs 5 units of CPU, and completes at 12. What is its waiting time?",
+    "options": ["10", "7", "3", "5"],
+    "answer": 3,
+    "why": "Turnaround = 12 - 2 = 10, and waiting = turnaround - burst = 10 - 5 = 5."
+  },
+  {
+    "q": "What happens to round robin if the time quantum is made very large?",
+    "options": ["It behaves like FCFS", "It behaves like SJF", "Context switch overhead dominates", "Processes starve"],
+    "answer": 0,
+    "why": "If every burst finishes within one quantum, no process is ever preempted, which is just FCFS."
+  },
+  {
+    "q": "Which algorithm gives the minimum average waiting time when jobs arrive at different times and preemption is allowed?",
+    "options": ["Round robin", "FCFS", "SRTF", "Priority with aging"],
+    "answer": 2,
+    "why": "Shortest remaining time first always runs the job closest to finishing, which minimises average waiting time."
+  },
+  {
+    "q": "A low-priority process never runs because higher-priority ones keep arriving. What fixes this?",
+    "options": ["Priority inheritance", "Aging", "A larger quantum", "FCFS within each priority"],
+    "answer": 1,
+    "why": "Aging raises a process's priority the longer it waits, so it eventually runs. Priority inheritance solves a different problem, priority inversion."
+  },
+  {
+    "q": "In MLFQ, a job repeatedly blocks for keyboard input after 1 ms of CPU, with a top-level quantum of 10 ms. Where does it stay?",
+    "options": ["It moves down one level each time", "It is moved to the lowest queue", "It is removed from the scheduler", "It stays in a high-priority queue, because it never uses up its allotment"],
+    "answer": 3,
+    "why": "MLFQ demotes only jobs that use up their time allotment, so interactive jobs keep high priority and good response time."
+  },
+  {
+    "q": "A high-priority task waits on a lock held by a low-priority task, which keeps getting preempted by medium-priority tasks. What is this called?",
+    "options": ["Priority inversion", "Convoy effect", "Thrashing", "Starvation by aging"],
+    "answer": 0,
+    "why": "Priority inversion lets medium-priority work indirectly block high-priority work; priority inheritance is the standard fix."
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Salaries ordered descending are 100, 90, 90, 80. What does DENSE_RANK give the row with 80?",
+    "options": ["4", "3", "2", "1"],
+    "answer": 1,
+    "why": "DENSE_RANK gives ties the same rank without gaps: 1, 2, 2, 3. RANK would give 4."
+  },
+  {
+    "q": "You need exactly one row per customer: their latest order. Which function fits best?",
+    "options": ["ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY ordered_at DESC), then keep 1", "RANK() OVER (ORDER BY ordered_at)", "COUNT(*) OVER ()", "GROUP BY customer_id with SELECT *"],
+    "answer": 0,
+    "why": "ROW_NUMBER numbers rows uniquely inside each partition, so filtering rn = 1 yields exactly one row per customer."
+  },
+  {
+    "q": "Why does SELECT name FROM emp WHERE ROW_NUMBER() OVER (ORDER BY salary DESC) = 1 fail?",
+    "options": ["ROW_NUMBER needs PARTITION BY", "Window functions need GROUP BY", "Window functions are evaluated after WHERE, so they cannot be used there", "ROW_NUMBER only works on dates"],
+    "answer": 2,
+    "why": "WHERE runs before window functions. Compute the number in a CTE or subquery and filter outside."
+  },
+  {
+    "q": "Which query keeps departments with at least 3 employees earning over 50,000?",
+    "options": ["WHERE COUNT(*) >= 3 AND salary > 50000 GROUP BY dept", "GROUP BY dept HAVING salary > 50000", "WHERE salary > 50000 ORDER BY COUNT(*)", "WHERE salary > 50000 GROUP BY dept HAVING COUNT(*) >= 3"],
+    "answer": 3,
+    "why": "The row condition goes in WHERE before grouping; the condition on the aggregate goes in HAVING."
+  },
+  {
+    "q": "Daily amounts are 400, 250, 600. What does LAG(amount) OVER (ORDER BY day) return for the third day?",
+    "options": ["400", "NULL", "250", "600"],
+    "answer": 2,
+    "why": "LAG reads the value from the previous row in the window order, which is the second day's 250."
+  },
+  {
+    "q": "What does AVG(salary) OVER (PARTITION BY dept) return?",
+    "options": ["One row per department with its average", "Each row, with its department's average salary attached", "A running average across the whole table", "An error without ORDER BY"],
+    "answer": 1,
+    "why": "A window aggregate keeps every row and attaches the value computed over the row's partition."
+  },
+  {
+    "q": "A running total uses SUM(amount) OVER (ORDER BY day) and two rows share the same day. What happens with the default frame?",
+    "options": ["Both rows get the same total, including each other, because the default RANGE frame treats them as peers", "The query fails", "The second row is skipped", "The totals restart at each duplicate"],
+    "answer": 0,
+    "why": "With ORDER BY and no frame, the default is RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, which includes all peers. Use ROWS for row-by-row accumulation."
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "q": "With fan-out on write, what happens when a user with 300 followers posts?",
+    "options": ["The post ID is inserted into each of the 300 followers' feed lists, usually by background workers", "Nothing until a follower opens their feed", "The post is copied in full into a database row per follower, synchronously", "The followers receive an email"],
+    "answer": 0,
+    "why": "Push-based feeds precompute each follower's feed at write time, typically asynchronously, so reads become a single lookup."
+  },
+  {
+    "q": "What is the main weakness of pure fan-out on read for a home feed?",
+    "options": ["New posts take minutes to appear", "Every feed load must fetch and merge posts from all followed accounts, which is slow at high read rates", "It wastes storage on inactive users", "It cannot show images"],
+    "answer": 1,
+    "why": "Pulling from hundreds of accounts on every feed read multiplies lookups at the busiest path of the system."
+  },
+  {
+    "q": "How does the hybrid approach handle a celebrity with 60 million followers?",
+    "options": ["It fans out the post to all 60 million feeds as fast as possible", "It blocks celebrities from posting during peak hours", "It stores the post once and merges it into followers' feeds at read time", "It sends the post only to followers who are online"],
+    "answer": 2,
+    "why": "Skipping fan-out for huge accounts bounds write cost; followers pull those few accounts' posts when loading the feed."
+  },
+  {
+    "q": "Why does the feed cache store post IDs instead of full post content?",
+    "options": ["Redis cannot store text", "IDs sort faster than text", "Post content is secret", "A post can be in millions of feeds; IDs keep storage small and edits or deletes happen in one place"],
+    "answer": 3,
+    "why": "Storing the content once and referencing it by ID avoids massive duplication; content is hydrated from a post cache when displayed."
+  },
+  {
+    "q": "Users report seeing the same post twice while scrolling a busy feed. What pagination change fixes this?",
+    "options": ["Switch from offset-based pages to a cursor anchored to the last post seen", "Increase the page size", "Use page numbers instead of limits", "Disable the feed cache"],
+    "answer": 0,
+    "why": "New posts arriving at the top shift offset-based pages; a cursor continues from a fixed post, so items do not repeat or get skipped."
+  },
+  {
+    "q": "An author posts and refreshes, but their own post is missing. Which approach gives them read-your-writes?",
+    "options": ["Make all fan-out synchronous for every follower", "Insert the post into the author's own feed synchronously or merge their recent posts at read time", "Remove the feed cache", "Use fan-out on read for every user"],
+    "answer": 1,
+    "why": "Only the author needs to see the post instantly; handling their own feed specially avoids slowing fan-out for everyone else."
+  },
+  {
+    "q": "In a feed system, what is the source of truth if the feed cache is lost?",
+    "options": ["The CDN", "The ranking service", "The posts store and the follow graph", "The fan-out queue"],
+    "answer": 2,
+    "why": "Feeds are derived data; they can be rebuilt from posts and follow relationships, so losing the cache costs speed, not data."
+  }
+]

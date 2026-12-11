@@ -1,0 +1,44 @@
+[
+  {
+    "q": "customers has 4 rows; orders has 4 rows. Two customers have no orders and one order has no matching customer. Customer 1 has 2 orders and customer 2 has 1. How many rows does customers LEFT JOIN orders return?",
+    "options": ["3", "4", "5", "6"],
+    "answer": 2,
+    "why": "Three matched pairs plus the two customers without orders (with NULL order columns). The orphan order is not kept by a LEFT JOIN from customers."
+  },
+  {
+    "q": "orders.customer_id contains one NULL. What does SELECT name FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM orders) return?",
+    "options": ["Customers without orders", "No rows", "All customers", "An error"],
+    "answer": 1,
+    "why": "x NOT IN (…, NULL) is never TRUE: the comparison with NULL is UNKNOWN, so WHERE drops every row. Use NOT EXISTS instead."
+  },
+  {
+    "q": "You LEFT JOIN orders and add WHERE o.amount > 1000. Customers without orders vanish. What is the fix?",
+    "options": ["Use RIGHT JOIN", "Add DISTINCT", "Move the condition into the ON clause", "Use CROSS JOIN"],
+    "answer": 2,
+    "why": "WHERE runs after the join and rejects rows where o.amount is NULL. Putting the condition in ON filters only which orders match."
+  },
+  {
+    "q": "Which query pattern lists employees who earn more than their own manager?",
+    "options": ["A self join of employees e to employees m on m.emp_id = e.manager_id, filtered by e.salary > m.salary", "A CROSS JOIN of employees with itself and no condition", "GROUP BY manager_id HAVING salary > MAX(salary)", "A FULL OUTER JOIN between employees and departments"],
+    "answer": 0,
+    "why": "The manager is another row in the same table, so you join employees to itself with two aliases and compare the two salaries."
+  },
+  {
+    "q": "After joining invoices to payments, SUM(invoice.amount) doubled. Most likely cause?",
+    "options": ["SUM ignores NULLs", "The join used an index", "The database rounded values", "Some invoices match several payments, so invoice rows were repeated"],
+    "answer": 3,
+    "why": "A join returns one row per matching pair. Aggregate the child table first, or use EXISTS if you only need to filter."
+  },
+  {
+    "q": "What is a correlated subquery?",
+    "options": ["A subquery in the FROM clause", "A subquery that references columns of the outer query, logically evaluated per outer row", "A subquery that returns exactly one value", "A subquery combined with UNION"],
+    "answer": 1,
+    "why": "Correlation means the inner query depends on the current outer row, such as WHERE x.dept = e.dept."
+  },
+  {
+    "q": "Both sides of an equality join are large and unsorted, with no useful index. Which join algorithm will the optimiser most likely choose?",
+    "options": ["Nested loop join", "Merge join on pre-sorted indexes", "Cross join", "Hash join"],
+    "answer": 3,
+    "why": "A hash join builds a hash table on the smaller input and probes it while scanning the larger one, which suits large unsorted equality joins."
+  }
+]

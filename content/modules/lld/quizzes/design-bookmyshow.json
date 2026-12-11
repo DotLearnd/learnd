@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Where should the AVAILABLE / HELD / BOOKED status of seat A7 be stored?",
+    "options": ["On the Seat in the screen layout", "On the Movie", "On a ShowSeat that represents seat A7 for one particular show", "On the Theatre"],
+    "answer": 2,
+    "why": "The same physical seat is free for one show and booked for another. Status belongs to the (show, seat) pair, not to the layout."
+  },
+  {
+    "q": "A user selects 4 seats; one was just taken by someone else. What should holdSeats do?",
+    "options": ["Hold none of them and tell the user which seat is unavailable", "Hold the 3 free seats", "Hold all 4 and resolve it at payment", "Wait until the seat frees up"],
+    "answer": 0,
+    "why": "Holds are all-or-nothing. Checking every seat before changing any, under one lock or one conditional update, avoids partial bookings."
+  },
+  {
+    "q": "Code runs SELECT status FROM show_seat WHERE ... and, if AVAILABLE, runs a separate UPDATE, with no lock. What can go wrong?",
+    "options": ["Nothing, SELECT is always consistent", "The UPDATE will always fail", "The seat price changes", "Two transactions can both see AVAILABLE and both book the seat"],
+    "answer": 3,
+    "why": "This is a check-then-act race. Use SELECT ... FOR UPDATE, or a single conditional UPDATE whose WHERE clause requires the seat to still be free."
+  },
+  {
+    "q": "A user's payment succeeds 2 minutes after their 10-minute seat hold expired, and another user now holds those seats. What should happen?",
+    "options": ["Confirm the booking anyway, payment wins", "Fail the confirmation and refund the payment", "Give both users the seats", "Extend the hold retroactively"],
+    "answer": 1,
+    "why": "Confirmation must re-check that the hold is still the user's and unexpired. If not, the booking fails and the money is refunded."
+  },
+  {
+    "q": "Which mechanism is a natural fit for a seat hold that must disappear automatically after 10 minutes across many app servers?",
+    "options": ["A Java synchronized block", "A local in-memory HashMap", "A Redis key set with NX and a 10-minute expiry per show-seat", "A cron job that runs once a day"],
+    "answer": 2,
+    "why": "SET with NX only succeeds if no one holds the key, and the expiry releases the hold automatically. It is shared by every server."
+  },
+  {
+    "q": "Even with locks for holds, what database rule makes double booking impossible as a last line of defence?",
+    "options": ["A unique constraint on (show, seat) for confirmed bookings", "An index on movie title", "A foreign key from Seat to Screen", "Storing prices as integers"],
+    "answer": 0,
+    "why": "If any code path slips, the database rejects a second confirmed row for the same show and seat."
+  },
+  {
+    "q": "Why use one lock per show instead of one global lock for all bookings?",
+    "options": ["Global locks are not allowed in Java", "Per-show locks prevent double booking while a global lock does not", "There is no difference in behaviour or speed", "Bookings for different shows never conflict, so separate locks let them proceed in parallel"],
+    "answer": 3,
+    "why": "Both are correct, but a global lock makes every booking in the country wait for every other. Locking at the show level keeps contention local."
+  }
+]

@@ -1,5 +1,7 @@
 'use client';
 import Link from 'next/link';
+import { useState } from 'react';
+import { Comments } from './Comments';
 import { keyFor, leetcodeUrl, searchUrl, pointsForItem, TAG_LABEL, type PathItem } from '@/lib/dsa';
 import { useStore } from './Store';
 import { IExternal, IVideo } from './icons';
@@ -9,7 +11,9 @@ export function ProblemRow({ item, showTags = true, article }: { item: PathItem;
   const key = keyFor.item(item.key);
   const done = isDone(key);
   const id = `cb-${item.key}`;
+  const [talk, setTalk] = useState(false);
   return (
+    <>
     <div className={`item-row ${done ? 'done' : ''}`}>
       <input id={id} type="checkbox" className="check" checked={done} onChange={() => toggle(key, pointsForItem(item))} aria-label={`Mark ${item.title} as done`} />
       <label htmlFor={id} className="title" style={{ cursor: 'pointer' }}>
@@ -25,8 +29,11 @@ export function ProblemRow({ item, showTags = true, article }: { item: PathItem;
         ) : item.kind === 'problem' ? (
           <a className="link-chip" href={`https://www.google.com/search?q=${encodeURIComponent(item.title + ' problem')}`} target="_blank" rel="noopener noreferrer">Find it <IExternal width={12} /></a>
         ) : null}
+        {item.kind === 'problem' && <button type="button" className="link-chip" aria-expanded={talk} onClick={() => setTalk(t => !t)} title="Discuss this problem">Discuss</button>}
         <a className="link-chip" href={searchUrl(item.title)} target="_blank" rel="noopener noreferrer" aria-label={`Videos about ${item.title}`}><IVideo width={13} /></a>
       </div>
     </div>
+    {talk && <div className="problem-talk"><Comments target={`problem:${item.key}`} title={`Discuss: ${item.title}`} /></div>}
+    </>
   );
 }

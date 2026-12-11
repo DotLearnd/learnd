@@ -1,0 +1,50 @@
+[
+  {
+    "q": "What is the network address of 192.168.10.77/26?",
+    "options": ["192.168.10.0", "192.168.10.64", "192.168.10.76", "192.168.10.128"],
+    "answer": 1,
+    "why": "A /26 has block size 64 in the last octet (subnets at 0, 64, 128, 192). 77 falls in the block starting at 64."
+  },
+  {
+    "q": "You need a subnet for 50 hosts and want to waste as few addresses as possible. Which prefix do you choose?",
+    "options": ["/27", "/25", "/24", "/26"],
+    "answer": 3,
+    "why": "A /26 gives 64 addresses and 62 usable hosts, the smallest block that fits 50. A /27 gives only 30 usable hosts."
+  },
+  {
+    "q": "Are 172.16.5.10/20 and 172.16.18.3/20 on the same subnet?",
+    "options": ["No; they are in 172.16.0.0/20 and 172.16.16.0/20", "Yes; both are in 172.16.0.0/16", "Yes; /20 covers the whole third octet", "It depends on the default gateway"],
+    "answer": 0,
+    "why": "A /20 has block size 16 in the third octet. 5 is in 0 to 15 and 18 is in 16 to 31, so they are on different subnets and need a router between them."
+  },
+  {
+    "q": "A router has routes 10.0.0.0/8 via A, 10.1.0.0/16 via B and 0.0.0.0/0 via C. Where does it send a packet for 10.1.2.3?",
+    "options": ["A, because it was added first", "C, the default route", "B, the longest matching prefix", "It drops the packet because several routes match"],
+    "answer": 2,
+    "why": "Routers use longest prefix match: the most specific matching route wins, which is the /16 via B."
+  },
+  {
+    "q": "Why does the DHCP client broadcast its REQUEST message instead of sending it only to the server that made the offer?",
+    "options": ["Because it already has an IP address", "So that every DHCP server learns which offer was accepted and can release the others", "Because DHCP runs over TCP", "To ask the router for its MAC address"],
+    "answer": 1,
+    "why": "Several servers may have made offers. Broadcasting the REQUEST tells all of them which one was chosen, so the others can withdraw their reserved addresses."
+  },
+  {
+    "q": "Your laptop on a home network opens a connection to a web server. What does the home router's NAT change in the outgoing packet?",
+    "options": ["The destination IP and port", "Only the TTL", "Nothing; NAT only changes incoming packets", "The private source IP and port, replaced by the public IP and a mapped port"],
+    "answer": 3,
+    "why": "Port address translation rewrites the source address and port to the router's public address and a free port, and remembers the mapping to translate replies back."
+  },
+  {
+    "q": "Which is a valid shortened form of 2001:0db8:0000:0000:0000:0000:0000:0001?",
+    "options": ["2001:db8::1", "2001:db8:::1", "2001::db8::1", "2001:db8:1"],
+    "answer": 0,
+    "why": "Leading zeros are dropped in each group and one run of zero groups becomes ::. Using :: twice, or dropping groups without ::, is invalid."
+  },
+  {
+    "q": "What makes ARP spoofing possible?",
+    "options": ["ARP requests are encrypted with a weak key", "ARP replies are not authenticated, so any host on the LAN can claim an IP address", "Routers forward ARP broadcasts across the internet", "ARP uses TCP, which can be hijacked"],
+    "answer": 1,
+    "why": "ARP trusts whatever reply arrives. An attacker can send fake replies mapping the gateway's IP to their own MAC and sit in the middle of the traffic."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "q": "What fundamentally distinguishes a container from a virtual machine?",
+    "options": ["Containers always run on Windows", "A container is an isolated process sharing the host kernel; a VM runs its own guest kernel", "Containers cannot use networking", "VMs cannot be automated"],
+    "answer": 1,
+    "why": "Containers use namespaces and cgroups on the host kernel, while VMs virtualise hardware and boot a separate OS."
+  },
+  {
+    "q": "Every small code change makes your Docker build reinstall all dependencies. What is the likely fix?",
+    "options": ["Use the latest tag", "Run the build as root", "Copy the dependency manifest and install dependencies before copying the source code", "Add more RUN instructions"],
+    "answer": 2,
+    "why": "Once a layer's inputs change, every later layer rebuilds; installing dependencies before copying code keeps that layer cached."
+  },
+  {
+    "q": "Which Linux feature limits how much memory a container can use?",
+    "options": ["cgroups", "Namespaces", "overlayfs", "iptables"],
+    "answer": 0,
+    "why": "Control groups enforce and account for resource limits such as memory and CPU; namespaces control visibility."
+  },
+  {
+    "q": "Your API container connects to 'localhost:5432' but Postgres runs in another container. What should it use instead?",
+    "options": ["127.0.0.1:5432", "The host's public IP", "Port 80", "The database container's name on a shared user-defined network"],
+    "answer": 3,
+    "why": "Inside a container localhost is the container itself; on a user-defined network, Docker's DNS resolves other containers by name."
+  },
+  {
+    "q": "A Dockerfile ends with CMD python app.py (shell form). What problem does this cause?",
+    "options": ["The image cannot be pushed", "A shell becomes PID 1 and may not forward SIGTERM, so shutdowns are not graceful", "Python cannot read environment variables", "The container cannot publish ports"],
+    "answer": 1,
+    "why": "Shell form wraps the command in /bin/sh -c; exec form runs the app directly as PID 1 so it receives signals."
+  },
+  {
+    "q": "A developer adds a secret with COPY .env . and deletes it with RUN rm .env in the next instruction. Is the secret safe?",
+    "options": ["Yes, it is deleted", "Yes, if the image is private", "No; it remains in the earlier layer and anyone who can pull the image can extract it", "No, but only root inside the container can read it"],
+    "answer": 2,
+    "why": "Each layer is stored separately; a later deletion only hides the file. Secrets must be provided at runtime or via build secret mounts."
+  },
+  {
+    "q": "What is the main benefit of a multi-stage build?",
+    "options": ["The final image contains only runtime artefacts, not build tools", "Containers start in parallel", "It enables GPU support", "It removes the need for a registry"],
+    "answer": 0,
+    "why": "Later stages copy only what they need from build stages, so compilers and intermediate files never reach the production image."
+  },
+  {
+    "q": "Where should a Postgres container store its data so it survives the container being removed and recreated?",
+    "options": ["In the container's writable layer", "In /tmp inside the container", "In a tmpfs mount", "In a named volume"],
+    "answer": 3,
+    "why": "Named volumes live outside the container's lifecycle; the writable layer and tmpfs are lost when the container goes."
+  }
+]

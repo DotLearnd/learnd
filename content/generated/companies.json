@@ -1,0 +1,453 @@
+{
+ "companies": [
+  {
+   "id": "accenture",
+   "name": "Accenture",
+   "group": "services",
+   "summary": "Fresher hiring commonly runs through a set of online assessments (cognitive and technical, coding, and communication) followed by a short technical and HR interview.",
+   "updated": "2026-12",
+   "roles": [
+    "Associate Software Engineer (ASE)",
+    "Advanced Associate Software Engineer",
+    "Packaged App Development Associate",
+    "Experienced developer"
+   ]
+  },
+  {
+   "id": "adobe",
+   "name": "Adobe",
+   "group": "big-tech",
+   "summary": "A coding test followed by several technical rounds that mix data structures, CS fundamentals, puzzles and project depth, ending with a hiring manager and HR round.",
+   "updated": "2026-12",
+   "roles": [
+    "Member of Technical Staff (MTS)",
+    "Computer scientist",
+    "Software development engineer",
+    "Intern"
+   ]
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon",
+   "group": "big-tech",
+   "summary": "A coding-heavy loop where every round also tests Amazon's Leadership Principles, with a bar raiser who can stop an offer on their own.",
+   "updated": "2026-12",
+   "roles": [
+    "SDE-1",
+    "SDE-2",
+    "SDE intern",
+    "Data engineer",
+    "Support engineer"
+   ]
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "group": "big-tech",
+   "summary": "Team-run interviews that go deep on your area (systems, iOS, backend or ML) alongside coding, with strong emphasis on craft, detail and why you want that specific team.",
+   "updated": "2026-12",
+   "roles": [
+    "Software engineer (ICT2)",
+    "Software engineer (ICT3)",
+    "Senior software engineer (ICT4)",
+    "iOS engineer",
+    "Machine learning engineer"
+   ]
+  },
+  {
+   "id": "atlassian",
+   "name": "Atlassian",
+   "group": "big-tech",
+   "summary": "A practical loop with a coding round, a \"code design\" round where you build extensible working code, system design for senior roles, and a values interview that carries real weight.",
+   "updated": "2026-12",
+   "roles": [
+    "Software engineer (P30)",
+    "Software engineer (P40)",
+    "Senior software engineer (P50)",
+    "Principal engineer",
+    "Graduate engineer"
+   ]
+  },
+  {
+   "id": "capgemini",
+   "name": "Capgemini",
+   "group": "services",
+   "summary": "Fresher hiring commonly includes a game-based aptitude test, a pseudocode round, an English or behavioural assessment, a coding round for higher roles, and technical and HR interviews.",
+   "updated": "2026-12",
+   "roles": [
+    "Analyst",
+    "Senior Analyst",
+    "Associate consultant",
+    "Experienced software engineer"
+   ]
+  },
+  {
+   "id": "cognizant",
+   "name": "Cognizant",
+   "group": "services",
+   "summary": "Fresher hiring runs under Cognizant's GenC programme, with commonly reported tracks such as GenC, GenC Elevate, GenC Next and GenC Pro that differ in test difficulty and role, followed by technical and HR interviews.",
+   "updated": "2026-12",
+   "roles": [
+    "GenC Programmer Analyst Trainee",
+    "GenC Elevate",
+    "GenC Next",
+    "GenC Pro",
+    "Experienced associate"
+   ]
+  },
+  {
+   "id": "cred",
+   "name": "CRED",
+   "group": "product-india",
+   "summary": "A small, high-bar team with interviews built around strong problem solving, practical low-level and system design, and a culture conversation about craft, ownership and product taste.",
+   "updated": "2026-12",
+   "roles": [
+    "Backend engineer",
+    "Senior backend engineer",
+    "Android engineer",
+    "iOS engineer",
+    "Frontend engineer",
+    "Data engineer"
+   ]
+  },
+  {
+   "id": "flipkart",
+   "name": "Flipkart",
+   "group": "product-india",
+   "summary": "Known for its machine coding round, Flipkart's loop pairs that with problem-solving and data structures rounds, system design for SDE-2 and above, and a hiring manager round.",
+   "updated": "2026-12",
+   "roles": [
+    "SDE-1",
+    "SDE-2",
+    "SDE-3",
+    "UI engineer",
+    "Data engineer",
+    "SDE intern"
+   ]
+  },
+  {
+   "id": "freshworks",
+   "name": "Freshworks",
+   "group": "product-india",
+   "summary": "A SaaS company with a balanced loop of coding test, DSA, design and hiring manager rounds, valuing clean code, product thinking and customer focus; campus hiring is commonly reported in Chennai.",
+   "updated": "2026-12",
+   "roles": [
+    "Software engineer",
+    "Senior software engineer",
+    "Lead engineer",
+    "SDET",
+    "Frontend engineer",
+    "Graduate engineer"
+   ]
+  },
+  {
+   "id": "goldman-sachs",
+   "name": "Goldman Sachs",
+   "group": "big-tech",
+   "summary": "A HackerRank test, a CoderPad coding screen and a multi-round \"superday\" covering DSA, design, CS fundamentals and behavioural questions, for engineering roles in a heavily regulated bank.",
+   "updated": "2026-12",
+   "roles": [
+    "Engineering analyst",
+    "Engineering associate",
+    "Vice president (engineering)",
+    "Summer analyst intern"
+   ]
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "group": "big-tech",
+   "summary": "Several algorithm-heavy rounds judged on problem solving and code quality, plus a Googleyness and Leadership round, with the final decision made by a hiring committee.",
+   "updated": "2026-12",
+   "roles": [
+    "Software engineer (L3)",
+    "Software engineer (L4)",
+    "Senior software engineer",
+    "STEP intern",
+    "Site reliability engineer"
+   ]
+  },
+  {
+   "id": "hcltech",
+   "name": "HCLTech",
+   "group": "services",
+   "summary": "Graduates commonly face an online assessment on aptitude, technical MCQs and coding, followed by technical and HR interviews; HCLTech also runs TechBee, an early-career programme for students after Class 12.",
+   "updated": "2026-12",
+   "roles": [
+    "Graduate engineer trainee",
+    "Software engineer",
+    "TechBee trainee",
+    "Experienced developer"
+   ]
+  },
+  {
+   "id": "infosys",
+   "name": "Infosys",
+   "group": "services",
+   "summary": "Freshers join through campus and off-campus tests as Systems Engineers or through harder coding-led routes to Digital Specialist Engineer and Specialist Programmer roles, including the HackWithInfy competition.",
+   "updated": "2026-12",
+   "roles": [
+    "Systems Engineer",
+    "Digital Specialist Engineer (DSE)",
+    "Specialist Programmer (SP)",
+    "Power Programmer",
+    "Experienced technology analyst"
+   ]
+  },
+  {
+   "id": "inmobi",
+   "name": "InMobi",
+   "group": "product-india",
+   "summary": "An adtech and data company with a commonly reported loop of coding test, DSA, design rounds focused on high-throughput low-latency systems, and a hiring manager round.",
+   "updated": "2026-12",
+   "roles": [
+    "SDE-1",
+    "SDE-2",
+    "SDE-3",
+    "Data engineer",
+    "Data scientist",
+    "SDET"
+   ]
+  },
+  {
+   "id": "meesho",
+   "name": "Meesho",
+   "group": "product-india",
+   "summary": "A product-company loop of an online test, DSA, low-level design or machine coding, system design for SDE-2 and above, and a hiring manager round that values ownership and frugal, scalable engineering.",
+   "updated": "2026-12",
+   "roles": [
+    "SDE-1",
+    "SDE-2",
+    "SDE-3",
+    "Data scientist",
+    "Data engineer",
+    "Android engineer"
+   ]
+  },
+  {
+   "id": "meta",
+   "name": "Meta",
+   "group": "big-tech",
+   "summary": "Fast-paced coding rounds with two problems in about 40 minutes, a behavioural round on impact and conflict, and system or product design for experienced engineers.",
+   "updated": "2026-12",
+   "roles": [
+    "Software engineer (E3)",
+    "Software engineer (E4)",
+    "Senior software engineer (E5)",
+    "Production engineer"
+   ]
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft",
+   "group": "big-tech",
+   "summary": "A friendly but thorough loop of coding and design rounds, often ending with a senior \"as appropriate\" interviewer, where clear communication counts as much as the answer.",
+   "updated": "2026-12",
+   "roles": [
+    "Software engineer",
+    "Software engineer II",
+    "Senior software engineer",
+    "Support engineer",
+    "Intern"
+   ]
+  },
+  {
+   "id": "oracle",
+   "name": "Oracle",
+   "group": "big-tech",
+   "summary": "Team-dependent interviews that usually combine DSA with strong questions on databases, operating systems and Java, plus a hiring manager round; Oracle Cloud teams add system design.",
+   "updated": "2026-12",
+   "roles": [
+    "Member of Technical Staff",
+    "Software developer",
+    "Senior software developer",
+    "Applications engineer",
+    "Server technology intern"
+   ]
+  },
+  {
+   "id": "paytm",
+   "name": "Paytm",
+   "group": "product-india",
+   "summary": "A comparatively straightforward loop of an online test, two or three technical rounds on DSA and backend fundamentals, and a hiring manager or HR round, with Java and Spring Boot depth valued for backend roles.",
+   "updated": "2026-12",
+   "roles": [
+    "Software engineer",
+    "Senior software engineer",
+    "Backend developer (Java)",
+    "Android developer",
+    "SDET",
+    "Data engineer"
+   ]
+  },
+  {
+   "id": "phonepe",
+   "name": "PhonePe",
+   "group": "product-india",
+   "summary": "Famous among Indian candidates for a demanding machine coding round, PhonePe's loop also includes problem-solving rounds, system design for experienced hires and a hiring manager discussion.",
+   "updated": "2026-12",
+   "roles": [
+    "Software engineer",
+    "Senior software engineer",
+    "Staff engineer",
+    "SDET",
+    "Android engineer",
+    "Data engineer"
+   ]
+  },
+  {
+   "id": "razorpay",
+   "name": "Razorpay",
+   "group": "product-india",
+   "summary": "A fintech loop known for machine coding and design rounds where correctness, idempotency and clean structure matter, plus DSA, system design and a culture round.",
+   "updated": "2026-12",
+   "roles": [
+    "SDE-1",
+    "SDE-2",
+    "Senior SDE",
+    "Frontend engineer",
+    "Data engineer",
+    "SDET"
+   ]
+  },
+  {
+   "id": "salesforce",
+   "name": "Salesforce",
+   "group": "big-tech",
+   "summary": "A coding assessment followed by technical rounds on DSA, design and fundamentals, a hiring manager round, and questions tied to Salesforce's core values such as Trust and Customer Success.",
+   "updated": "2026-12",
+   "roles": [
+    "Associate Member of Technical Staff (AMTS)",
+    "Member of Technical Staff (MTS)",
+    "Senior MTS (SMTS)",
+    "Lead MTS",
+    "Intern"
+   ]
+  },
+  {
+   "id": "swiggy",
+   "name": "Swiggy",
+   "group": "product-india",
+   "summary": "A fast-moving loop of DSA, machine coding or low-level design, system design for SDE-2 and above, and a hiring manager round focused on ownership in a real-time delivery business.",
+   "updated": "2026-12",
+   "roles": [
+    "SDE-1",
+    "SDE-2",
+    "SDE-3",
+    "Data engineer",
+    "Data scientist",
+    "Frontend engineer"
+   ]
+  },
+  {
+   "id": "tcs",
+   "name": "TCS",
+   "group": "services",
+   "summary": "Most freshers enter through the TCS National Qualifier Test (NQT), whose score decides whether you interview for the Ninja, Digital or Prime track, followed by a combined technical, managerial and HR interview.",
+   "updated": "2026-12",
+   "roles": [
+    "Ninja (Assistant System Engineer)",
+    "Digital",
+    "Prime",
+    "Experienced IT professional"
+   ]
+  },
+  {
+   "id": "tech-mahindra",
+   "name": "Tech Mahindra",
+   "group": "services",
+   "summary": "Fresher drives commonly include an aptitude test with an essay, a technical and psychometric test with coding, an AI-based communication assessment, and technical and HR interviews.",
+   "updated": "2026-12",
+   "roles": [
+    "Associate software engineer",
+    "Graduate engineer trainee",
+    "Network engineer",
+    "Experienced software engineer"
+   ]
+  },
+  {
+   "id": "uber",
+   "name": "Uber",
+   "group": "big-tech",
+   "summary": "A demanding loop of algorithm rounds, a practical depth or machine-coding round, system design for experienced engineers, and a collaboration and leadership interview.",
+   "updated": "2026-12",
+   "roles": [
+    "Software engineer I (L3)",
+    "Software engineer II (L4)",
+    "Senior software engineer (L5a)",
+    "Data engineer"
+   ]
+  },
+  {
+   "id": "walmart",
+   "name": "Walmart",
+   "group": "big-tech",
+   "summary": "Walmart Global Tech India runs a fairly standard product-company loop of DSA, design and a hiring manager round, with emphasis on backend fundamentals and practical problem solving.",
+   "updated": "2026-12",
+   "roles": [
+    "Software engineer II",
+    "Software engineer III",
+    "Senior software engineer",
+    "Data engineer",
+    "Graduate software engineer"
+   ]
+  },
+  {
+   "id": "wipro",
+   "name": "Wipro",
+   "group": "services",
+   "summary": "Freshers mainly enter through the Elite National Talent Hunt (NTH) test with aptitude, an essay and coding, with a harder Turbo track for stronger coders and a work-integrated programme for non-engineering graduates.",
+   "updated": "2026-12",
+   "roles": [
+    "Project Engineer (Elite)",
+    "Turbo track engineer",
+    "WILP scholar",
+    "Experienced developer"
+   ]
+  },
+  {
+   "id": "zepto",
+   "name": "Zepto",
+   "group": "product-india",
+   "summary": "A fast loop for a fast-growing quick-commerce company, commonly reported as DSA, low-level and system design built around inventory and delivery, and a hiring manager round about speed and ownership.",
+   "updated": "2026-12",
+   "roles": [
+    "SDE-1",
+    "SDE-2",
+    "SDE-3",
+    "Backend engineer",
+    "Android engineer",
+    "Data scientist"
+   ]
+  },
+  {
+   "id": "zoho",
+   "name": "Zoho",
+   "group": "product-india",
+   "summary": "A distinctive multi-stage process with a written test heavy on C output prediction and aptitude, programming rounds, and an advanced round where you build a small working application, followed by technical and HR interviews.",
+   "updated": "2026-12",
+   "roles": [
+    "Member Technical Staff",
+    "Software developer",
+    "Quality engineer",
+    "Product support",
+    "Zoho Schools of Learning student"
+   ]
+  },
+  {
+   "id": "zomato",
+   "name": "Zomato",
+   "group": "product-india",
+   "summary": "Hiring for Zomato and its sister businesses under Eternal is commonly reported as DSA plus practical design rounds and a strong culture-fit conversation about ownership and speed.",
+   "updated": "2026-12",
+   "roles": [
+    "SDE-1",
+    "SDE-2",
+    "SDE-3",
+    "Backend engineer",
+    "Android engineer",
+    "Data scientist"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "q": "An LRU cache with capacity 2 receives put(A), put(B), get(A), put(C). Which key is evicted?",
+    "options": ["A", "B", "C", "None, the cache grows"],
+    "answer": 1,
+    "why": "get(A) made A most recently used, so B is least recently used when C arrives and must go."
+  },
+  {
+    "q": "Why does the LRU cache use a doubly linked list rather than a singly linked one?",
+    "options": ["To remove a node in O(1) given only a pointer to it, which needs its previous node", "To use less memory", "Because singly linked lists cannot hold strings", "To keep the keys sorted"],
+    "answer": 0,
+    "why": "Removing a node means linking its predecessor to its successor. With a prev pointer that is O(1); a singly linked list would need an O(n) search for the predecessor."
+  },
+  {
+    "q": "A teammate protects an LRU cache with a read-write lock, running get() under the shared read lock. What is wrong?",
+    "options": ["Nothing, reads can always share a lock", "Read-write locks are slower than mutexes", "get() moves the node to the front, which modifies the list, so concurrent gets can corrupt it", "put() should use the read lock instead"],
+    "answer": 2,
+    "why": "In an LRU cache every hit reorders the list. Two threads doing that at once under a shared lock race on the same pointers."
+  },
+  {
+    "q": "A token bucket has capacity 5 and refills 1 token per second. A client idle for a minute sends 8 requests at once. How many are allowed immediately?",
+    "options": ["8", "1", "60", "5"],
+    "answer": 3,
+    "why": "Tokens are capped at the capacity, so after a long idle period the bucket holds 5. The burst can use those 5; the other 3 are rejected."
+  },
+  {
+    "q": "With a fixed window counter of 100 requests per minute, what can a client do that a sliding window prevents?",
+    "options": ["Send 100 requests at 0:59 and 100 more at 1:00, so 200 pass within about a second", "Send requests from two IP addresses", "Send requests larger than 1 MB", "Bypass the limiter with HTTP/2"],
+    "answer": 0,
+    "why": "Fixed windows reset at boundaries, allowing up to double the limit around the edge. A sliding window counts requests in the last 60 seconds at any moment."
+  },
+  {
+    "q": "Two threads call allow() for the same client when 1 token remains, and both requests are accepted. What was missing?",
+    "options": ["A bigger bucket", "A faster clock", "Refill, check and decrement were not performed atomically for that client", "The sliding window log"],
+    "answer": 2,
+    "why": "This is a check-then-act race. A lock (per client is enough) or an atomic operation must cover reading the tokens and taking one."
+  },
+  {
+    "q": "Your API runs on 10 servers and each keeps its own in-memory token bucket per user with a limit of 100 per minute. What is the effective limit?",
+    "options": ["Exactly 100 per minute", "10 per minute", "It depends on the clock", "Up to about 1,000 per minute, since each server enforces 100 separately"],
+    "answer": 3,
+    "why": "Each server counts independently. A global limit needs shared state such as Redis with atomic updates, or each server enforcing a share of the limit."
+  },
+  {
+    "q": "Which clock should a rate limiter use to measure elapsed time inside one process?",
+    "options": ["A monotonic clock such as System.nanoTime() or time.monotonic()", "The wall-clock time of day", "The database server's time", "The client's timestamp header"],
+    "answer": 0,
+    "why": "A monotonic clock never jumps backwards when the system time is adjusted, so elapsed-time calculations stay correct. Client timestamps can't be trusted."
+  }
+]

@@ -1,7 +1,11 @@
-# Deploys LearnD to GitHub Pages. Runs only when started by hand from the Actions tab,
-# because GitHub Pages needs the repository to be public on a free plan.
+# Deploys LearnD to GitHub Pages on every push to main (and by hand from the Actions tab).
+# The Supabase URL and publishable key are public values: they ship inside the site and
+# row level security in supabase/migrations protects the data. Repository variables with
+# the same names override the defaults below.
 name: Deploy to GitHub Pages
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,8 +28,9 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL || 'https://dxnbmqaezqgsqsouqshb.supabase.co' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_KFuYMgeREFsoE8AHd6hsjg_zxut5Oub' }}
+          NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${{ vars.NEXT_PUBLIC_VAPID_PUBLIC_KEY }}
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

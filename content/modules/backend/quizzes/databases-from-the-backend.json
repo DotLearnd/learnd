@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Each app instance has a pool of 25 connections and the service autoscales to 12 instances. PostgreSQL's max_connections is 200. What happens at full scale?",
+    "options": ["Nothing; pools share connections across instances", "The instances need up to 300 connections, exceeding the limit, so new connections fail", "PostgreSQL automatically raises the limit", "Each instance gets 200 / 12 connections"],
+    "answer": 1,
+    "why": "Pools are per instance, so 25 x 12 = 300 connections; plan pool size against the maximum instance count or add a pooler such as PgBouncer."
+  },
+  {
+    "q": "A page lists 100 posts with author names and the logs show 101 queries. What is the fix?",
+    "options": ["Eager-load authors with a JOIN or a single WHERE id IN (...) query", "Add more database replicas", "Increase the connection pool size", "Cache the page for one second"],
+    "answer": 0,
+    "why": "This is the N+1 problem from lazy loading; fetching all authors together reduces 101 queries to one or two."
+  },
+  {
+    "q": "Why is holding a database connection while calling a slow third-party API a problem?",
+    "options": ["The database will cancel the call", "It makes the API call faster", "The connection is unavailable to other requests, so the pool can run dry under load", "It is a SQL syntax error"],
+    "answer": 2,
+    "why": "Connections are scarce; an idle but borrowed connection blocks other requests, and many of them exhaust the pool."
+  },
+  {
+    "q": "You must rename a column with zero downtime during rolling deploys. Which approach is correct?",
+    "options": ["ALTER TABLE ... RENAME COLUMN in one migration and deploy at the same time", "Drop the old column first, then add the new one", "Stop all servers, rename, restart", "Add the new column, write to both, backfill, switch reads, then drop the old column later"],
+    "answer": 3,
+    "why": "Expand and contract keeps every step compatible with both the old and new code versions running side by side."
+  },
+  {
+    "q": "Two admins edit the same product form; edits are rare and can take minutes. Which strategy fits?",
+    "options": ["Optimistic locking with a version column checked on update", "SELECT ... FOR UPDATE held while the admin types", "No concurrency control", "A table-level lock"],
+    "answer": 0,
+    "why": "Conflicts are rare and span user think time, so a version check on write is ideal; holding row locks for minutes would block others."
+  },
+  {
+    "q": "An UPDATE ... WHERE id = 7 AND version = 12 reports 0 rows updated. What does it mean?",
+    "options": ["Product 7 was deleted for certain", "The database is down", "Someone else changed the row since you read it, so your write was rejected", "The update succeeded silently"],
+    "answer": 2,
+    "why": "The version moved on, so the condition no longer matches; reload the latest data and retry or show a conflict."
+  },
+  {
+    "q": "Why does the wallet debit use UPDATE ... SET balance = balance - x WHERE id = ? AND balance >= x instead of reading the balance first?",
+    "options": ["It is shorter to write", "It avoids needing an index", "Reads are not allowed inside transactions", "The check and the change happen atomically, so two concurrent debits cannot both spend the same money"],
+    "answer": 3,
+    "why": "A separate read-then-check leaves a gap for another request to act on the same balance; doing both in one statement closes it."
+  }
+]

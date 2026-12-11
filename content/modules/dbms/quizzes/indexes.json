@@ -1,0 +1,50 @@
+[
+  {
+    "q": "You have an index on (customer_id, created_at). Which query can NOT use it efficiently?",
+    "options": ["WHERE customer_id = 7", "WHERE customer_id = 7 AND created_at > '2026-12-01'", "WHERE created_at > '2026-12-01'", "WHERE customer_id = 7 ORDER BY created_at"],
+    "answer": 2,
+    "why": "By the leftmost prefix rule, the index is sorted by customer_id first, so dates alone are scattered across the whole index."
+  },
+  {
+    "q": "WHERE YEAR(created_at) = 2026 is slow despite an index on created_at. Best fix?",
+    "options": ["Rewrite as created_at >= '2026-01-01' AND created_at < '2027-01-01'", "Add a hash index on created_at", "Use SELECT DISTINCT", "Increase the LIMIT"],
+    "answer": 0,
+    "why": "Wrapping the column in a function hides its sort order from the index. A plain range on the raw column can use the B-tree."
+  },
+  {
+    "q": "Which query shape can a hash index serve?",
+    "options": ["WHERE price BETWEEN 100 AND 200", "ORDER BY price", "WHERE name LIKE 'Ash%'", "WHERE email = 'a@b.in'"],
+    "answer": 3,
+    "why": "Hash indexes support only equality. Ranges, sorting and prefixes need ordered keys, which a B-tree provides."
+  },
+  {
+    "q": "EXPLAIN shows 'Index Only Scan' with 'Heap Fetches: 0' in PostgreSQL. What does that mean?",
+    "options": ["The index is corrupt", "The query was answered entirely from the index without reading table rows", "The table was scanned fully", "The query returned zero rows"],
+    "answer": 1,
+    "why": "An index-only scan reads all needed columns from a covering index; zero heap fetches means it never had to visit the table."
+  },
+  {
+    "q": "status = 'DELIVERED' matches 90% of a large table, and the planner ignores the index on status. Why?",
+    "options": ["Indexes cannot store strings", "The index must be rebuilt daily", "Reading most of the table sequentially is cheaper than many index lookups for low-selectivity conditions", "Equality conditions cannot use B-trees"],
+    "answer": 2,
+    "why": "When a condition matches most rows, random jumps from the index to rows cost more than one sequential scan."
+  },
+  {
+    "q": "In InnoDB, what does a secondary index entry store to reach the full row?",
+    "options": ["The primary key value", "The physical disk address", "A hash of the row", "Nothing; it stores the full row"],
+    "answer": 0,
+    "why": "InnoDB clusters rows by primary key, so secondary indexes store the primary key and do a second lookup in the clustered index."
+  },
+  {
+    "q": "A logging table receives 50,000 inserts a second and has 9 indexes. What is the likely problem?",
+    "options": ["Reads become slower", "Every insert must update all 9 indexes, slowing writes", "Indexes stop working above 1 million rows", "Inserts bypass indexes"],
+    "answer": 1,
+    "why": "Each index is another structure to update on every write, so write-heavy tables should carry only the indexes their queries need."
+  },
+  {
+    "q": "EXPLAIN ANALYZE shows a node estimated at 5 rows that actually returned 400,000. What should you try first?",
+    "options": ["Drop all indexes", "Add DISTINCT", "Switch to a hash index", "Refresh statistics with ANALYZE so the planner estimates correctly"],
+    "answer": 3,
+    "why": "Large estimate errors usually come from stale or missing statistics, which leads the planner to a poor plan."
+  }
+]

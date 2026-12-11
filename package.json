@@ -8,9 +8,9 @@
     "start": "node scripts/serve.mjs",
     "test": "tsx --test tests/*.test.ts",
     "lint": "tsc --noEmit",
-    "predev": "node scripts/build-content.mjs",
-    "prebuild": "node scripts/build-content.mjs",
-    "pretest": "node scripts/build-content.mjs"
+    "predev": "node scripts/build-content.mjs && tsx scripts/check-modules.ts",
+    "prebuild": "node scripts/build-content.mjs && tsx scripts/check-modules.ts",
+    "pretest": "node scripts/build-content.mjs && tsx scripts/check-modules.ts"
   },
   "license": "UNLICENSED",
   "dependencies": {

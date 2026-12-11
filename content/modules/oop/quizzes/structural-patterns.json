@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Your code expects Logger.log(message). A vendor library offers writeEntry(level, text, timestamp) and cannot be changed. Which pattern lets you use it without changing callers?",
+    "options": ["Facade", "Composite", "Adapter", "Prototype"],
+    "answer": 2,
+    "why": "An adapter implements the interface callers expect and translates each call into the vendor's method, filling in the extra arguments."
+  },
+  {
+    "q": "Java's new BufferedReader(new InputStreamReader(new FileInputStream(f))) is a well-known example of which pattern?",
+    "options": ["Decorator, because each wrapper adds behaviour and they stack", "Singleton", "Abstract factory", "Composite"],
+    "answer": 0,
+    "why": "Each stream wraps another stream and adds something (buffering, byte-to-character decoding). Wrappers are stacked by the client at run time."
+  },
+  {
+    "q": "A Hibernate entity's related collection is not fetched from the database until you first access it. What is the object standing in for it?",
+    "options": ["A decorator", "An adapter", "A facade", "A virtual proxy"],
+    "answer": 3,
+    "why": "A virtual proxy has the same interface as the real object and delays creating or loading it until it is actually needed."
+  },
+  {
+    "q": "Three clients each repeat the same six-step sequence of calls across inventory, payment and shipping services. Which pattern removes the duplication?",
+    "options": ["Proxy", "Facade", "Decorator", "Prototype"],
+    "answer": 1,
+    "why": "A facade wraps the subsystem behind one task-focused method such as placeOrder, so clients call one method instead of choreographing six."
+  },
+  {
+    "q": "In a composite file system, how does Folder.size() work?",
+    "options": ["It checks each child's type and handles files and folders differently", "It returns the number of children", "It sums size() of each child, whether file or folder", "It caches the size of the root only"],
+    "answer": 2,
+    "why": "Leaves and containers share one interface, so a folder just asks each child for its size and the recursion handles nested folders."
+  },
+  {
+    "q": "With 5 coffee add-ons that can combine freely, how many add-on classes does the decorator approach need compared to subclassing every combination?",
+    "options": ["5 decorators instead of up to 31 combination subclasses", "31 decorators", "1 decorator with flags", "The same number either way"],
+    "answer": 0,
+    "why": "Each add-on is one decorator, and combinations are built by wrapping at run time. Subclassing needs a class per non-empty subset, which is 2^5 - 1 = 31."
+  },
+  {
+    "q": "Which statement best separates decorator from proxy?",
+    "options": ["Decorator changes the interface; proxy keeps it", "Proxy can only be used for network calls", "Decorator must use inheritance; proxy must not", "Decorator adds responsibilities and is stacked by the client; proxy controls access to the real object and usually manages it"],
+    "answer": 3,
+    "why": "Both keep the same interface and wrap an object. The difference is intent: adding behaviour versus controlling access (lazy loading, permissions, caching, remoting)."
+  }
+]

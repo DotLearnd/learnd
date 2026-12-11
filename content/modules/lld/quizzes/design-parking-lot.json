@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Two entry gates call park() at the same moment and both cars are assigned spot F1-M1. What is the root cause?",
+    "options": ["The pricing strategy was not thread-safe", "Finding a free spot and marking it occupied were not done as one atomic step", "Tickets were not unique", "The spot list was not sorted"],
+    "answer": 1,
+    "why": "Both threads saw the spot as free before either claimed it. The check and the claim must happen under one lock or as one atomic compare-and-set."
+  },
+  {
+    "q": "The business wants to try 'allocate on the floor with the most free spots' instead of nearest-first. With the strategy-based design, what changes?",
+    "options": ["A new SpotAllocationStrategy class is written and injected; ParkingLot is unchanged", "ParkingLot.park gets a new if-else branch", "Every ParkingSpot gets a new field", "The Ticket class changes"],
+    "answer": 0,
+    "why": "Allocation sits behind an interface, so a new rule is a new class. This is the Open/Closed principle in practice."
+  },
+  {
+    "q": "Vehicles differ only by size; there is no behaviour that differs between car, bike and truck. What is the simplest sound model?",
+    "options": ["Car, Bike and Truck subclasses of Vehicle", "A separate ParkingLot per vehicle type", "A Vehicle class with a size enum field", "A Vehicle interface implemented by every spot"],
+    "answer": 2,
+    "why": "When types differ only in data, an enum field is enough. Subclasses add classes without adding behaviour."
+  },
+  {
+    "q": "What is the relationship between ParkingFloor and ParkingSpot in this design?",
+    "options": ["Dependency", "Inheritance", "Aggregation, because spots can move between lots", "Composition, because spots are created by and live with their floor"],
+    "answer": 3,
+    "why": "A spot has no meaning outside its floor and is created as part of it, so the floor owns its spots."
+  },
+  {
+    "q": "With 10,000 spots, scanning the list for the nearest free spot on every park() becomes slow. What is a good improvement?",
+    "options": ["Keep a min-heap or ordered set of free spots per size, keyed by distance", "Sort the spot list on every call", "Use a bigger lock", "Allocate spots randomly"],
+    "answer": 0,
+    "why": "A heap per size gives the nearest free spot in O(log n); unpark pushes the spot back. Sorting each time is O(n log n)."
+  },
+  {
+    "q": "A car parks at 10:05 and leaves at 13:20 with hourly pricing rounded up at ₹40 per hour. What should the fee be?",
+    "options": ["₹120", "₹130", "₹160", "₹200"],
+    "answer": 2,
+    "why": "The stay is 3 hours 15 minutes, which rounds up to 4 hours; 4 × 40 = ₹160."
+  },
+  {
+    "q": "The interviewer asks for a display board on each floor that updates as spots fill and free up. Which pattern fits best?",
+    "options": ["Builder", "Prototype", "Adapter", "Observer: floors publish occupancy changes and boards subscribe"],
+    "answer": 3,
+    "why": "Display boards react to changes in floor state. Observer lets the floor notify any number of boards without knowing about them."
+  }
+]

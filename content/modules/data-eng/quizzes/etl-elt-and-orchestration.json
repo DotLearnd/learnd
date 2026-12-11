@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A bug is found in the revenue logic covering the last six months. Why is this easier to fix in an ELT setup?",
+    "options": ["ELT pipelines never have bugs in SQL", "Raw data is already in the warehouse, so you fix the SQL and rebuild", "ELT tools automatically detect wrong revenue", "ELT does not need an orchestrator"],
+    "answer": 1,
+    "why": "ELT keeps the raw layer, so reprocessing is just rerunning transformations. In classic ETL you often have to re-extract from the source."
+  },
+  {
+    "q": "Which job is idempotent?",
+    "options": ["INSERT yesterday's rows using CURRENT_DATE - 1", "Append rows and remove duplicates once a month", "Delete the rows for :run_date, then insert that date's rows, in one transaction", "Append rows only if the job has not failed before"],
+    "answer": 2,
+    "why": "Replacing the slice for a parameterised date gives the same result however many times it runs. Using the wall clock or appending breaks reruns."
+  },
+  {
+    "q": "Why must the build_fact task wait for both load_orders and load_payments in the DAG?",
+    "options": ["Airflow only runs one task at a time", "Tasks in a DAG always run in alphabetical order", "Sensors require two upstream tasks", "It reads data that both loads produce, so they are its dependencies"],
+    "answer": 3,
+    "why": "Edges in a DAG mean 'must finish before'. The fact table needs both inputs, while the two loads have no dependency on each other and can run in parallel."
+  },
+  {
+    "q": "A task needs to give the next task the location of a 2 GB file it just wrote. What should it pass through XCom?",
+    "options": ["The storage path of the file", "The whole file contents", "A pandas DataFrame of the file", "Nothing; tasks cannot share any values"],
+    "answer": 0,
+    "why": "XCom is stored in Airflow's metadata database and is meant for small values. Pass the path and let the next task read the data from storage."
+  },
+  {
+    "q": "You fixed a pipeline on 11 December and need to rebuild January to November. What is this called and what does it rely on?",
+    "options": ["A hotfix; it relies on caching", "A backfill; it relies on tasks using the run's logical date and being idempotent", "Catchup; it relies on the DAG having no retries", "A migration; it relies on dbt snapshots"],
+    "answer": 1,
+    "why": "A backfill reruns past intervals. It only produces correct, duplicate-free data if each run reads its own date from the scheduler and overwrites its slice."
+  },
+  {
+    "q": "When is ETL (transform before load) a better choice than ELT?",
+    "options": ["When analysts want to write SQL models", "When the warehouse has elastic compute", "When sensitive fields must be masked before data ever reaches the warehouse", "When you want to keep raw data for reprocessing"],
+    "answer": 2,
+    "why": "If personal data must never land unmasked, transforming before loading is required. The other options are reasons to prefer ELT."
+  },
+  {
+    "q": "In a dbt project, how does dbt know the order in which to build models?",
+    "options": ["From the alphabetical order of file names", "From an Airflow DAG file you must write by hand", "From the order of columns in each SELECT", "From the ref() calls each model makes to other models"],
+    "answer": 3,
+    "why": "Each ref() declares a dependency, and dbt builds its own DAG from those references to run models in the right order."
+  }
+]

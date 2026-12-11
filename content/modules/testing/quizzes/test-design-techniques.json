@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A discount applies to orders from Rs 1,000 to Rs 5,000 inclusive. Using two-value boundary value analysis, which set of amounts would you test?",
+    "options": ["1000, 3000, 5000", "999, 1000, 5000, 5001", "0, 1000, 5000, 10000", "1001, 4999"],
+    "answer": 1,
+    "why": "Two-value BVA tests each boundary and the nearest value on the other side: 999 and 1000 at the lower edge, 5000 and 5001 at the upper edge."
+  },
+  {
+    "q": "The code says `if (age > 18)` but the requirement says 18 and above are allowed. Which single test value exposes this bug?",
+    "options": ["18", "25", "17", "60"],
+    "answer": 0,
+    "why": "At 18 the requirement says accept but `age > 18` rejects. Off-by-one bugs sit exactly on the boundary, which is why BVA tests it."
+  },
+  {
+    "q": "Eligibility depends on three yes/no conditions together: student, income below a limit, and resident of the state. Which technique fits best?",
+    "options": ["Pairwise testing", "State transition testing", "Decision table testing", "Boundary value analysis only"],
+    "answer": 2,
+    "why": "When the outcome depends on combinations of conditions, a decision table lists each combination with its expected action and exposes missing rules."
+  },
+  {
+    "q": "In a state model of a lift, which test checks an invalid transition?",
+    "options": ["Calling the lift from another floor while it is idle", "The doors opening when the lift arrives at the requested floor", "The door timer ending and the doors starting to close", "Pressing door-open while the lift is moving between floors"],
+    "answer": 3,
+    "why": "Invalid transition tests send events that the current state must ignore. Opening doors while moving must not happen."
+  },
+  {
+    "q": "You have 4 parameters with 3 values each. Why might a team choose pairwise testing?",
+    "options": ["It covers every possible combination of the four parameters", "It covers every pair of values with far fewer runs than all 81 combinations", "It removes the need for boundary tests", "It guarantees no configuration bugs remain"],
+    "answer": 1,
+    "why": "All combinations would be 81 runs. Pairwise picks a small set where every pair of values appears together at least once, trading off rare three-way interactions."
+  },
+  {
+    "q": "One test fills a form with an empty name and an invalid age at the same time and sees an error. What is the problem with this test?",
+    "options": ["You cannot tell which validation fired, so the other one might be broken", "It uses too many valid partitions", "Errors should never be shown on forms", "It is a boundary test, not a partition test"],
+    "answer": 0,
+    "why": "Combining two invalid partitions masks one of them. Test invalid partitions one at a time so each check is proven separately."
+  },
+  {
+    "q": "For `if (x > 0) { y = 1; }`, a single test with x = 5 achieves which coverage?",
+    "options": ["100% branch coverage", "0% statement coverage", "100% statement coverage but only 50% branch coverage", "100% path and branch coverage"],
+    "answer": 2,
+    "why": "x = 5 runs every statement, but the false outcome of the decision never runs, so only one of two branches is covered."
+  }
+]

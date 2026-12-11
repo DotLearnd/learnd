@@ -1,7 +1,9 @@
 // The study planner. It always plans from what is still left today, so when a day
 // is missed the remaining work spreads over the days that are left (re-planning).
-import { STEPS, START_STEP, stepArticles, keyFor, itemMinutes, type PathItem } from './dsa';
+import { STEPS, START_STEP, stepArticles, keyFor, itemMinutes, type PathItem, type Level } from './dsa';
 import { type State, dayKey, addDays, daysBetween } from './progress';
+import { MODULE_CONTENT, moduleKey, type ModuleContent } from './modules';
+import { modulesFor, moduleInfo } from './catalog';
 
 export interface PlanEntry {
   type: 'article' | 'quiz' | 'item';
@@ -10,7 +12,19 @@ export interface PlanEntry {
   minutes: number;
   href: string; // in-app link
   item?: PathItem;
+  /** The DSA step title, or the section title for a subject module entry. */
   stepTitle: string;
+  /** Set for subject module entries (theory): the module id, its name and the article's level. */
+  module?: string;
+  moduleName?: string;
+  level?: Level;
+}
+
+export interface PlanOptions {
+  horizon?: number;
+  base?: string;
+  /** Module content to plan from; defaults to the generated index (tests pass their own). */
+  modules?: ModuleContent[];
 }
 
 export interface PlanDay {
@@ -55,8 +69,54 @@ export function remainingWork(s: State, base = ''): PlanEntry[] {
   return out;
 }
 
+/** Unread articles and untaken quizzes of the learner's subject modules (not DSA), in module and section order. */
+export function theoryWork(s: State, base = '', modules: ModuleContent[] = MODULE_CONTENT): PlanEntry[] {
+  const mine = modulesFor(s.profile.roles, s.profile.extraModules).map(m => m.id).filter(id => id !== 'dsa');
+  const byId = new Map(modules.map(m => [m.id, m]));
+  const out: PlanEntry[] = [];
+  for (const id of mine) {
+    const m = byId.get(id);
+    if (!m) continue;
+    const moduleName = moduleInfo(id).name;
+    for (const sec of m.sections) {
+      for (const a of sec.articles) {
+        const common = { stepTitle: sec.title, module: id, moduleName, level: a.level };
+        if (!s.done[moduleKey.article(id, a.slug)])
+          out.push({ type: 'article', key: moduleKey.article(id, a.slug), title: a.title, minutes: a.minutes, href: `${base}/learn/${id}/${a.slug}/`, ...common });
+        if (a.quiz && !s.done[moduleKey.quiz(id, a.slug)])
+          out.push({ type: 'quiz', key: moduleKey.quiz(id, a.slug), title: `Quiz: ${a.title}`, minutes: QUIZ_MINUTES, href: `${base}/learn/${id}/${a.slug}/#quiz`, ...common });
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Mixes theory into the DSA list: after every two DSA entries comes one theory unit
+ * (an article together with its quiz), so a typical day has both. Whatever is left of
+ * either list runs on at the end.
+ */
+export function interleave(dsa: PlanEntry[], theory: PlanEntry[], dsaPerTheory = 2): PlanEntry[] {
+  const units: PlanEntry[][] = [];
+  for (const e of theory) {
+    const last = units[units.length - 1];
+    if (e.type === 'quiz' && last && last[0].type === 'article' && last[0].module === e.module && last.length === 1 && e.key.slice(2) === last[0].key.slice(2)) last.push(e);
+    else units.push([e]);
+  }
+  const out: PlanEntry[] = [];
+  let i = 0;
+  let u = 0;
+  while (i < dsa.length || u < units.length) {
+    for (let k = 0; k < dsaPerTheory && i < dsa.length; k++) out.push(dsa[i++]);
+    if (u < units.length) out.push(...units[u++]);
+  }
+  return out;
+}
+
 /** Items that matter most when time is short: learning material, concepts and well-known lists. */
 export function isMustDo(e: PlanEntry, companies: string[]): boolean {
+  // Theory: beginner and intermediate articles stay, advanced ones wait.
+  if (e.module) return e.level !== 'advanced';
   if (e.type !== 'item' || !e.item) return true;
   if (e.item.kind === 'concept') return true;
   const tags = e.item.tags || [];
@@ -64,9 +124,9 @@ export function isMustDo(e: PlanEntry, companies: string[]): boolean {
   return tags.includes('blind75') || (tags.includes('sde') && e.item.difficulty !== 'Hard');
 }
 
-export function buildPlan(s: State, today = dayKey(), opts: { horizon?: number; base?: string } = {}): Plan {
+export function buildPlan(s: State, today = dayKey(), opts: PlanOptions = {}): Plan {
   const capacity = Math.max(15, Math.round(s.profile.dailyHours * 60));
-  let work = remainingWork(s, opts.base || '');
+  let work = interleave(remainingWork(s, opts.base || ''), theoryWork(s, opts.base || '', opts.modules));
   const totalMinutes = sum(work);
   const date = s.profile.interviewDate;
   // Study days run from today up to the day before the interview.

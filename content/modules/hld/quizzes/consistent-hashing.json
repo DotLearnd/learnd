@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A cache cluster uses hash(key) % N. You grow it from 4 to 5 servers. Roughly what share of keys now map to a different server?",
+    "options": ["About 20 percent", "About 50 percent", "About 80 percent", "None"],
+    "answer": 2,
+    "why": "Going from N to N + 1 with mod N moves about N/(N + 1) of keys, here 4/5 or 80 percent, causing a wave of cache misses."
+  },
+  {
+    "q": "On a ring of 0 to 99 with servers at 20, 50 and 80, which server owns a key hashed to 85?",
+    "options": ["The server at 80", "The server at 50", "No server; the key is rejected", "The server at 20"],
+    "answer": 3,
+    "why": "There is no server at or after 85, so the search wraps around the ring to the first server, the one at 20."
+  },
+  {
+    "q": "Servers sit at 10, 40 and 75. A new server is added at 55. Which keys move?",
+    "options": ["Keys at positions 41 to 55, from the server at 75 to the new one", "All keys between 10 and 75", "Keys at positions 56 to 75", "Every key, since the ring has changed"],
+    "answer": 0,
+    "why": "The new server takes over only the part of its clockwise neighbour's range that now sits before it, 41 to 55."
+  },
+  {
+    "q": "Why are virtual nodes used?",
+    "options": ["To make lookups O(1)", "To even out load and spread a failed server's keys across many servers", "To avoid hashing keys", "To store more data per server"],
+    "answer": 1,
+    "why": "Many small ranges per server average out to a fair share, and a departing server's ranges are absorbed by many neighbours instead of one."
+  },
+  {
+    "q": "How can you make a server with twice the memory take twice the keys?",
+    "options": ["Hash it with a different function", "Place it at position 0", "Give it twice as many virtual nodes", "Use hash mod N for that server only"],
+    "answer": 2,
+    "why": "Each virtual node owns roughly an equal share, so doubling a server's virtual nodes roughly doubles its share of keys."
+  },
+  {
+    "q": "With replication factor 3 on a ring with virtual nodes, how are the replicas for a key chosen?",
+    "options": ["The next 3 distinct physical servers clockwise from the key", "The next 3 virtual nodes clockwise, even if two belong to the same server", "3 random servers", "The 3 servers with the lowest positions"],
+    "answer": 0,
+    "why": "Replicas must be on different machines to survive failures, so virtual nodes of an already chosen server are skipped."
+  },
+  {
+    "q": "What is the time to find a key's server on a ring with S positions stored in sorted order?",
+    "options": ["O(1)", "O(S)", "O(S log S)", "O(log S)"],
+    "answer": 3,
+    "why": "Finding the first position at or after the key's hash is a binary search over the sorted positions."
+  }
+]

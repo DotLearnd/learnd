@@ -1,0 +1,50 @@
+[
+  {
+    "q": "What does terraform plan do?",
+    "options": ["Creates all resources immediately", "Compares the configuration with state and real infrastructure and shows proposed changes without making them", "Downloads providers only", "Deletes the state file"],
+    "answer": 1,
+    "why": "Plan refreshes real resources, diffs them against the code and prints the actions; nothing changes until apply."
+  },
+  {
+    "q": "Why must Terraform state be stored remotely with locking in a team?",
+    "options": ["So every engineer shares one source of truth and two applies cannot run at once", "Because local state files are not supported", "To make plans run faster", "So that providers can be downloaded"],
+    "answer": 0,
+    "why": "Separate local copies diverge and concurrent applies can corrupt state; a shared locked backend prevents both."
+  },
+  {
+    "q": "During an incident, someone changed a security group rule in the console. The next terraform plan shows a change to revert it. What is this?",
+    "options": ["A provider bug", "State corruption", "Drift between real infrastructure and code", "A module version conflict"],
+    "answer": 2,
+    "why": "Drift is any difference between reality and the code; plan detects it and apply would revert it unless the code is updated."
+  },
+  {
+    "q": "A plan shows -/+ next to your production database. What does it mean?",
+    "options": ["An in-place tag update", "The database will be read-only", "Terraform will import it", "The database will be destroyed and recreated, likely losing data"],
+    "answer": 3,
+    "why": "-/+ means replace; some attribute changes force a new resource, which for a database usually means data loss."
+  },
+  {
+    "q": "Why should the Terraform state bucket be encrypted and tightly access-controlled?",
+    "options": ["State can contain secrets such as passwords in plain text", "State files are very large", "Terraform refuses to run otherwise", "Encryption makes plans faster"],
+    "answer": 0,
+    "why": "Resource attributes stored in state may include sensitive values, so the state itself must be treated as a secret."
+  },
+  {
+    "q": "You renamed a resource block from aws_instance.web to aws_instance.app. How do you avoid Terraform destroying and recreating it?",
+    "options": ["Delete the state file", "Run terraform destroy first", "Add a moved block (or use terraform state mv) from the old address to the new one", "Change the provider version"],
+    "answer": 2,
+    "why": "moved blocks and state mv update the address in state so Terraform knows it is the same real resource."
+  },
+  {
+    "q": "Which is a declarative infrastructure tool?",
+    "options": ["A bash script calling cloud CLI commands in order", "Terraform", "A Python script with if-exists checks", "A runbook in a wiki"],
+    "answer": 1,
+    "why": "Terraform takes a description of the desired end state and computes the steps; scripts spell out the steps themselves."
+  },
+  {
+    "q": "What is the main purpose of a Terraform module?",
+    "options": ["To store state", "To lock the backend", "To replace the provider", "To package reusable infrastructure with inputs and outputs, like a function"],
+    "answer": 3,
+    "why": "Modules avoid copy-paste across environments by wrapping resources behind variables and outputs."
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "q": "You type shop.example.in with no scheme. The site sent a Strict-Transport-Security header on your last visit. What does the browser do?",
+    "options": ["Sends an HTTP request and waits for a redirect", "Asks DNS whether to use HTTPS", "Goes straight to HTTPS without sending any plain HTTP request", "Shows a certificate warning"],
+    "answer": 2,
+    "why": "HSTS tells the browser to use HTTPS only for that host, so it upgrades the request internally before anything leaves the machine."
+  },
+  {
+    "q": "Put these in the order they happen on a first visit over HTTP/2: (a) TLS handshake, (b) DNS lookup, (c) TCP handshake, (d) HTTP request.",
+    "options": ["b, c, a, d", "c, b, a, d", "b, a, c, d", "a, b, c, d"],
+    "answer": 0,
+    "why": "The browser needs the IP address first (DNS), then a TCP connection, then TLS on top of it, and only then can it send the encrypted HTTP request."
+  },
+  {
+    "q": "The DNS answer for a big shopping site points to an address in your city, but the company's servers are in Mumbai. Why?",
+    "options": ["Your ISP rewrote the DNS answer", "The site is served through a CDN, and DNS returned a nearby edge server", "DNS always returns the closest router", "The browser cached a wrong answer"],
+    "answer": 1,
+    "why": "CDNs place edge servers near users and their DNS returns a nearby edge. The edge serves cached content and forwards the rest to the origin."
+  },
+  {
+    "q": "Before the first packet to the remote server leaves your laptop, which lookup may the OS need to do on the local network?",
+    "options": ["A reverse DNS lookup of the server", "A DHCP request for the server's address", "A TLS certificate lookup", "An ARP request for the default gateway's MAC address"],
+    "answer": 3,
+    "why": "The server is not on the local subnet, so frames go to the gateway. If the gateway's MAC is not cached, ARP finds it."
+  },
+  {
+    "q": "A page includes a large script tag without async or defer in the head. What is the effect?",
+    "options": ["HTML parsing pauses until the script downloads and runs", "The script is ignored until the load event", "The script runs on a separate thread in parallel with parsing", "Only images are delayed"],
+    "answer": 0,
+    "why": "A classic synchronous script may modify the DOM, so the parser stops until it has downloaded and executed it. defer and async avoid that."
+  },
+  {
+    "q": "Which header does a load balancer commonly add so the application can see the real client IP address?",
+    "options": ["Host", "Referer", "X-Forwarded-For", "Accept-Encoding"],
+    "answer": 2,
+    "why": "Behind a proxy the app sees the proxy's address as the source. X-Forwarded-For (or the standard Forwarded header) carries the original client IP."
+  },
+  {
+    "q": "Why does clicking to a second page on the same site usually feel much faster than the first load?",
+    "options": ["The server lowers its response time for returning users", "DNS, the open connection, TLS session state and cached static files are reused", "The browser skips rendering on the second page", "HTTP/2 is only used after the first request"],
+    "answer": 1,
+    "why": "Keep-alive connections, cached DNS answers, TLS resumption and the HTTP cache remove most of the setup work, leaving mainly the new HTML."
+  }
+]

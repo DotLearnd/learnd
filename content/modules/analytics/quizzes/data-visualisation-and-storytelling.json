@@ -1,0 +1,50 @@
+[
+  {
+    "q": "You want to compare total orders across 12 cities. Which chart is the best default?",
+    "options": ["A pie chart with 12 slices", "A line chart with cities on the x-axis", "A sorted bar chart", "A 3D column chart"],
+    "answer": 2,
+    "why": "Bars on a shared baseline make comparisons by length easy, and sorting shows the ranking at a glance. Pies with many slices and 3D effects are hard to read."
+  },
+  {
+    "q": "A bar chart's y-axis starts at 90 and shows values of 91 and 92. What is the problem?",
+    "options": ["The second bar looks about twice the first, exaggerating a 1% difference", "Bars must always be horizontal", "The values should be shown as percentages", "Nothing; zoomed axes are always clearer"],
+    "answer": 0,
+    "why": "Bar length encodes value, so bars must start at zero. A truncated axis turns a tiny difference into a dramatic one."
+  },
+  {
+    "q": "Why is a chart with two different y-axes for two lines risky?",
+    "options": ["It cannot show time series", "Software cannot draw it", "It always needs a legend", "Choosing the scales can make any two lines appear to move together"],
+    "answer": 3,
+    "why": "Dual axes let the scales be tuned to create or hide apparent relationships. Two stacked charts with a shared x-axis are clearer."
+  },
+  {
+    "q": "A weekly orders chart shows a sharp drop in the latest week, which is only three days old. What should you do?",
+    "options": ["Report the drop to leadership immediately", "Mark the latest week as incomplete or exclude it", "Switch to a pie chart", "Start the y-axis at zero"],
+    "answer": 1,
+    "why": "A partial period always looks smaller than complete ones. Label it as incomplete or wait until it is complete."
+  },
+  {
+    "q": "In pandas, after df.merge(customers, on='customer_id', how='left'), the row count grows from 10,000 to 10,450. What does this suggest?",
+    "options": ["Some customer_id values appear more than once in customers", "The merge dropped unmatched rows", "how='left' always adds rows", "Missing values were filled in"],
+    "answer": 0,
+    "why": "A left join returns one row per match. Duplicate keys on the right side multiply the matching left rows."
+  },
+  {
+    "q": "VLOOKUP(A2, Customers!A:C, 3) returns plausible but wrong names for some IDs. What is the likely cause?",
+    "options": ["The column index should be 2", "VLOOKUP cannot read other sheets", "The range_lookup argument is omitted, so it uses approximate match on unsorted data", "The formula needs IFERROR"],
+    "answer": 2,
+    "why": "Without FALSE, VLOOKUP does an approximate match and silently returns the nearest smaller key. Use FALSE or XLOOKUP for exact matches."
+  },
+  {
+    "q": "How should a presentation of findings to senior leaders usually begin?",
+    "options": ["With the data sources and cleaning steps", "With the full methodology", "With a question to the audience", "With the main conclusion and recommendation"],
+    "answer": 3,
+    "why": "Leading with the answer respects the audience's time and frames the evidence that follows. Method details belong in an appendix."
+  },
+  {
+    "q": "Which slide title best follows storytelling advice?",
+    "options": ["Orders by city", "Pune orders fell 12% after the delivery fee change", "Chart 3: city analysis", "Data for November"],
+    "answer": 1,
+    "why": "A title that states the finding tells the audience what to take away, instead of only describing what the chart contains."
+  }
+]

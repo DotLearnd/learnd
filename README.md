@@ -4,18 +4,26 @@ Free interview prep, built for people preparing on their own. A dark terminal lo
 
 ![Dashboard](docs/dashboard.png)
 
-**Stage 1 (this version): the foundation and DSA.**
+**What is in it**
 
-- A 19-step DSA path with 400+ items (391 problems with LeetCode links, plus concept checks), tagged Amazon, Blind 75 and Top 180.
-- 25 original articles, every code example in Python, C++, Java and JavaScript (tabs; your choice sticks).
-- 23 step-by-step visualizers: binary search, two pointers, sliding window, Kadane, prefix sums, sorting, hashing, recursion stack, monotonic stack, linked list reversal, tree traversals, BST search, heap, trie, union-find, BFS on a grid, topological sort, backtracking, DP tables, interval scheduling.
-- A 5-question quiz after every article (125 questions) and a 12-question placement quiz that sets your starting level.
-- A planner built from your interview date and daily hours. It re-plans from what is left every day, and keeps only must-do problems when time is short.
-- Streaks, points, 15 badges, an activity heatmap, one global leaderboard and a public profile page.
-- 14 roles built from shared subjects. DSA is live; the other subjects arrive in later stages.
+- A 19-step DSA path with 400+ items (391 problems with LeetCode links, plus concept checks), tagged Amazon, Blind 75 and Top 180, with original articles, code in Python, C++, Java and JavaScript, step-by-step visualizers and quizzes.
+- Subject modules (databases, OS, networks, design, backend, data and more) as their content is written, 14 roles built from shared subjects, and a planner built from your interview date.
+- Company guides for 32 companies, with interview experiences shared by learners (filter by role, result and year).
+- Comments under articles, with reporting, automatic hiding after three reports, and an admin panel for moderation, users, stats and extra articles with quizzes.
+- An AI mock interview (DSA, system design, low-level design, behavioural with Amazon's Leadership Principles, role-specific and HR) with a scorecard at the end. You bring your own API key (Anthropic or any OpenAI-compatible service); it stays in your browser.
+- A resume builder with four original templates, print to PDF, copy as text or Markdown, a 30-point checklist and an optional AI review.
+- Streaks, points, badges, an activity heatmap, one global leaderboard, public profiles, and daily reminders by phone notification or email with a Sunday summary.
 - Installable on phones and laptops, with offline reading.
 
-It works with no account at all (progress is kept in the browser). Add Supabase to get Google, GitHub and email sign-in, sync across devices, the leaderboard and public profiles.
+## What works without setup
+
+With no Supabase project and no keys at all ("local mode"), LearnD still runs fully in the browser:
+
+- every article, visualizer, quiz, the DSA path, subject modules, company guides, the planner and progress (saved in this browser);
+- the resume builder and its checklist;
+- the mock interview and resume review, once the learner pastes their own AI key.
+
+These need the setup below, and say so on the page when it is missing: sign-in and sync across devices, the leaderboard and public profiles, comments, interview experiences, reports, the admin panel and its extra articles, and reminders.
 
 ## Run it on your computer
 
@@ -35,39 +43,72 @@ npm run build      # static site in out/
 npm start          # serve out/ to try the installable app and offline mode
 ```
 
-## Turn on accounts (Supabase, free)
+## Set up the full product (for SacD)
 
-1. Create a free account at supabase.com and a new project. Pick the region closest to your users (Mumbai for India).
-2. Open **SQL Editor → New query**, paste all of [`supabase/schema.sql`](supabase/schema.sql) and press **Run**. It is safe to run again later.
-3. Open **Project Settings → API** and copy the **Project URL** and the **anon public** key.
-4. Create `.env.local` in this folder (it is ignored by git):
+Do these once, in order. Each step says where to click. Nothing here costs money on the free tiers. Keep every key and password out of the code and out of chat; they only go into the dashboards named below.
 
-   ```
-   NEXT_PUBLIC_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-   ```
+**1. The Supabase project.** Already created: `https://dxnbmqaezqgsqsouqshb.supabase.co` (Mumbai is the best region for India if you ever make a new one).
 
-5. **Authentication → URL Configuration**: set **Site URL** to your live address (for example `https://learnd.vercel.app`) and add these **Redirect URLs**: `http://localhost:3000/**` and `https://learnd.vercel.app/**`.
-6. **Email** sign-in works out of the box. Supabase's built-in mail sender is rate limited and meant for testing, so before a public launch add your own SMTP in the Authentication email settings (Brevo and Resend both have free tiers).
-7. **Google**: in Google Cloud Console create an OAuth client (type *Web application*) and add `https://YOUR-PROJECT.supabase.co/auth/v1/callback` as an authorised redirect URI. Paste the client ID and secret into the Google provider under **Authentication → Providers**.
-8. **GitHub**: in GitHub **Settings → Developer settings → OAuth Apps → New OAuth App**, set the callback URL to the same Supabase callback address. Paste the client ID and secret into the GitHub provider under **Authentication → Providers**.
+**2. The tables (automatic).** The tables, security rules and functions live in [`supabase/migrations/`](supabase/migrations). With the Supabase GitHub integration connected to this repo, open **Project Settings → Integrations → GitHub**, set the working directory to `.` (the repo root, where the `supabase` folder is), set the production branch to `main` and turn on **Deploy to production**. Every merge to `main` then applies any new migration file. To change the database later, add a new file in `supabase/migrations/` (named `YYYYMMDDHHMMSS_what_changed.sql`) and copy the same change into [`supabase/schema.sql`](supabase/schema.sql), which is the readable full picture. If the integration is not on, you can still paste `supabase/schema.sql` into **SQL Editor → New query** and press **Run**; it is safe to run again and never deletes data.
 
-The anon key is meant to be public. Every table has row-level security: people can only write their own rows, private profiles stay hidden, and nobody can make themselves an admin.
+**3. The two public values.** The site uses the **Project URL** and the **publishable** key (Supabase's new name for the old *anon public* key). Both are meant to be public, and the Pages workflow already has them. To override them, add repository **variables** (not secrets) named `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` under **Settings → Secrets and variables → Actions → Variables**. For local development, create `.env.local` in this folder (git ignores it) from [`.env.example`](.env.example):
 
-## Put it online (Vercel, free)
+```
+NEXT_PUBLIC_SUPABASE_URL=https://dxnbmqaezqgsqsouqshb.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-publishable-key
+```
 
-1. Sign in to vercel.com with GitHub and choose **Add New → Project → Import** this repository (it can stay private).
-2. Framework: Next.js (detected). Leave the build settings as they are.
-3. Under **Environment Variables** add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-4. Press **Deploy**. Every push to `main` deploys again.
+Every table has row-level security: people can only write their own rows, private profiles stay hidden, banned users cannot post, reports are visible only to their author and admins, and nobody can make themselves an admin. `supabase/tests/run-rls-tests.sh` checks all of this against a throwaway local Postgres (24 checks; run it as a normal user, not root).
 
-**GitHub Pages instead (after launch).** GitHub Pages needs a public repository on a free plan. When the repo goes public, open **Settings → Pages**, choose **GitHub Actions** as the source, add the two Supabase values as repository **variables**, then run the **Deploy to GitHub Pages** workflow from the Actions tab. The site will be at `https://USERNAME.github.io/learnd/`; add that address to Supabase's redirect URLs.
+**4. Turn on sign-in.**
+- **Email** works out of the box. Supabase's built-in mail sender is rate limited and only for testing, so before launch add your own SMTP under **Authentication → Emails → SMTP settings** (Resend's free tier works; see step 9).
+- **Google**: in Google Cloud Console create an OAuth client of type *Web application* and add `https://YOUR-PROJECT.supabase.co/auth/v1/callback` as an authorised redirect URI. Paste the client ID and secret into **Authentication → Providers → Google**.
+- **GitHub**: in GitHub **Settings → Developer settings → OAuth Apps → New OAuth App**, use the same callback address. Paste the client ID and secret into **Authentication → Providers → GitHub**.
+
+**5. Set the redirect URLs.** In **Authentication → URL Configuration** set **Site URL** to your live address `https://sachindots.github.io/learnd/` and add these **Redirect URLs**: `https://sachindots.github.io/learnd/**` and `http://localhost:3000/**`. Without this, Google, GitHub and email sign-in send people back to the wrong address.
+
+**6. Make yourself the admin.** Sign in to the site once, then in **SQL Editor** run (with your own email):
+
+```sql
+update public.profiles set is_admin = true where id = (select id from auth.users where email = 'you@example.com');
+```
+
+Reload the site: an **Admin** link appears in the menu. From there you can handle reports, hide or delete posts, ban or unban users, see stats and publish extra articles with quizzes.
+
+**7. Make the keys for phone notifications (VAPID).** On any computer with Node.js run `npx web-push generate-vapid-keys`. It prints a public key and a private key. The public key goes into the website (step 11) and into the function's secrets (step 8); the private key goes only into the function's secrets.
+
+**8. Deploy the reminders function.** Install the Supabase CLI (`npm i -g supabase`, or use `npx supabase`), then from this folder:
+
+```bash
+supabase login
+supabase link --project-ref YOUR-PROJECT-REF      # the part before .supabase.co
+supabase secrets set CRON_SECRET=make-up-a-long-random-string \
+  VAPID_PUBLIC_KEY=your-public-key VAPID_PRIVATE_KEY=your-private-key \
+  VAPID_SUBJECT=mailto:you@example.com \
+  RESEND_API_KEY=your-resend-key REMINDER_FROM="LearnD <reminders@yourdomain.com>" \
+  SITE_URL=https://sachindots.github.io/learnd
+supabase functions deploy reminders --no-verify-jwt
+```
+
+You can also set the secrets in the dashboard under **Edge Functions → Secrets**. `--no-verify-jwt` is needed because the hourly job and the unsubscribe link do not carry a login; the `CRON_SECRET` protects the hourly run instead. Leave `RESEND_API_KEY` out if you only want phone notifications.
+
+**9. Email with Resend (free tier).** Sign up at resend.com, add and verify a domain you own (it shows the DNS records to add), then create an API key and use it as `RESEND_API_KEY` above. `REMINDER_FROM` must use that verified domain. The free tier allows a limited number of emails per day, which is plenty to start. You can use the same Resend account as your SMTP sender in step 4.
+
+**10. Run the reminders every hour.** In **SQL Editor** paste the block at the bottom of [`supabase/functions/reminders/index.ts`](supabase/functions/reminders/index.ts), replace `PASTE-THE-SAME-CRON_SECRET` with your `CRON_SECRET` and `YOUR-PROJECT` with your project ref, and run it. It turns on `pg_cron` and `pg_net`, stores the secret in Vault and schedules the call at minute 0 of every hour. Each learner gets their reminder at the hour they chose in Settings, in their own time zone, only if they have not studied yet that day; on Sundays they get the weekly summary instead if they turned it on.
+
+**11. It is online with GitHub Pages (free).** The workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds the site and publishes it on every push to `main`, at `https://sachindots.github.io/learnd/`. Pages must be set to **Settings → Pages → Source: GitHub Actions**. For phone notifications, add the VAPID public key from step 7 as a repository variable named `NEXT_PUBLIC_VAPID_PUBLIC_KEY` and run the workflow again from the **Actions** tab. Never put the VAPID private key, the Resend key or the service role key in the repo, in variables or in chat; they go only into Supabase's **Edge Functions → Secrets**.
+
+**12. Check it.** Sign in, open **Settings → Reminders**, turn on phone notifications and email, and pick the current hour; within the hour you should get a nudge (only if you have not studied today). In **SQL Editor**, `select * from cron.job_run_details order by start_time desc limit 5;` shows whether the hourly job ran.
+
+**About the AI features.** The mock interview and resume review need no setup from you. Each learner pastes their own key from Anthropic (console.anthropic.com) or an OpenAI-compatible service. The key is stored only in their browser and sent only to that provider, never to Supabase or to you.
 
 ## Free-tier notes (checked December 2026)
 
 - Supabase free: 50,000 monthly active users, 500 MB database, 5 GB egress, 2 active projects. A free project pauses after a week with no activity; opening the dashboard wakes it.
-- Vercel Hobby: free with 100 GB of transfer a month. Hobby is meant for personal, non-commercial projects, which fits a free site with no ads.
-- LearnD is a static site, so hosting costs nothing per visitor; only sign-in and sync touch Supabase.
+- GitHub Pages: free for public repositories, with a soft limit of 100 GB of transfer a month and a 1 GB site size (LearnD is about 35 MB).
+- LearnD is a static site, so hosting costs nothing per visitor; only sign-in, sync, community features and reminders touch Supabase.
+- Supabase Edge Functions on the free plan include a monthly allowance of invocations far above the roughly 720 a month the hourly reminder job uses.
+- Resend's free tier has daily and monthly sending limits; check its pricing page before a big launch.
 
 ## How it fits together
 
@@ -77,8 +118,10 @@ components/          UI: shell, store, visualizer, code tabs, quiz, planner …
 content/dsa/         articles (Markdown), quizzes (JSON) and the path (path.json)
 lib/                 pure logic: catalogue, DSA path, progress, planner, placement
 lib/viz/             the step-by-step visualizers
-supabase/schema.sql  database tables and security rules
-public/sw.js         offline support
+content/companies/   company guides (Markdown)
+supabase/schema.sql  database tables, security rules, admin and reminder functions
+supabase/functions/  the hourly reminders Edge Function (Deno)
+public/sw.js         offline support and push notifications
 ```
 
 - Articles are Markdown with frontmatter. Four fenced code blocks in a row (python, cpp, java, javascript) become one tabbed block. A line `:::viz two-pointers` places a visualizer.
@@ -88,7 +131,6 @@ public/sw.js         offline support
 
 - Points are counted in the browser and saved with the learner's own account, so a determined person could inflate their score. Fine for a friendly leaderboard; checks on the server can come later.
 - There is no code runner on purpose: solve on LeetCode, tick it here.
-
-## Roadmap
-
-Stage 2: databases, OS, networks, OOP. Stage 3: low-level and system design. Then backend, frontend, data, ML, DevOps and the other role subjects, comments and interview experiences, reminders, an admin panel, company guides, behavioural prep, resume help and an AI mock interview with your own key.
+- AI calls go straight from the learner's browser to their provider. Anthropic allows this with the browser-access header LearnD sends; some OpenAI-compatible services block calls from web pages, so check your provider's docs if one fails to connect.
+- Reminders go out at minute 0 of each hour (UTC). In half-hour time zones such as India (UTC+5:30) they arrive 30 minutes into the chosen hour.
+- The reminders function, push and email were written carefully but could not be run in the build environment; test them once with step 12.

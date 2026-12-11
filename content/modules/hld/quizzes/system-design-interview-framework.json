@@ -1,0 +1,44 @@
+[
+  {
+    "q": "The interviewer says \"Design a ride-hailing app\" and stops talking. What is the best first move?",
+    "options": ["Draw the high-level architecture with a load balancer and microservices", "Ask clarifying questions about core features, scale and latency needs", "Pick a database and explain its internals", "Start estimating storage for five years of trips"],
+    "answer": 1,
+    "why": "Requirements come first: without knowing the features and scale, any architecture or estimate is built on guesses."
+  },
+  {
+    "q": "A service receives 200 million requests a day. About how many requests per second should you design for at peak?",
+    "options": ["About 200", "About 2,000", "About 5,000", "About 200,000"],
+    "answer": 2,
+    "why": "200 million / 10^5 seconds is about 2,000 per second on average; peaks of 2 to 3 times give roughly 4,000 to 6,000."
+  },
+  {
+    "q": "Which of these is a non-functional requirement?",
+    "options": ["Users can upload a profile photo", "Users can delete a post", "Users can follow other users", "The home feed loads in under 200 ms at p99"],
+    "answer": 3,
+    "why": "Non-functional requirements describe qualities such as latency, availability and consistency, not features."
+  },
+  {
+    "q": "Your estimate shows 500 TB of post data and 1,500 writes per second. What does that most directly suggest?",
+    "options": ["The data must be sharded across machines, even though the write rate alone is modest", "A single database server is fine for everything", "You need a CDN for the text posts", "Writes must go through a message queue"],
+    "answer": 0,
+    "why": "A few thousand writes per second fits one strong server, but hundreds of terabytes do not fit on one machine, so storage forces sharding."
+  },
+  {
+    "q": "Roughly how does a random SSD read compare with a read from RAM?",
+    "options": ["About the same speed", "About 10 times slower", "About 1,000 times slower", "About a million times slower"],
+    "answer": 2,
+    "why": "RAM is around 100 ns and an SSD random read around 100 µs, a gap of about a thousand times, which is why caches pay off."
+  },
+  {
+    "q": "Why is \"we will use Kafka here\" a weak statement on its own?",
+    "options": ["Kafka is outdated", "It names a tool without explaining which requirement it meets or what it costs", "Interviewers do not allow product names", "Kafka cannot be used with databases"],
+    "answer": 1,
+    "why": "Interviewers score reasoning: say what property you need (durable, replayable, partitioned log) and why, then name a tool as one option."
+  },
+  {
+    "q": "When should you add a cache, replicas or shards to your first diagram?",
+    "options": ["Always, from the very first box", "Never in an interview; they are implementation details", "Only if the interviewer names them", "When a requirement or an estimate shows the simple design will not cope"],
+    "answer": 3,
+    "why": "Starting simple and adding components for a stated reason shows judgment; adding everything up front hides why each part exists."
+  }
+]

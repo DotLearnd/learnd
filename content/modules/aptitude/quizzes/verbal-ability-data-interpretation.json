@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Choose the grammatically correct sentence.",
+    "options": ["One of my friend has gone to Pune.", "One of my friends has gone to Pune.", "One of my friends have gone to Pune.", "One of my friend have went to Pune."],
+    "answer": 1,
+    "why": "\"One of\" takes a plural noun (friends) and a singular verb (has), because the subject is \"one\"."
+  },
+  {
+    "q": "Choose the correct sentence.",
+    "options": ["Meena insisted to pay the bill.", "Meena insisted for paying the bill.", "Meena insisted on paying the bill.", "Meena insisted at paying the bill."],
+    "answer": 2,
+    "why": "\"Insist\" is followed by \"on\" and an -ing form: insisted on paying."
+  },
+  {
+    "q": "Arrange into a paragraph. P: However, the first models were expensive and needed a technician to set up. Q: Home water purifiers were once found only in a few city homes. R: As prices fell and installation became simple, they spread to smaller towns. S: Today, a purifier is a common item on many kitchen walls.",
+    "options": ["QPRS", "QRPS", "PQRS", "SQPR"],
+    "answer": 0,
+    "why": "Q introduces the topic, P (\"However\") gives the obstacle, R removes it (\"As prices fell\") and S (\"Today\") concludes."
+  },
+  {
+    "q": "A company's profit was ₹250 crore in 2024 and ₹300 crore in 2025. If it grows at the same percentage rate in 2026, what will the 2026 profit be?",
+    "options": ["₹350 crore", "₹360 crore", "₹375 crore", "₹340 crore"],
+    "answer": 1,
+    "why": "Growth was 50/250 = 20%. Another 20% on 300 gives 300 × 1.2 = ₹360 crore."
+  },
+  {
+    "q": "In a pie chart of a ₹60,000 monthly budget, the food slice has a central angle of 72°. How much is spent on food?",
+    "options": ["₹10,800", "₹14,400", "₹12,000", "₹7,200"],
+    "answer": 2,
+    "why": "72° is 72/360 = 20% of the chart, and 20% of ₹60,000 is ₹12,000."
+  },
+  {
+    "q": "A reading-comprehension question asks which statement the author would most likely agree with. What type of question is this?",
+    "options": ["A detail question", "An inference question", "A vocabulary question", "A tone question"],
+    "answer": 1,
+    "why": "The answer is not stated directly; you must infer it from the author's argument, so it is an inference question."
+  },
+  {
+    "q": "Choose the correct sentence.",
+    "options": ["I am knowing him for five years.", "I know him since five years.", "I have been knowing him for five years.", "I have known him for five years."],
+    "answer": 3,
+    "why": "\"Know\" is a stative verb, so it is not used in -ing forms, and a duration takes \"for\" with the present perfect."
+  },
+  {
+    "q": "Which of these fractions is the largest: 35/72, 29/60, 52/105, 41/80?",
+    "options": ["35/72", "29/60", "52/105", "41/80"],
+    "answer": 3,
+    "why": "Compare each with 1/2: 35/72, 29/60 and 52/105 are all just below a half, while 41/80 is above it (40/80 is exactly a half)."
+  }
+]

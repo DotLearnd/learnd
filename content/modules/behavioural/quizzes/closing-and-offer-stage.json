@@ -1,0 +1,90 @@
+[
+  {
+    "q": "An offer says CTC ₹12 lakh, with basic pay at 40% of CTC, 10% variable pay, employer PF, gratuity and ₹10,000 of insurance included. Roughly what reaches your account each month before income tax?",
+    "options": [
+      "₹1,00,000",
+      "₹90,000",
+      "₹77,000",
+      "₹60,000"
+    ],
+    "answer": 2,
+    "why": "Variable pay, employer PF, gratuity and insurance are not paid monthly, and employee PF and professional tax are deducted, so in-hand is far below CTC divided by 12."
+  },
+  {
+    "q": "When should you resign from your current job?",
+    "options": [
+      "After the verbal offer",
+      "After the final round",
+      "As soon as the recruiter calls",
+      "After you receive and accept the written offer with the final breakdown"
+    ],
+    "answer": 3,
+    "why": "Verbal offers can change or be withdrawn. Resign only once the written offer with agreed numbers is in hand."
+  },
+  {
+    "q": "Two offers have the same CTC. Offer A is 95% fixed; offer B is 75% fixed with a large joining bonus. What is true?",
+    "options": [
+      "Offer A pays more every month; most of B's extra is a one-time bonus",
+      "They are identical",
+      "Offer B always pays more",
+      "Joining bonuses are never taxed, so B is better"
+    ],
+    "answer": 0,
+    "why": "Fixed pay drives monthly income. The joining bonus is one-time and often has a clawback, so it does not recur in later years."
+  },
+  {
+    "q": "What is a common condition attached to a joining bonus?",
+    "options": [
+      "It is paid every year",
+      "It must be repaid, fully or partly, if you leave within a set period such as 12 months",
+      "It replaces your PF contribution",
+      "It is paid only after five years"
+    ],
+    "answer": 1,
+    "why": "Most joining bonuses have a clawback clause. Read the period and the repayment terms in the offer letter."
+  },
+  {
+    "q": "Your new employer agrees on a call to reimburse your notice period buyout. What should you do next?",
+    "options": [
+      "Resign immediately",
+      "Ask for the reimbursement to be written into the offer letter",
+      "Pay the buyout and ask later",
+      "Nothing; a verbal promise is binding enough"
+    ],
+    "answer": 1,
+    "why": "Get money commitments in writing before acting on them; verbal agreements are easy to forget or dispute."
+  },
+  {
+    "q": "Which is the best question to ask a hiring manager at the end of an interview?",
+    "options": [
+      "How many leave days do I get?",
+      "What does your company do?",
+      "What would success look like for this role in the first six months?",
+      "When will I be promoted?"
+    ],
+    "answer": 2,
+    "why": "It shows you are thinking about delivering in the role. Leave and promotions belong later, and the company's basics should already be researched."
+  },
+  {
+    "q": "A recruiter asks for your salary expectation. Which answer is best?",
+    "options": [
+      "Whatever you think is fair",
+      "A researched range for fixed pay, with your target near the lower end, and what it is based on",
+      "Double my current CTC",
+      "A number invented to anchor high, backed by a made-up competing offer"
+    ],
+    "answer": 1,
+    "why": "A researched range is credible and leaves room to agree. Vague answers give away leverage, and invented offers can be checked."
+  },
+  {
+    "q": "You need two more days to hear from another company before accepting an offer. What should you do?",
+    "options": [
+      "Accept both offers and decide later",
+      "Ignore the deadline",
+      "Decline immediately",
+      "Tell the recruiter honestly and ask for a specific short extension"
+    ],
+    "answer": 3,
+    "why": "Most companies will grant a short, specific extension. Accepting offers you do not intend to honour harms others and your reputation."
+  }
+]

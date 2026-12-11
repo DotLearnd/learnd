@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A network has three layers but no activation functions. What can it represent?",
+    "options": ["Any continuous function", "Only a linear function of the input", "Only XOR", "Only convolutions"],
+    "answer": 1,
+    "why": "Composing linear layers gives another linear layer, W3(W2(W1 x)) = (W3 W2 W1) x, so depth adds nothing without non-linearities."
+  },
+  {
+    "q": "z = w*x with x = 3, a = ReLU(z), L = (a - y)^2, w = 1, y = 5. What is dL/dw?",
+    "options": ["-4", "-6", "-12", "12"],
+    "answer": 2,
+    "why": "z = 3, a = 3, dL/da = 2(3 - 5) = -4, da/dz = 1, dz/dw = 3, so dL/dw = -4 * 1 * 3 = -12."
+  },
+  {
+    "q": "Early layers of a deep sigmoid network barely change during training. What is the likely cause?",
+    "options": ["Vanishing gradients from multiplying many small sigmoid derivatives", "The learning rate is too high", "Too much training data", "Dropout is switched off"],
+    "answer": 0,
+    "why": "Sigmoid derivatives are at most 0.25, so the gradient shrinks layer by layer on the way back and early layers receive almost nothing."
+  },
+  {
+    "q": "Your model's predictions change every time you run inference on the same input. What did you most likely forget?",
+    "options": ["To normalise the labels", "To use Adam", "To add more filters", "To put the model in evaluation mode, which disables dropout"],
+    "answer": 3,
+    "why": "Dropout left on at inference randomly zeroes units on each forward pass, so outputs vary run to run."
+  },
+  {
+    "q": "How many parameters does a conv layer with 32 filters of size 3x3 over a 3-channel input have, including biases?",
+    "options": ["864", "896", "288", "9,632"],
+    "answer": 1,
+    "why": "Each filter has 3 * 3 * 3 = 27 weights plus 1 bias, and 32 filters give 32 * 28 = 896."
+  },
+  {
+    "q": "Why do transformers use layer normalisation rather than batch normalisation?",
+    "options": ["Layer norm normalises each example on its own, so it does not depend on batch size or sequence padding", "Layer norm has no learned parameters", "Batch norm cannot be used with GPUs", "Layer norm removes the need for an optimiser"],
+    "answer": 0,
+    "why": "Batch statistics are unreliable with small batches and variable-length sequences; layer norm computes statistics per example across its features."
+  },
+  {
+    "q": "What limitation of RNNs did transformers remove?",
+    "options": ["RNNs cannot process text", "RNNs have no parameters to learn", "RNNs must process steps one after another and struggle with long-range dependencies", "RNNs cannot use backpropagation"],
+    "answer": 2,
+    "why": "Recurrence forces sequential computation and long gradient chains; attention connects any two positions directly and processes them in parallel."
+  },
+  {
+    "q": "What do residual (skip) connections in ResNet add?",
+    "options": ["Random noise to activations", "A second loss function", "Pooling after every layer", "The layer's input to its output, giving gradients a direct path backwards"],
+    "answer": 3,
+    "why": "Output = F(x) + x lets gradients flow through the identity path, making very deep networks trainable."
+  }
+]

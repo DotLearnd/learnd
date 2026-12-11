@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Which PRD section most directly prevents scope creep?",
+    "options": ["Links to designs", "Explicit non-goals", "The rollout plan", "The list of stakeholders"],
+    "answer": 1,
+    "why": "Writing down what is deliberately out of scope gives everyone a shared reference when new requests arrive mid-project."
+  },
+  {
+    "q": "Which user story is best written?",
+    "options": ["Build a Redis cache for slots", "As a user, I want the app to be good", "As an office user, I want to schedule lunch for a fixed slot, so that it arrives before my 1 p.m. meeting", "Fix lunch"],
+    "answer": 2,
+    "why": "It names who, what capability, and why, without prescribing implementation, and is small and testable."
+  },
+  {
+    "q": "What is the difference between acceptance criteria and the Definition of Done?",
+    "options": ["Acceptance criteria are specific to one story; the Definition of Done is a shared checklist that applies to every story", "They are the same thing", "The Definition of Done is written by customers", "Acceptance criteria apply to the whole sprint"],
+    "answer": 0,
+    "why": "Acceptance criteria describe the behaviour one story must show; the Definition of Done is the team's quality bar for all work."
+  },
+  {
+    "q": "A platform team receives unpredictable urgent requests from many teams every day. Which approach fits best?",
+    "options": ["Strict two-week Scrum sprints with no changes allowed", "A waterfall plan for the year", "No process at all", "Kanban with WIP limits and continuous flow"],
+    "answer": 3,
+    "why": "Kanban allows new work to be pulled in any time while WIP limits protect focus and expose bottlenecks, which suits unpredictable incoming work."
+  },
+  {
+    "q": "Your launch is two weeks behind because of a bank integration, and the date is tied to a campaign. Which first response is best?",
+    "options": ["Add five new engineers immediately", "Keep quiet and ask the team to work weekends", "Understand what exactly is late, then bring options such as phasing scope with a recommendation to the decision-maker early", "Cancel the launch"],
+    "answer": 2,
+    "why": "Clarity on the cause plus options and a recommendation, delivered early, keeps the most choices open. Hiding slips or adding people blindly usually makes things worse."
+  },
+  {
+    "q": "Why can adding engineers to a late project make it later?",
+    "options": ["New people need ramp-up time and add coordination overhead, and the work may not split well", "New engineers always write bugs", "Sprints cannot have more than five people", "Velocity resets to zero"],
+    "answer": 0,
+    "why": "This is Brooks's law: onboarding and communication costs can outweigh the extra capacity, especially late in a project."
+  },
+  {
+    "q": "In a RACI chart, how many people should be Accountable for a decision?",
+    "options": ["Everyone involved", "Exactly one", "At least three", "None; accountability is shared by the team"],
+    "answer": 1,
+    "why": "Having a single accountable owner avoids confusion about who decides, which is one of the most common sources of delay."
+  }
+]

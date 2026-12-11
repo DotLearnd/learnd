@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Which control plane component stores all cluster state?",
+    "options": ["kube-scheduler", "kubelet", "etcd", "kube-proxy"],
+    "answer": 2,
+    "why": "etcd is the consistent key-value store behind the API server; every object's desired and observed state lives there."
+  },
+  {
+    "q": "A pod's readiness probe starts failing while its liveness probe passes. What happens?",
+    "options": ["The pod is removed from Service endpoints but not restarted", "The container is restarted immediately", "The node is drained", "The Deployment is rolled back"],
+    "answer": 0,
+    "why": "Readiness controls whether traffic is routed to the pod; only liveness (or startup) failures trigger restarts."
+  },
+  {
+    "q": "A Service returns connection errors and kubectl get endpoints shows no addresses. What is the most likely cause?",
+    "options": ["etcd is down", "The Ingress has no TLS certificate", "The HPA has scaled to zero", "The Service selector does not match the pods' labels, or no pods are ready"],
+    "answer": 3,
+    "why": "Endpoints list ready pods matching the selector; empty endpoints mean a label mismatch or failing readiness."
+  },
+  {
+    "q": "A container keeps getting OOMKilled. What does that indicate?",
+    "options": ["It exceeded its CPU limit", "It exceeded its memory limit", "Its image could not be pulled", "Its readiness probe failed"],
+    "answer": 1,
+    "why": "Exceeding the memory limit makes the kernel kill the container; exceeding a CPU limit only throttles it."
+  },
+  {
+    "q": "You need to run a Postgres cluster where each replica keeps its own data and a stable network name. Which workload fits?",
+    "options": ["Deployment", "DaemonSet", "StatefulSet", "CronJob"],
+    "answer": 2,
+    "why": "StatefulSets give each pod a stable identity, ordered start-up and its own persistent volume claim."
+  },
+  {
+    "q": "Why is putting a database check in a liveness probe risky?",
+    "options": ["A brief database outage makes every pod fail liveness and get restarted at once", "Liveness probes cannot make network calls", "It slows down image pulls", "It disables autoscaling"],
+    "answer": 0,
+    "why": "Liveness failures restart containers, so a shared dependency blip cascades into restarting the whole fleet."
+  },
+  {
+    "q": "Pods are stuck in Pending with the event 'Insufficient cpu'. What is happening?",
+    "options": ["The image is too large", "The app crashed on start", "The liveness probe is failing", "No node has enough unreserved CPU to satisfy the pods' requests"],
+    "answer": 3,
+    "why": "The scheduler places pods based on requests; if no node can fit them they stay Pending until capacity is added or requests lowered."
+  },
+  {
+    "q": "How are values in a default Kubernetes Secret stored?",
+    "options": ["Encrypted with each pod's private key", "Hashed so they cannot be read back", "Base64-encoded, which is not encryption", "Only in memory, never in etcd"],
+    "answer": 2,
+    "why": "Base64 is an encoding anyone can reverse; protection comes from RBAC, encryption at rest and external secret managers."
+  }
+]

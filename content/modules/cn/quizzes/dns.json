@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Your laptop asks its configured resolver for www.example.com and the resolver's cache is empty. Who does the resolver ask first?",
+    "options": ["The .com TLD servers", "A root server", "The authoritative server for example.com", "The laptop's /etc/hosts file"],
+    "answer": 1,
+    "why": "With nothing cached, the resolver starts at the root, which refers it to the .com servers, which refer it to example.com's authoritative servers."
+  },
+  {
+    "q": "Which statement about recursive and iterative queries is correct?",
+    "options": ["Root servers answer recursive queries for every client", "Both kinds always return the final answer", "Iterative queries are only used for reverse lookups", "The stub resolver sends a recursive query; the recursive resolver sends iterative queries to the hierarchy"],
+    "answer": 3,
+    "why": "The stub asks for the final answer (recursive). The recursive resolver then walks the hierarchy, following referrals (iterative)."
+  },
+  {
+    "q": "You plan to move your website to a new server tomorrow. The A record's TTL is 86400. What should you do today?",
+    "options": ["Lower the TTL to a few minutes now, so caches hold the old record only briefly when you switch", "Raise the TTL so the change spreads faster", "Delete the record and recreate it tomorrow", "Nothing; DNS changes are pushed to all resolvers instantly"],
+    "answer": 0,
+    "why": "Caches keep a record for its TTL. Lowering it in advance means that by migration time, resolvers re-check every few minutes and pick up the new address quickly."
+  },
+  {
+    "q": "You want blog.example.com to follow whatever address your blogging platform uses, which may change. Which record fits?",
+    "options": ["An A record with the platform's current IP", "An MX record", "A CNAME pointing to the platform's hostname", "A PTR record"],
+    "answer": 2,
+    "why": "A CNAME aliases one name to another, so when the platform changes its IP, your name follows automatically."
+  },
+  {
+    "q": "Why can you not put a CNAME on the bare domain example.com?",
+    "options": ["CNAMEs only work for IPv6", "A CNAME cannot coexist with other records at the same name, and the apex must have NS and SOA records", "Root servers reject CNAMEs", "Browsers ignore CNAMEs on bare domains"],
+    "answer": 1,
+    "why": "A name with a CNAME may have no other records. The zone apex always has NS and SOA, so providers offer ALIAS or CNAME flattening instead."
+  },
+  {
+    "q": "When does DNS switch from UDP to TCP?",
+    "options": ["For every query to a root server", "When the client is behind NAT", "For all AAAA lookups", "When a response is too large and comes back truncated, and for zone transfers"],
+    "answer": 3,
+    "why": "Small answers fit in a UDP datagram. If the server sets the truncated flag, the client retries over TCP; zone transfers also use TCP."
+  },
+  {
+    "q": "What does DNSSEC provide?",
+    "options": ["Proof that records are genuine and unmodified, through signatures", "Encryption of DNS queries so the ISP cannot see them", "Faster lookups through extra caching", "Load balancing across servers"],
+    "answer": 0,
+    "why": "DNSSEC signs records so resolvers can verify them. It does not encrypt; privacy comes from DNS over TLS or DNS over HTTPS."
+  }
+]

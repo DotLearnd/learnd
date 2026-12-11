@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Activity A starts activity B, which fills the screen. Which order is correct?",
+    "options": ["A onStop, B onCreate, B onStart, B onResume", "A onPause, B onCreate, B onStart, B onResume, A onStop", "B onCreate, A onPause, A onStop, B onResume", "A onDestroy, B onCreate"],
+    "answer": 1,
+    "why": "A pauses first, then B is created, started and resumed, and only once B fully covers A is A stopped."
+  },
+  {
+    "q": "A list loaded from the network disappears when the user rotates the phone. What is the standard fix?",
+    "options": ["Hold the list in a ViewModel", "Save the whole list in onSaveInstanceState", "Make the activity a singleton", "Lock the orientation"],
+    "answer": 0,
+    "why": "Rotation recreates the activity. A ViewModel survives configuration changes; saved instance state is meant for small values, not large lists."
+  },
+  {
+    "q": "What does name ?: \"Guest\" evaluate to when name is null?",
+    "options": ["null", "It throws NullPointerException", "\"Guest\"", "An empty string"],
+    "answer": 2,
+    "why": "The Elvis operator returns the left side if it is not null, otherwise the right side."
+  },
+  {
+    "q": "A fragment observes LiveData with this (the fragment) as the lifecycle owner. After going back and forth a few times, updates fire several times. Why?",
+    "options": ["LiveData is not thread safe", "The fragment's view is recreated while the fragment survives, so observers pile up; use viewLifecycleOwner", "Fragments cannot observe LiveData", "The activity was destroyed"],
+    "answer": 1,
+    "why": "On the back stack the view is destroyed but the fragment is not, so a new observer is added each time onViewCreated runs. viewLifecycleOwner removes it with the view."
+  },
+  {
+    "q": "An app must upload logs eventually, only on Wi-Fi, even if the user closes the app. What should it use?",
+    "options": ["A coroutine in viewModelScope", "A Thread started in onCreate", "A bound service", "WorkManager with a network constraint"],
+    "answer": 3,
+    "why": "WorkManager runs deferrable work that must be guaranteed, supports constraints and retries, and survives app exit and reboot."
+  },
+  {
+    "q": "Which statement about a plain Android Service is true?",
+    "options": ["Its code runs on the main thread unless you move work elsewhere", "It always runs on its own background thread", "It cannot run without an activity", "It is the same as a foreground service"],
+    "answer": 0,
+    "why": "Service callbacks run on the main thread. Long work inside a service still needs coroutines or another thread."
+  },
+  {
+    "q": "In Compose, a counter held with remember resets when the device rotates. What keeps it?",
+    "options": ["LaunchedEffect", "A plain var outside the composable", "rememberSaveable", "Modifier.state"],
+    "answer": 2,
+    "why": "remember only survives recomposition. rememberSaveable also saves the value across configuration changes and process death."
+  },
+  {
+    "q": "Which intent would you use to let the user share text with any app that can handle it?",
+    "options": ["An explicit intent naming WhatsApp's activity class", "A PendingIntent with FLAG_MUTABLE", "A bound service", "An implicit intent with ACTION_SEND and type text/plain"],
+    "answer": 3,
+    "why": "Implicit intents describe the action and data; the system lists every app whose intent filter matches."
+  }
+]

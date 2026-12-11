@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Five notification classes share the same validation, logging and a sent counter, and differ only in how they send. What fits best?",
+    "options": ["An interface with one send() method and the shared code copied into each class", "An abstract class holding the shared state and logic, with send() abstract", "Five unrelated classes", "A static utility class with a switch on notification type"],
+    "answer": 1,
+    "why": "Shared state and a fixed algorithm with one varying step is exactly what an abstract class is for. An interface cannot hold the counter, so the shared code would be duplicated."
+  },
+  {
+    "q": "Why is java.util.Stack extending Vector considered a design mistake?",
+    "options": ["Vector is too slow", "Stack cannot be generic", "Stack inherits Vector methods such as insertElementAt that let callers break LIFO order", "Java does not allow extending collection classes"],
+    "answer": 2,
+    "why": "A stack is not a vector. Inheriting exposes every Vector operation, so the stack cannot protect its own rule. Composition would expose only push, pop and peek."
+  },
+  {
+    "q": "You extend HashSet and override both add() and addAll() to count additions. Adding a list of 3 items with addAll reports 6. What is this an example of?",
+    "options": ["The fragile base class problem", "The diamond problem", "Method hiding", "A race condition"],
+    "answer": 0,
+    "why": "HashSet.addAll internally calls add, so your counts are doubled. The subclass broke because it depended on the parent's implementation details, not its contract."
+  },
+  {
+    "q": "A Car must switch between a petrol engine and an electric motor, and tests need a fake. Which design supports this?",
+    "options": ["PetrolCar and ElectricCar subclasses of Car", "A boolean isElectric field with if-else in every method", "Making Car abstract", "Car holds a PowerSource interface reference passed in from outside"],
+    "answer": 3,
+    "why": "Composition through an interface lets the caller choose, swap and fake the power source without changing Car or growing a class hierarchy."
+  },
+  {
+    "q": "A Java class implements two interfaces that both declare default void log(). What happens?",
+    "options": ["The first interface listed wins", "It fails to compile until the class overrides log()", "The JVM picks one at random", "Both run, one after the other"],
+    "answer": 1,
+    "why": "Java refuses the ambiguity. The class must override log(), and may call a specific one with InterfaceName.super.log()."
+  },
+  {
+    "q": "Which of these can a Java interface NOT have?",
+    "options": ["A default method", "A static method", "A private helper method (Java 9+)", "A non-final instance field"],
+    "answer": 3,
+    "why": "Interfaces hold no instance state. Any field declared in an interface is implicitly public static final, a constant."
+  },
+  {
+    "q": "In Python, what stops you from creating an instance of a class that subclasses ABC but has not implemented an @abstractmethod?",
+    "options": ["Nothing, it only fails when the method is called", "Instantiating it raises TypeError", "A SyntaxError at import time", "A warning is printed"],
+    "answer": 1,
+    "why": "ABCMeta checks at instantiation that all abstract methods are overridden and raises TypeError if any are missing."
+  }
+]

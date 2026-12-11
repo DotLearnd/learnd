@@ -1,0 +1,50 @@
+[
+  {
+    "q": "What does this print? for (var i = 0; i < 3; i++) { setTimeout(() => console.log(i), 0); }",
+    "options": ["0, 1, 2", "3, 3, 3", "undefined three times", "0, 0, 0"],
+    "answer": 1,
+    "why": "There is a single var binding shared by all three callbacks, and they run after the loop has set it to 3."
+  },
+  {
+    "q": "Which change makes the loop above print 0, 1, 2?",
+    "options": ["Replace setTimeout with setInterval", "Use a delay of 1 instead of 0", "Declare i with let instead of var", "Move the loop into a function"],
+    "answer": 2,
+    "why": "let in a for header creates a fresh binding for each iteration, so each callback closes over its own value."
+  },
+  {
+    "q": "What happens when you run: console.log(y); let y = 5;",
+    "options": ["Throws ReferenceError because y is in the temporal dead zone", "Prints undefined", "Prints 5", "Throws TypeError"],
+    "answer": 0,
+    "why": "let declarations are hoisted but not initialised; reading them before the declaration line runs throws a ReferenceError."
+  },
+  {
+    "q": "In an ES module, const f = user.hi; f(); where hi() { return this.name; }. What happens?",
+    "options": ["Returns user's name", "Returns the global object's name", "Returns undefined silently", "Throws TypeError because this is undefined"],
+    "answer": 3,
+    "why": "Modules are strict mode, so a plain call gives this = undefined, and reading undefined.name throws a TypeError."
+  },
+  {
+    "q": "Why does an arrow function used as a callback inside a method keep the method's this?",
+    "options": ["Arrow functions are automatically bound with bind", "Arrow functions have no this of their own and use the enclosing scope's this", "setTimeout passes the object as this", "Arrow functions always use the global object"],
+    "answer": 1,
+    "why": "An arrow function resolves this lexically, like any other variable from the surrounding scope, so it sees the method's this."
+  },
+  {
+    "q": "const dog = Object.create(animal); dog.speak() works even though dog has no speak property. Why?",
+    "options": ["Object.create copies all of animal's properties into dog", "speak is added to Object.prototype", "The read walks dog's prototype chain and finds speak on animal", "dog becomes a class instance"],
+    "answer": 2,
+    "why": "Object.create links dog's prototype to animal. A missing property is looked up along the prototype chain, so speak is found on animal."
+  },
+  {
+    "q": "Which of these is true?",
+    "options": ["null == 0", "NaN === NaN", "{} === {}", "null == undefined"],
+    "answer": 3,
+    "why": "Loose equality treats null and undefined as equal to each other and to nothing else; NaN never equals itself and two distinct objects are never equal."
+  },
+  {
+    "q": "What is the result of [10, 1, 2].sort()?",
+    "options": ["[1, 2, 10]", "[1, 10, 2]", "[10, 2, 1]", "[2, 1, 10]"],
+    "answer": 1,
+    "why": "Without a compare function, sort converts elements to strings and compares them, so \"10\" comes before \"2\". Use sort((a, b) => a - b) for numbers."
+  }
+]

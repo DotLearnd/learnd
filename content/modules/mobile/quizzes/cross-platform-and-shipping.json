@@ -1,0 +1,50 @@
+[
+  {
+    "q": "How does Flutter render its UI?",
+    "options": ["It wraps the platform's native UI components", "It draws every pixel itself with its own rendering engine", "It runs inside a WebView", "It converts widgets to HTML"],
+    "answer": 1,
+    "why": "Flutter paints its own widgets with its engine, which is why apps look the same on both platforms."
+  },
+  {
+    "q": "What did React Native's New Architecture replace?",
+    "options": ["The asynchronous JSON bridge, with JSI direct calls plus Fabric and TurboModules", "JavaScript, with Dart", "Native views, with a canvas", "Hermes, with V8"],
+    "answer": 0,
+    "why": "JSI lets JavaScript call native code directly instead of serialising messages over the old bridge. It became the default in 0.76."
+  },
+  {
+    "q": "A team has strong Android developers and wants to share networking and business logic with iOS while keeping SwiftUI screens. What fits best?",
+    "options": ["Flutter", "A WebView wrapper", "Kotlin Multiplatform", "Rewriting both apps in React Native"],
+    "answer": 2,
+    "why": "KMP shares Kotlin logic across platforms while letting each keep a native UI, and Android developers already know Kotlin."
+  },
+  {
+    "q": "A new release has a crash affecting checkout. Rollout is at 5%. What is the fastest way to protect users?",
+    "options": ["Roll back the store version for everyone instantly", "Wait for all users to update", "Delete the app from the store", "Halt the staged rollout and turn off the feature with a remote flag"],
+    "answer": 3,
+    "why": "Mobile releases cannot be rolled back on devices. Halting stops further installs and a kill switch disables the broken code for those who already updated."
+  },
+  {
+    "q": "Crash reports from a release build show only obfuscated names and memory addresses. What was missed?",
+    "options": ["Uploading the R8 mapping file and dSYMs for that build", "Enabling debug mode in production", "Adding more logging", "Turning off code signing"],
+    "answer": 0,
+    "why": "Symbolication needs the mapping file (Android) and dSYMs (iOS) generated for that exact build."
+  },
+  {
+    "q": "Why must a mobile backend keep supporting old API behaviour for months?",
+    "options": ["Stores require it by law", "Servers cannot be updated quickly", "Many users run older app versions, which cannot be forced to update instantly", "JSON cannot be versioned"],
+    "answer": 2,
+    "why": "Users update at their own pace, so dozens of versions are live at once. Breaking changes need versioned endpoints or a minimum-version gate."
+  },
+  {
+    "q": "Why should a chat app sync messages from the server after a user taps a push notification?",
+    "options": ["Push notifications contain the full chat history", "Push is only a signal and delivery is not guaranteed; the server is the source of truth", "The OS deletes local databases on each push", "Tapping disables WebSockets"],
+    "answer": 1,
+    "why": "Pushes can be delayed, dropped or collapsed. Syncing from a cursor makes the conversation complete and correct."
+  },
+  {
+    "q": "In a chat app, how should messages be ordered?",
+    "options": ["By the sender's device clock", "Alphabetically", "By the receiver's device clock", "By server timestamp or a per-conversation sequence number"],
+    "answer": 3,
+    "why": "Device clocks differ and can be wrong. Server-assigned order is consistent for every participant."
+  }
+]

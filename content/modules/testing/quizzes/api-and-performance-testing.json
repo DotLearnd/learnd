@@ -1,0 +1,50 @@
+[
+  {
+    "q": "User A sends a valid token and requests GET /orders/1042, which belongs to user B. The API returns the order. What is this?",
+    "options": ["Correct behaviour, because the token is valid", "A performance issue", "A broken object-level authorisation bug; it should return 403 or 404", "A contract testing failure"],
+    "answer": 2,
+    "why": "Being authenticated does not mean being allowed to see every resource. The API must check ownership and refuse, with 403 or a deliberate 404."
+  },
+  {
+    "q": "A request with a negative quantity makes the API return 500 Internal Server Error. How should a tester treat this?",
+    "options": ["As a bug: invalid client input should get a 4xx with a clear message", "As correct, since the input was invalid", "As a performance problem", "As a flaky test to retry"],
+    "answer": 0,
+    "why": "A 500 means the server failed to handle something. Bad input should be validated and rejected with a 4xx such as 400 or 422."
+  },
+  {
+    "q": "The restaurants team renames a response field. Their own tests pass, but the orders service breaks in production. Which practice would have caught this before deployment?",
+    "options": ["A soak test", "Consumer-driven contract testing", "More unit tests in the restaurants service", "Pairwise testing"],
+    "answer": 1,
+    "why": "Contract tests record what each consumer needs and verify the provider against it on every build, so a breaking rename fails the provider's pipeline."
+  },
+  {
+    "q": "You need to find a slow memory leak that appears only after several hours of normal traffic. Which test type fits?",
+    "options": ["Spike test", "Stress test", "Smoke test", "Soak (endurance) test"],
+    "answer": 3,
+    "why": "A soak test runs normal load for a long time to reveal leaks, pool exhaustion and gradual degradation that short tests miss."
+  },
+  {
+    "q": "Response times for 10 requests are 80, 85, 90, 95, 100, 110, 120, 150, 400 and 2000 ms. Which statement is true?",
+    "options": ["The mean, 323 ms, describes the typical request well", "The median is about 105 ms, while one outlier pulls the mean up to 323 ms", "p90 is 2000 ms", "p50 equals the mean"],
+    "answer": 1,
+    "why": "Half the requests were faster than about 105 ms. The single 2000 ms request inflates the mean, which is why percentiles are preferred."
+  },
+  {
+    "q": "Three servers report p99 latencies of 200 ms, 300 ms and 900 ms. What is the p99 across all traffic?",
+    "options": ["Exactly 466 ms, the average of the three", "Exactly 900 ms", "It cannot be computed by averaging; you need the combined data or merged histograms", "Exactly 200 ms"],
+    "answer": 2,
+    "why": "Percentiles do not average. The overall p99 depends on how many requests each server handled and their full distributions."
+  },
+  {
+    "q": "A system handles 400 requests per second with an average response time of 0.25 seconds. Roughly how many requests are in flight at once?",
+    "options": ["100", "1600", "400", "25"],
+    "answer": 0,
+    "why": "Little's law: concurrency = throughput x response time = 400 x 0.25 = 100."
+  },
+  {
+    "q": "Why are JMeter load tests normally run in non-GUI mode?",
+    "options": ["The GUI cannot send HTTP requests", "Non-GUI mode uses far fewer resources, so the load generator does not distort results", "Non-GUI mode automatically fixes slow endpoints", "Listeners only work without the GUI"],
+    "answer": 1,
+    "why": "The GUI is for building and debugging plans. Running headless with results written to a file keeps the load generator light and the measurements reliable."
+  }
+]

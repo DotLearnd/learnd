@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Every thread acquires locks in increasing order of lock id. Which Coffman condition does this break?",
+    "options": ["Mutual exclusion", "Hold and wait", "Circular wait", "No preemption"],
+    "answer": 2,
+    "why": "With a global acquisition order, a cycle of threads each waiting for the next cannot form."
+  },
+  {
+    "q": "A resource allocation graph has a cycle, and every resource has several instances. What can you conclude?",
+    "options": ["Deadlock is possible but not certain", "The system is definitely deadlocked", "The system is in a safe state", "The graph is invalid"],
+    "answer": 0,
+    "why": "With multiple instances, a process outside the cycle may release an instance and break it. A cycle implies deadlock only with single-instance resources."
+  },
+  {
+    "q": "Available = (3, 3, 2). Which Need vector can the safety algorithm satisfy first?",
+    "options": ["(4, 0, 0)", "(0, 4, 1)", "(3, 3, 3)", "(1, 2, 2)"],
+    "answer": 3,
+    "why": "Need must be less than or equal to Work in every resource type; only (1, 2, 2) fits within (3, 3, 2)."
+  },
+  {
+    "q": "The banker's algorithm finds that granting a request leads to an unsafe state. What happens?",
+    "options": ["The system deadlocks immediately", "The request is postponed; the process waits even though resources are free", "The process is terminated", "The request is granted with a warning"],
+    "answer": 1,
+    "why": "Avoidance refuses any allocation that leaves no safe sequence. Unsafe means deadlock is possible, so the process waits."
+  },
+  {
+    "q": "Two threads keep releasing their locks and retrying at the same moment, so neither ever finishes, though both are running. This is…",
+    "options": ["Deadlock", "Starvation", "Priority inversion", "Livelock"],
+    "answer": 3,
+    "why": "In livelock threads stay active and keep reacting to each other without making progress; in deadlock they are blocked."
+  },
+  {
+    "q": "Why is the banker's algorithm rarely used in general-purpose operating systems?",
+    "options": ["It needs each process's maximum resource demand in advance, which is rarely known", "It only works with one resource type", "It cannot detect unsafe states", "It requires a single-core CPU"],
+    "answer": 0,
+    "why": "Real processes cannot declare their maximum needs up front and come and go constantly, and the check adds overhead on every request."
+  },
+  {
+    "q": "How does a database typically resolve a deadlock between two transactions?",
+    "options": ["It waits until one transaction times out naturally", "It restarts the server", "It detects a cycle in the wait-for graph and aborts one victim transaction", "It grants both locks"],
+    "answer": 2,
+    "why": "Databases detect cycles among waiting transactions and roll one back with a deadlock error; the client should retry."
+  }
+]

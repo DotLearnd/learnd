@@ -1,0 +1,50 @@
+[
+  {
+    "q": "In an offline-first app, where should a screen read its data from?",
+    "options": ["Directly from the API on every open", "The local database, which the network keeps up to date", "The HTTP cache only", "A static JSON file bundled with the app"],
+    "answer": 1,
+    "why": "The database is the single source of truth. The UI shows it immediately and updates automatically when a refresh writes new data."
+  },
+  {
+    "q": "A POST to place an order times out. Retrying might create a duplicate order. What prevents that?",
+    "options": ["Retrying faster", "Switching to GET", "Sending the same idempotency key with the retry so the server can detect the duplicate", "Disabling timeouts"],
+    "answer": 2,
+    "why": "The client cannot know whether the first request succeeded. An idempotency key lets the server process the operation at most once."
+  },
+  {
+    "q": "Why add random jitter to exponential backoff?",
+    "options": ["So that many clients do not retry at exactly the same moment after an outage", "To make retries faster", "Because servers require it", "To avoid using timeouts"],
+    "answer": 0,
+    "why": "Without jitter, clients that failed together retry together, creating repeated traffic spikes that can keep the server down."
+  },
+  {
+    "q": "Where should an iOS app store a user's refresh token?",
+    "options": ["UserDefaults", "The Documents folder", "A Core Data entity", "The Keychain"],
+    "answer": 3,
+    "why": "The Keychain is designed for secrets and is encrypted by the system. UserDefaults and files are plain storage."
+  },
+  {
+    "q": "A Room DAO method returns Flow<List<ArticleEntity>>. What does that give you?",
+    "options": ["The query runs once on the main thread", "The UI is updated automatically whenever the table changes", "The data is fetched from the network", "Writes become impossible"],
+    "answer": 1,
+    "why": "Room re-runs the query and emits a new list after any change to the observed tables, so observers always see current data."
+  },
+  {
+    "q": "The user bookmarks an article with no connection. Which design gives instant feedback and eventual sync?",
+    "options": ["Show an error and ask them to retry later", "Block the UI until the network returns", "Write the change locally, add it to an outbox and let a WorkManager job with a network constraint send it", "Keep the change only in the ViewModel"],
+    "answer": 2,
+    "why": "The local write updates the UI immediately; the outbox and constrained background work deliver it reliably once online, even after the app closes."
+  },
+  {
+    "q": "Why prefer per-record version numbers over device timestamps for detecting sync conflicts?",
+    "options": ["Device clocks can be wrong or changed by the user", "Timestamps cannot be stored in SQLite", "Version numbers are shorter", "Servers cannot read timestamps"],
+    "answer": 0,
+    "why": "A phone's clock may be off by minutes or deliberately changed, so it is unreliable for ordering edits. Server-issued versions are consistent."
+  },
+  {
+    "q": "On iOS, what is true about BGAppRefreshTask?",
+    "options": ["It runs at exactly the interval you request", "It can run for hours", "It runs even if the user force-quits and never reopens the app, on a fixed schedule", "The system decides when, or whether, to run it, so the app must also sync when it comes to the foreground"],
+    "answer": 3,
+    "why": "Scheduling is at the system's discretion and based on usage. Correctness must not depend on a background refresh happening."
+  }
+]

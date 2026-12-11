@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A funnel query counts distinct users per event and shows more purchasers than product viewers. What is the most likely reason?",
+    "options": ["COUNT(DISTINCT) double counts users", "The query does not require steps to happen in order, so users who bought via a deep link without a view still count", "The events table has no primary key", "PostgreSQL does not support FILTER"],
+    "answer": 1,
+    "why": "Counting each event independently ignores sequence. A strict funnel requires each step to happen after the previous one for the same user."
+  },
+  {
+    "q": "Why is summing daily DAU values over a month the wrong way to get MAU?",
+    "options": ["A user active on several days is counted once per day", "DAU excludes weekends", "MAU must be computed in UTC", "SUM ignores NULL values"],
+    "answer": 0,
+    "why": "MAU is a distinct count over the 30-day window. Summing DAU counts the same user many times."
+  },
+  {
+    "q": "In a retention cohort table, where should the cohort size (denominator) come from?",
+    "options": ["The number of users active in week 1", "The number of events in the signup week", "The users table, so users who never returned remain in the denominator", "The largest weekly active count of the cohort"],
+    "answer": 2,
+    "why": "Taking the size from activity would drop users who never came back and overstate retention."
+  },
+  {
+    "q": "Which query pattern returns exactly 3 products per category even when sales are tied?",
+    "options": ["DENSE_RANK() ... WHERE rnk <= 3", "RANK() ... WHERE rnk <= 3", "GROUP BY category LIMIT 3", "ROW_NUMBER() OVER (PARTITION BY category ORDER BY purchases DESC) ... WHERE rn <= 3"],
+    "answer": 3,
+    "why": "ROW_NUMBER gives unique numbers even for ties, so the filter returns exactly three rows. RANK and DENSE_RANK can include extra tied rows."
+  },
+  {
+    "q": "A query uses WHERE user_id NOT IN (SELECT user_id FROM purchases) and returns no rows, though many users never purchased. Why?",
+    "options": ["NOT IN only works on numbers", "The purchases subquery returned at least one NULL user_id", "NOT IN requires an index", "The query needs DISTINCT"],
+    "answer": 1,
+    "why": "If the list contains NULL, every NOT IN comparison is unknown and no row passes. NOT EXISTS avoids this."
+  },
+  {
+    "q": "A query computes 100 * converted / visitors with integer columns and returns 0 for every row. What is the fix?",
+    "options": ["Use 100.0 * converted / NULLIF(visitors, 0)", "Add GROUP BY", "Use COUNT(DISTINCT) instead", "Use ROUND() on the result"],
+    "answer": 0,
+    "why": "Integer division truncates. Multiplying by 100.0 forces numeric arithmetic, and NULLIF prevents division by zero."
+  },
+  {
+    "q": "DAU rose 10% this month while DAU/MAU fell. What is a consistent explanation?",
+    "options": ["The DAU query has a bug", "Existing users became more engaged", "MAU grew faster than DAU, for example many new but infrequent users joined", "Stickiness and DAU always move together"],
+    "answer": 2,
+    "why": "Stickiness is DAU divided by MAU. If many new occasional users join, both rise but MAU rises faster."
+  },
+  {
+    "q": "What does SUM(COUNT(*)) OVER () compute in a query grouped by country?",
+    "options": ["The count for the current country only", "A running total ordered by country", "It is a syntax error", "The total across all countries, so each row can be shown as a share of the total"],
+    "answer": 3,
+    "why": "Window functions run after GROUP BY, so an empty window sums the grouped counts across every row."
+  }
+]

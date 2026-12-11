@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A vending machine behaves differently in Idle, HasMoney, Dispensing and OutOfStock, and each state decides what the next state is. Which pattern fits?",
+    "options": ["Strategy", "State", "Observer", "Iterator"],
+    "answer": 1,
+    "why": "Behaviour depends on internal state and the state objects drive transitions themselves. In strategy the client picks the algorithm and strategies don't switch each other."
+  },
+  {
+    "q": "When an order ships, the app, an SMS service and analytics must react, and new listeners are added often. Which pattern keeps Order unchanged as listeners are added?",
+    "options": ["Command", "Template method", "Chain of responsibility", "Observer"],
+    "answer": 3,
+    "why": "Observers subscribe to the subject and are notified through a common interface, so adding a listener is a subscribe call, not a change to Order."
+  },
+  {
+    "q": "A drawing app needs multi-level undo and redo. Which pattern makes this straightforward?",
+    "options": ["Command objects with execute() and undo(), kept on a history stack", "Singleton", "Composite", "Facade"],
+    "answer": 0,
+    "why": "Each action becomes an object that can reverse itself. Undo pops and calls undo(); a second stack of undone commands supports redo."
+  },
+  {
+    "q": "Express-style middleware runs authentication, then rate limiting, then the route handler, and any step can stop the request. Which pattern is this?",
+    "options": ["Decorator", "Observer", "Chain of responsibility", "Prototype"],
+    "answer": 2,
+    "why": "The request passes along linked handlers; each can process it, stop it, or pass it to the next."
+  },
+  {
+    "q": "A base class defines a final process() method that calls read(), parse() and save(), with parse() left abstract. Which pattern is this?",
+    "options": ["Strategy", "Template method", "State", "Abstract factory"],
+    "answer": 1,
+    "why": "The skeleton of the algorithm is fixed in the base class and subclasses fill in a step. Making it final stops subclasses changing the sequence."
+  },
+  {
+    "q": "What is the main difference between the observer pattern and publish-subscribe through a message broker?",
+    "options": ["Observer is always asynchronous", "Pub-sub cannot have more than one subscriber", "There is no difference", "In observer the subject calls observers directly; in pub-sub a broker decouples publishers from subscribers, often asynchronously"],
+    "answer": 3,
+    "why": "Observers are known to and called by the subject. In pub-sub, publishers and subscribers know only the broker or topic."
+  },
+  {
+    "q": "In Java, removing items from an ArrayList inside a for-each loop over the same list typically throws which exception, and what is the fix?",
+    "options": ["ConcurrentModificationException; use Iterator.remove() or removeIf", "NullPointerException; check for null", "IndexOutOfBoundsException; loop backwards with for-each", "No exception; it works"],
+    "answer": 0,
+    "why": "The list's iterator detects structural changes made outside it and fails fast. Removing through the iterator itself, or with removeIf, is safe."
+  },
+  {
+    "q": "A pricing service must switch between normal, surge and subscriber pricing at run time, chosen by the caller. Which pattern?",
+    "options": ["Template method", "Composite", "Strategy", "Proxy"],
+    "answer": 2,
+    "why": "Each pricing algorithm sits behind one interface and the caller injects or swaps the one it wants, without changing the ride or order code."
+  }
+]

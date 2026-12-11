@@ -1,0 +1,44 @@
+[
+  {
+    "q": "An attacker changes the delivery address on someone else's order without being noticed. Which CIA property was broken?",
+    "options": ["Confidentiality", "Integrity", "Availability", "Non-repudiation only"],
+    "answer": 1,
+    "why": "Data was altered without authorisation, which is a failure of integrity. Nothing was necessarily read or taken offline."
+  },
+  {
+    "q": "Which of these is a vulnerability rather than a threat or a risk?",
+    "options": ["A ransomware gang targeting hospitals", "The chance that customer data leaks this year, weighted by its cost", "An admin page that skips its permission check", "A flood in the data centre's city"],
+    "answer": 2,
+    "why": "A vulnerability is a weakness in the system. The gang and the flood are threats; the weighted chance of harm is risk."
+  },
+  {
+    "q": "A team decides not to store customers' card numbers at all and uses a payment provider instead. Which risk response is this?",
+    "options": ["Accepting the risk", "Mitigating with encryption", "Ignoring the risk", "Avoiding or transferring the risk"],
+    "answer": 3,
+    "why": "Not holding the data avoids the risk, and the provider takes on card handling, which transfers it. Neither adds a control to data you still hold."
+  },
+  {
+    "q": "A phished employee's password is used to log in, but the attacker still cannot export customer data because the employee's role lacks that permission. Which principles helped?",
+    "options": ["Defence in depth and least privilege", "Security through obscurity", "Availability and non-repudiation", "Fail open and secure defaults"],
+    "answer": 0,
+    "why": "One layer (the password) failed, another (role permissions) held, and the role only had what the job needed."
+  },
+  {
+    "q": "The authorisation service times out while checking a request to delete a project. What should the API do?",
+    "options": ["Allow it, since the user is logged in", "Deny it and return an error", "Allow it but log a warning", "Retry forever until the service answers"],
+    "answer": 1,
+    "why": "Failing securely means falling back to the safe state, which is denying the action. Allowing on failure turns an outage into a security hole."
+  },
+  {
+    "q": "A permission check is written as 'deny if role is guest, otherwise allow'. What is the danger?",
+    "options": ["It is slower than an allow list", "Guests can still log in", "It cannot be unit tested", "Any new or unknown role automatically gets access"],
+    "answer": 3,
+    "why": "A block list falls through to 'allow'. Deny by default with an explicit allow list means unknown roles get nothing."
+  },
+  {
+    "q": "Which change shrinks a web application's attack surface?",
+    "options": ["Removing an old /v1 API that no client uses any more", "Adding a longer password policy", "Moving logs to a bigger disk", "Renaming the admin URL to something hard to guess"],
+    "answer": 0,
+    "why": "Removing an unused endpoint removes something attackers can target. Renaming the admin URL only hides it, which is obscurity, not reduction."
+  }
+]

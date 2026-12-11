@@ -1,0 +1,44 @@
+[
+  {
+    "q": "An Order class creates its OrderLine objects internally, and order lines are deleted when the order is deleted. Which UML relationship is this?",
+    "options": ["Aggregation", "Dependency", "Composition", "Realisation"],
+    "answer": 2,
+    "why": "The whole creates and owns the parts and their lifetime ends with it, which is composition (filled diamond)."
+  },
+  {
+    "q": "A Department holds a list of Professor objects passed in from outside; professors continue to exist if the department is closed. Which relationship?",
+    "options": ["Aggregation", "Composition", "Inheritance", "Dependency"],
+    "answer": 0,
+    "why": "It is a has-a relationship where the parts have an independent lifetime, so it is aggregation (hollow diamond)."
+  },
+  {
+    "q": "ReportService.generate(PdfWriter writer) uses the writer only during that call and does not store it. How is this drawn?",
+    "options": ["Filled diamond", "Solid line association", "Hollow triangle", "Dashed arrow: dependency"],
+    "answer": 3,
+    "why": "A short-lived use through a parameter or local variable is a dependency, drawn as a dashed arrow."
+  },
+  {
+    "q": "You are 2 minutes into an LLD round for a ride-sharing app. What is the best next move?",
+    "options": ["Start writing the Driver class", "Ask clarifying questions and agree on a written list of functional requirements and scope", "Draw the database schema", "Choose the design patterns you will use"],
+    "answer": 1,
+    "why": "Requirements drive everything else. Agreeing on scope early prevents designing the wrong thing and lets you manage time."
+  },
+  {
+    "q": "Which is the strongest sign of a design problem in an LLD solution?",
+    "options": ["One Manager class with dozens of methods covering every use case", "Using one interface for payment methods", "Having a separate Ticket class", "Using an enum for vehicle size"],
+    "answer": 0,
+    "why": "A god class mixes many responsibilities, breaks Single Responsibility and is hard to extend or test."
+  },
+  {
+    "q": "Where should you most often introduce an interface in an LLD design?",
+    "options": ["On every class, by default", "Only on data classes", "At points likely to change, such as pricing rules, allocation strategies or payment methods", "Never; interfaces slow down interviews"],
+    "answer": 2,
+    "why": "Interfaces pay off where variation is expected. Adding them everywhere adds indirection without benefit."
+  },
+  {
+    "q": "In a class diagram, a dashed line with a hollow triangle from UpiPayment to Payment means:",
+    "options": ["UpiPayment depends on Payment briefly", "UpiPayment is composed of Payment", "UpiPayment aggregates Payment", "UpiPayment implements the Payment interface"],
+    "answer": 3,
+    "why": "A dashed line with a hollow triangle is realisation, meaning a class implements an interface. A solid line with a hollow triangle would be inheritance."
+  }
+]
