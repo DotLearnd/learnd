@@ -24,7 +24,7 @@ h1, h2, h3, h4 { letter-spacing: -0.03em; font-weight: 700; }
 /* sharp corners everywhere */
 .card, .btn, .icon-btn, .stat-pill, .badge, .nav a, .feature .ic, .step, .step-num, .article-card, .article-card .ic, .link-chip, .code-tabs,
 pre.code.single, .viz, .viz-note, .quiz, .option, .option .key, .explain, .callout, .day, .badge-card, .toast, .empty, .table-wrap, .seg, .seg button,
-.chip-select button, .code-tabs .tabbar button, .var, .cell, input[type='text'], input[type='email'], input[type='date'], input[type='number'],
+.chip-select button, .code-tabs .tabbar button, .var, .cell, input[type='text'], input[type='password'], input[type='email'], input[type='date'], input[type='number'],
 input[type='search'], select, textarea, .check, .wizard-steps span, .skeleton, .prose code, .prose blockquote, .avatar, .bar, .bar > span {
   border-radius: var(--r);
 }

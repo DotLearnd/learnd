@@ -40,6 +40,36 @@ export async function sendMagicLink(email: string) {
   if (error) throw error;
 }
 
+export async function signInWithPassword(email: string, password: string) {
+  const sb = supabase();
+  if (!sb) throw new Error('Sign-in is not set up yet.');
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+}
+
+/** Creates an account. Returns true when Supabase wants the email confirmed first. */
+export async function signUpWithPassword(email: string, password: string): Promise<boolean> {
+  const sb = supabase();
+  if (!sb) throw new Error('Sign-in is not set up yet.');
+  const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: redirectUrl('/') } });
+  if (error) throw error;
+  return !data.session;
+}
+
+export async function sendPasswordReset(email: string) {
+  const sb = supabase();
+  if (!sb) throw new Error('Sign-in is not set up yet.');
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: redirectUrl('/signin/?reset=1') });
+  if (error) throw error;
+}
+
+export async function setNewPassword(password: string) {
+  const sb = supabase();
+  if (!sb) throw new Error('Sign-in is not set up yet.');
+  const { error } = await sb.auth.updateUser({ password });
+  if (error) throw error;
+}
+
 export async function signOut() {
   await supabase()?.auth.signOut();
 }
