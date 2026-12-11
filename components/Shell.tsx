@@ -132,7 +132,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </header>
         {children}
       </div>
-      <nav className="tabbar" aria-label="Quick links">
+      <nav className="bottom-tabs" aria-label="Quick links">
         {TABS.map(n => <NavLink key={n.href} n={n} path={path} />)}
         <button aria-expanded={open} onClick={() => setOpen(o => !o)}><IMore /> <span>More</span></button>
       </nav>

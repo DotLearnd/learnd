@@ -10,7 +10,8 @@ test.describe('Phone', () => {
     await expect(page).toHaveURL(at('/learn/'));
     await expect(page.getByRole('heading', { level: 1, name: 'Learn' })).toBeVisible();
     await expect(tabs.getByRole('link', { name: 'Learn', exact: true })).toHaveAttribute('aria-current', 'page');
-    const sheet = page.getByRole('complementary', { name: 'Main' });
+    // The sheet is hidden (and out of the accessibility tree) until More opens it.
+    const sheet = page.locator('aside.rail');
     const more = tabs.getByRole('button', { name: 'More' });
     await expect(sheet).not.toHaveClass(/\bopen\b/);
     await more.click();

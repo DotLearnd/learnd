@@ -56,8 +56,8 @@ export function CodeTabs({ blocks }: { blocks: { lang: string; html: string; raw
           <button key={b.lang} role="tab" aria-selected={b.lang === cur.lang} onClick={() => choose(b.lang)}>{LABEL[b.lang] || b.lang}</button>
         ))}
         {cur.lang === 'python' && (
-          <button className="try-py" onClick={tryIt} title="Open this code in the Python playground">
-            <IPlay width={12} /> Try it in Python
+          <button className="try-py" onClick={tryIt} title="Open this code in the Python playground" aria-label="Try it in Python">
+            <IPlay width={12} /> Try it<span className="hide-sm"> in Python</span>
           </button>
         )}
         <button className="copy" onClick={copy} aria-label="Copy code" title="Copy code">

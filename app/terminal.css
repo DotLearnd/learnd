@@ -465,7 +465,7 @@ a.roadmap-step:hover { background: var(--surface-2); text-decoration: none; }
   @page { size: A4; margin: 0; }
   html, body { background: #fff !important; }
   body::before, body::after { display: none !important; }
-  .sidebar, .topbar, .tabbar, .scrim, .toasts, .no-print, .page-intro, .install-banner { display: none !important; }
+  .sidebar, .topbar, .bottom-tabs, .scrim, .toasts, .no-print, .page-intro, .install-banner { display: none !important; }
   .app { display: block !important; }
   .main, .page, .resume-wrap, .resume-page, .rb-layout, .rb-preview-col { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; position: static !important; overflow: visible !important; max-height: none !important; }
   .rb-layout.view-edit .rb-preview-col { display: block !important; }
