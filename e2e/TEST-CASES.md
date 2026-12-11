@@ -178,3 +178,11 @@ Tests that are expected to fail today because of a known bug are marked **(bug)*
 | MOB-02 | Article | Open a DSA article | No sideways scroll; code and quiz fit | yes (mobile) |
 | MOB-03 | Diagram | Module article with a diagram | Fits the screen | yes (mobile) |
 | MOB-04 | Dashboard / planner | Open both | Usable, no overflow | yes (mobile) |
+
+## Latest live run (Dec 11, 2026, commit 10c5003)
+
+97 passed, 2 failed, 19 skipped, against https://dotlearnd.github.io/.
+
+- Failed: LRN-06 and COMP-03. The Supabase project has no LearnD tables yet, so comments and interview experiences cannot load.
+- Skipped: every account and community test (AUTH, ACC, COM, REP, EXP). "Confirm email" is on, and the tests never send confirmation mail to real addresses. They also need the tables.
+- To unblock: run supabase/schema.sql in Supabase > SQL Editor (or relink the Supabase GitHub integration to this repo with "Deploy to production" on), and turn off Authentication > Sign In / Providers > Email > Confirm email while testing.
