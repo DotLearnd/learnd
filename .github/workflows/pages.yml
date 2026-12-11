@@ -25,9 +25,22 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # Where the site lives decides its base path:
+      #   repo named <owner>.github.io (e.g. learnd/learnd.github.io) -> served from the root, ""
+      #   any other repo name (e.g. sachindots/learnd)               -> served from /<repo name>
+      # A repository variable PAGES_BASE_PATH overrides this ("/" means the root).
+      - name: Work out the base path
+        env:
+          OVERRIDE: ${{ vars.PAGES_BASE_PATH }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          if [ -n "$OVERRIDE" ]; then BP="${OVERRIDE%/}"
+          elif [[ "$REPO" == *.github.io ]]; then BP=""
+          else BP="/$REPO"; fi
+          echo "Base path: '${BP}'"
+          echo "NEXT_PUBLIC_BASE_PATH=$BP" >> "$GITHUB_ENV"
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL || 'https://dxnbmqaezqgsqsouqshb.supabase.co' }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_KFuYMgeREFsoE8AHd6hsjg_zxut5Oub' }}
           NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${{ vars.NEXT_PUBLIC_VAPID_PUBLIC_KEY }}
