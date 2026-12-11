@@ -1,0 +1,57 @@
+[
+  {
+    "q": "While checking brackets, you read a closing bracket and the stack is empty. What does that tell you?",
+    "options": [
+      "The string is valid so far, keep going",
+      "There is a closing bracket with no opening bracket to match, so the string is invalid",
+      "You should push the closing bracket and match it later",
+      "The string is valid only if it ends here"
+    ],
+    "answer": 1,
+    "why": "A closing bracket must match the most recent unmatched opening bracket. If none is waiting, nothing can ever match it."
+  },
+  {
+    "q": "In the min stack, each entry stores (value, min so far). Why does pop() not need any extra work to restore the minimum?",
+    "options": [
+      "Because the minimum is recomputed by scanning the stack",
+      "Because pop() only removes values larger than the minimum",
+      "Because getMin() keeps a separate sorted list",
+      "Because the entry below the top already stores the minimum from before the top was pushed"
+    ],
+    "answer": 3,
+    "why": "Each entry remembers the minimum at the moment it was pushed, so after a pop the new top holds exactly the old minimum."
+  },
+  {
+    "q": "The next-greater-element loop has a while loop inside a for loop. Why is it still O(n)?",
+    "options": [
+      "The while loop runs at most once per iteration",
+      "The input is assumed to be sorted",
+      "Each index is pushed once and popped at most once, so the total work of all while loops is at most n",
+      "The stack never holds more than two items"
+    ],
+    "answer": 2,
+    "why": "Counting pops over the whole run, not per iteration, shows at most n pops in total. That is amortised analysis."
+  },
+  {
+    "q": "In largest rectangle in a histogram, a bar is popped from the increasing stack. Which bar limits its rectangle on the left?",
+    "options": [
+      "The bar just below it on the stack (or the left edge if the stack is empty)",
+      "The bar that caused the pop",
+      "The first bar of the array",
+      "The tallest bar seen so far"
+    ],
+    "answer": 0,
+    "why": "The stack is increasing, so the element under the popped bar is the nearest bar to its left that is shorter: its previous smaller bar. The bar causing the pop is its next smaller on the right."
+  },
+  {
+    "q": "For sum of subarray minimums, why use >= on one side and > on the other when finding previous and next smaller elements?",
+    "options": [
+      "It makes the code run faster",
+      "It avoids an index out of range error",
+      "With equal values, it makes exactly one of the equal elements own each subarray, so no subarray is counted twice",
+      "It is needed only when the array contains negative numbers"
+    ],
+    "answer": 2,
+    "why": "If both sides were strict, a subarray with two equal minimums would be credited to both. Mixing strict and non-strict breaks the tie."
+  }
+]

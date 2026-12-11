@@ -1,0 +1,145 @@
+// Server-side (build-time) rendering of LearnD articles.
+// Markdown becomes a list of segments: plain HTML, tabbed code groups and visualizers.
+import fs from 'node:fs';
+import path from 'node:path';
+import { Marked, type Token, type Tokens } from 'marked';
+import hljs from 'highlight.js/lib/core';
+import python from 'highlight.js/lib/languages/python';
+import cpp from 'highlight.js/lib/languages/cpp';
+import java from 'highlight.js/lib/languages/java';
+import javascript from 'highlight.js/lib/languages/javascript';
+import type { ArticleMeta } from './dsa';
+
+hljs.registerLanguage('python', python);
+hljs.registerLanguage('cpp', cpp);
+hljs.registerLanguage('java', java);
+hljs.registerLanguage('javascript', javascript);
+
+export const CODE_LANGS = ['python', 'cpp', 'java', 'javascript'] as const;
+
+export type Segment =
+  | { kind: 'html'; html: string }
+  | { kind: 'code'; blocks: { lang: string; html: string; raw: string }[] }
+  | { kind: 'viz'; id: string };
+
+export interface Heading {
+  id: string;
+  text: string;
+  depth: number;
+}
+
+function decodeEntities(s: string) {
+  return s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+}
+
+export function slugify(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/<[^>]+>/g, '')
+    .replace(/&[a-z]+;/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+function escapeHtml(s: string) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+export function highlight(code: string, lang: string) {
+  if (hljs.getLanguage(lang)) return hljs.highlight(code, { language: lang }).value;
+  return escapeHtml(code);
+}
+
+function makeMarked(headings: Heading[]) {
+  const m = new Marked();
+  m.use({
+    renderer: {
+      heading(this: any, { tokens, depth, text }: Tokens.Heading) {
+        const inner = this.parser.parseInline(tokens);
+        let id = slugify(text);
+        let n = 2;
+        while (headings.some(h => h.id === id)) id = `${slugify(text)}-${n++}`;
+        headings.push({ id, text: decodeEntities(inner.replace(/<[^>]+>/g, '')), depth });
+        return `<h${depth} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true">#</a>${inner}</h${depth}>\n`;
+      },
+      link(this: any, { href, title, tokens }: Tokens.Link) {
+        const inner = this.parser.parseInline(tokens);
+        const external = /^https?:\/\//.test(href);
+        const t = title ? ` title="${escapeHtml(title)}"` : '';
+        return external
+          ? `<a href="${escapeHtml(href)}"${t} target="_blank" rel="noopener noreferrer">${inner}<span class="ext" aria-hidden="true">↗</span></a>`
+          : `<a href="${escapeHtml(href)}"${t}>${inner}</a>`;
+      },
+      code({ text, lang }: Tokens.Code) {
+        const l = (lang || 'text').trim();
+        return `<pre class="code single"><code class="hljs lang-${escapeHtml(l)}">${highlight(text, l)}</code></pre>\n`;
+      },
+      table(this: any, token: Tokens.Table) {
+        const head = token.header.map(c => `<th${c.align ? ` style="text-align:${c.align}"` : ''}>${this.parser.parseInline(c.tokens)}</th>`).join('');
+        const body = token.rows
+          .map(r => '<tr>' + r.map(c => `<td${c.align ? ` style="text-align:${c.align}"` : ''}>${this.parser.parseInline(c.tokens)}</td>`).join('') + '</tr>')
+          .join('');
+        return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>\n`;
+      },
+    },
+  });
+  return m;
+}
+
+export function renderMarkdown(body: string): { segments: Segment[]; headings: Heading[] } {
+  const headings: Heading[] = [];
+  const marked = makeMarked(headings);
+  const tokens = marked.lexer(body);
+  const segments: Segment[] = [];
+  let pending: Token[] = [];
+  const flush = () => {
+    if (!pending.length) return;
+    const list = Object.assign(pending, { links: (tokens as any).links });
+    segments.push({ kind: 'html', html: marked.parser(list as any) });
+    pending = [];
+  };
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (t.type === 'paragraph') {
+      const m = /^:::viz\s+([\w-]+)\s*$/.exec(t.text.trim());
+      if (m) {
+        flush();
+        segments.push({ kind: 'viz', id: m[1] });
+        continue;
+      }
+    }
+    if (t.type === 'code' && (CODE_LANGS as readonly string[]).includes(t.lang || '')) {
+      flush();
+      const blocks: { lang: string; html: string; raw: string }[] = [];
+      let j = i;
+      while (j < tokens.length) {
+        const c = tokens[j];
+        if (c.type === 'space') { j++; continue; }
+        if (c.type !== 'code' || !(CODE_LANGS as readonly string[]).includes(c.lang || '')) break;
+        if (blocks.some(b => b.lang === c.lang)) break; // a second python block starts a new group
+        blocks.push({ lang: c.lang!, html: highlight(c.text, c.lang!), raw: c.text });
+        j++;
+      }
+      segments.push({ kind: 'code', blocks });
+      i = j - 1;
+      continue;
+    }
+    pending.push(t);
+  }
+  flush();
+  return { segments, headings };
+}
+
+const ARTICLE_DIR = path.join(process.cwd(), 'content/dsa/articles');
+
+export function loadArticle(meta: ArticleMeta) {
+  const src = fs.readFileSync(path.join(ARTICLE_DIR, meta.file), 'utf8');
+  const body = src.replace(/^---\n[\s\S]*?\n---\n?/, '');
+  return renderMarkdown(body);
+}
+
+export function loadQuiz(slug: string) {
+  const file = path.join(process.cwd(), 'content/dsa/quizzes', `${slug}.json`);
+  if (!fs.existsSync(file)) return [];
+  return JSON.parse(fs.readFileSync(file, 'utf8')) as { q: string; options: string[]; answer: number; why: string }[];
+}

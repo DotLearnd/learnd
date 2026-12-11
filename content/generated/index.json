@@ -1,0 +1,602 @@
+{
+ "articles": [
+  {
+   "slug": "how-to-think-like-a-programmer",
+   "file": "f01-how-to-think-like-a-programmer.md",
+   "group": "fundamentals",
+   "order": 1,
+   "title": "How to think like a programmer",
+   "summary": "A repeatable six-step routine for turning a problem statement into working code, with one problem worked from start to finish.",
+   "level": "beginner",
+   "minutes": 8,
+   "problems": [
+    "two-sum",
+    "missing-number",
+    "max-consecutive-ones"
+   ],
+   "viz": [],
+   "quiz": 5
+  },
+  {
+   "slug": "time-and-space-complexity",
+   "file": "f02-time-and-space-complexity.md",
+   "group": "fundamentals",
+   "order": 2,
+   "title": "Time and space complexity, without the fear",
+   "summary": "What Big-O actually measures, how to read it off your code in under a minute, and how to use input limits to guess the expected solution.",
+   "level": "beginner",
+   "minutes": 9,
+   "problems": [
+    "count-digits-in-a-number",
+    "count-primes-sieve-of-eratosthenes",
+    "pow-x-n"
+   ],
+   "viz": [],
+   "quiz": 5
+  },
+  {
+   "slug": "language-toolkit-for-dsa",
+   "file": "f03-language-toolkit-for-dsa.md",
+   "group": "fundamentals",
+   "order": 3,
+   "title": "Your language toolkit for DSA",
+   "summary": "The built-in containers and standard-library calls you will use in almost every problem, in Python, C++, Java and JavaScript, what each operation costs, and the traps that quietly make code slow.",
+   "level": "beginner",
+   "minutes": 14,
+   "problems": [
+    "contains-duplicate",
+    "valid-anagram",
+    "top-k-frequent-elements",
+    "kth-largest-element-in-an-array"
+   ],
+   "viz": [],
+   "quiz": 5
+  },
+  {
+   "slug": "recursion",
+   "file": "f04-recursion.md",
+   "group": "fundamentals",
+   "order": 4,
+   "title": "Recursion without the headache",
+   "summary": "How to write a recursive function by trusting it, what the call stack is doing underneath, and how to tell when recursion is the wrong tool.",
+   "level": "beginner",
+   "minutes": 11,
+   "problems": [
+    "sum-of-first-n-numbers-using-recursion",
+    "reverse-an-array-using-recursion",
+    "fibonacci-number",
+    "pow-x-n",
+    "subsets"
+   ],
+   "viz": [
+    "recursion-call-stack"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "hashing-and-counting",
+   "file": "f05-hashing-and-counting.md",
+   "group": "fundamentals",
+   "order": 5,
+   "title": "Hashing and counting",
+   "summary": "The single most useful trick in easy and medium problems, using a hash map or hash set to remember what you have seen, with the four patterns it comes in.",
+   "level": "beginner",
+   "minutes": 10,
+   "problems": [
+    "contains-duplicate",
+    "valid-anagram",
+    "majority-element",
+    "longest-consecutive-sequence",
+    "group-anagrams",
+    "isomorphic-strings"
+   ],
+   "viz": [
+    "hash-count"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "maths-for-dsa",
+   "file": "f06-maths-for-dsa.md",
+   "group": "fundamentals",
+   "order": 6,
+   "title": "The maths you actually need",
+   "summary": "Digits, divisors, primes, GCD, modular arithmetic and a few counting facts, each with the short code you will reuse.",
+   "level": "beginner",
+   "minutes": 11,
+   "problems": [
+    "count-digits-in-a-number",
+    "reverse-integer",
+    "palindrome-number",
+    "armstrong-number",
+    "print-all-divisors-of-a-number",
+    "count-primes-sieve-of-eratosthenes",
+    "find-greatest-common-divisor-of-array"
+   ],
+   "viz": [],
+   "quiz": 5
+  },
+  {
+   "slug": "sorting",
+   "file": "f07-sorting.md",
+   "group": "fundamentals",
+   "order": 7,
+   "title": "Sorting algorithms",
+   "summary": "How the five classic sorts work, what they cost, what stability means, and how to use your language's built-in sort and custom comparators without falling into the usual traps.",
+   "level": "beginner",
+   "minutes": 15,
+   "problems": [
+    "sort-colors",
+    "sort-an-array",
+    "merge-sorted-array"
+   ],
+   "viz": [
+    "insertion-sort",
+    "merge-sort"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "array-classics",
+   "file": "p01-array-classics.md",
+   "group": "patterns",
+   "order": 1,
+   "title": "Array classics: Kadane, Dutch flag and the majority vote",
+   "summary": "Three one-pass array algorithms that each keep a tiny amount of state, and the way of thinking that produces them.",
+   "level": "intermediate",
+   "minutes": 11,
+   "problems": [
+    "maximum-subarray-kadane",
+    "sort-colors",
+    "majority-element",
+    "majority-element-ii",
+    "best-time-to-buy-and-sell-stock",
+    "maximum-product-subarray",
+    "next-permutation"
+   ],
+   "viz": [
+    "kadane"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "prefix-sums",
+   "file": "p02-prefix-sums.md",
+   "group": "patterns",
+   "order": 2,
+   "title": "Prefix sums and the hash map trick",
+   "summary": "Precompute running totals once, answer any range sum in O(1), and combine them with a hash map to count subarrays with a given sum or XOR.",
+   "level": "intermediate",
+   "minutes": 11,
+   "problems": [
+    "subarray-sum-equals-k",
+    "largest-subarray-with-0-sum",
+    "count-subarrays-with-xor-k",
+    "product-of-array-except-self",
+    "longest-subarray-with-sum-k-positives",
+    "binary-subarrays-with-sum"
+   ],
+   "viz": [
+    "prefix-sum"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "two-pointers",
+   "file": "p03-two-pointers.md",
+   "group": "patterns",
+   "order": 3,
+   "title": "Two pointers",
+   "summary": "Walk a sorted array from both ends, or with a slow and a fast pointer, and replace an O(n²) search over pairs with one O(n) pass.",
+   "level": "beginner",
+   "minutes": 12,
+   "problems": [
+    "two-sum-ii-input-array-is-sorted",
+    "3sum",
+    "4sum",
+    "container-with-most-water",
+    "remove-duplicates-from-sorted-array",
+    "move-zeroes",
+    "trapping-rain-water",
+    "valid-palindrome"
+   ],
+   "viz": [
+    "two-pointers"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "sliding-window",
+   "file": "p04-sliding-window.md",
+   "group": "patterns",
+   "order": 4,
+   "title": "Sliding window",
+   "summary": "A template for \"longest or shortest subarray or substring such that...\" problems, where a window grows on the right and shrinks on the left.",
+   "level": "intermediate",
+   "minutes": 14,
+   "problems": [
+    "longest-substring-without-repeating-characters",
+    "minimum-size-subarray-sum",
+    "max-consecutive-ones-iii",
+    "fruit-into-baskets",
+    "longest-repeating-character-replacement",
+    "permutation-in-string",
+    "minimum-window-substring",
+    "subarrays-with-k-different-integers"
+   ],
+   "viz": [
+    "sliding-window"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "binary-search",
+   "file": "p05-binary-search.md",
+   "group": "patterns",
+   "order": 5,
+   "title": "Binary search, and binary search on the answer",
+   "summary": "One safe template for searching sorted data, then the bigger idea of searching over possible answers when \"is x enough?\" is easy to check.",
+   "level": "intermediate",
+   "minutes": 13,
+   "problems": [
+    "binary-search",
+    "search-insert-position",
+    "find-first-and-last-position-of-element-in-sorted-array",
+    "search-in-rotated-sorted-array",
+    "find-minimum-in-rotated-sorted-array",
+    "koko-eating-bananas",
+    "capacity-to-ship-packages-within-d-days",
+    "aggressive-cows",
+    "split-array-largest-sum"
+   ],
+   "viz": [
+    "binary-search"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "linked-lists",
+   "file": "p06-linked-lists.md",
+   "group": "patterns",
+   "order": 6,
+   "title": "Linked list techniques",
+   "summary": "Dummy heads, fast and slow pointers, and in-place reversal, the three tools behind almost every linked list problem.",
+   "level": "beginner",
+   "minutes": 13,
+   "problems": [
+    "reverse-linked-list",
+    "middle-of-the-linked-list",
+    "merge-two-sorted-lists",
+    "remove-nth-node-from-end-of-list",
+    "linked-list-cycle",
+    "linked-list-cycle-ii",
+    "palindrome-linked-list",
+    "reorder-list",
+    "reverse-nodes-in-k-group"
+   ],
+   "viz": [
+    "reverse-linked-list"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "stacks-and-monotonic-stack",
+   "file": "p07-stacks-and-monotonic-stack.md",
+   "group": "patterns",
+   "order": 7,
+   "title": "Stacks and the monotonic stack",
+   "summary": "When the most recent unfinished thing is what matters, use a stack; when you need the next greater or smaller element, keep that stack sorted.",
+   "level": "intermediate",
+   "minutes": 14,
+   "problems": [
+    "valid-parentheses",
+    "min-stack",
+    "evaluate-reverse-polish-notation",
+    "next-greater-element-i",
+    "daily-temperatures",
+    "online-stock-span",
+    "largest-rectangle-in-histogram",
+    "sum-of-subarray-minimums",
+    "remove-k-digits",
+    "asteroid-collision"
+   ],
+   "viz": [
+    "monotonic-stack"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "binary-tree-traversals",
+   "file": "p08-binary-tree-traversals.md",
+   "group": "patterns",
+   "order": 8,
+   "title": "Binary tree traversals and recursive thinking",
+   "summary": "Preorder, inorder, postorder and level order, plus the \"ask the children, then combine\" style that solves most tree problems in a few lines.",
+   "level": "intermediate",
+   "minutes": 15,
+   "problems": [
+    "binary-tree-inorder-traversal",
+    "binary-tree-level-order-traversal",
+    "maximum-depth-of-binary-tree",
+    "balanced-binary-tree",
+    "diameter-of-binary-tree",
+    "binary-tree-right-side-view",
+    "lowest-common-ancestor-of-a-binary-tree",
+    "binary-tree-maximum-path-sum",
+    "validate-binary-search-tree"
+   ],
+   "viz": [
+    "tree-inorder",
+    "tree-level-order"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "graphs-bfs-dfs-topological-sort",
+   "file": "p09-graphs-bfs-dfs-topological-sort.md",
+   "group": "patterns",
+   "order": 9,
+   "title": "Graphs: BFS, DFS and topological sort",
+   "summary": "How to store a graph, when to walk it breadth first or depth first, and how to order tasks that depend on each other.",
+   "level": "intermediate",
+   "minutes": 16,
+   "problems": [
+    "number-of-islands",
+    "number-of-provinces",
+    "rotting-oranges",
+    "flood-fill",
+    "is-graph-bipartite",
+    "course-schedule",
+    "course-schedule-ii",
+    "topological-sort-kahn-s-algorithm",
+    "shortest-path-in-binary-matrix",
+    "word-ladder"
+   ],
+   "viz": [
+    "bfs-grid",
+    "topo-sort"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "dynamic-programming",
+   "file": "p10-dynamic-programming.md",
+   "group": "patterns",
+   "order": 10,
+   "title": "Dynamic programming: from recursion to a table",
+   "summary": "A four-step recipe that turns a slow recursive solution into a fast one, worked through 1D, grid, knapsack and two-string problems.",
+   "level": "advanced",
+   "minutes": 18,
+   "problems": [
+    "climbing-stairs",
+    "house-robber",
+    "unique-paths",
+    "minimum-path-sum",
+    "coin-change",
+    "partition-equal-subset-sum",
+    "0-1-knapsack",
+    "longest-common-subsequence",
+    "edit-distance",
+    "longest-increasing-subsequence"
+   ],
+   "viz": [
+    "dp-grid-paths",
+    "dp-coin-change"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "backtracking",
+   "file": "p11-backtracking.md",
+   "group": "patterns",
+   "order": 11,
+   "title": "Backtracking",
+   "summary": "Build a solution one choice at a time, undo the choice when you return, and prune branches that cannot work. Subsets, permutations, combination sum and N-Queens in one template.",
+   "level": "intermediate",
+   "minutes": 16,
+   "problems": [
+    "subsets",
+    "subsets-ii",
+    "permutations",
+    "combination-sum",
+    "combination-sum-ii",
+    "generate-parentheses",
+    "palindrome-partitioning",
+    "word-search",
+    "n-queens",
+    "sudoku-solver"
+   ],
+   "viz": [
+    "subsets-backtracking"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "heaps-and-top-k",
+   "file": "p12-heaps-and-top-k.md",
+   "group": "patterns",
+   "order": 12,
+   "title": "Heaps and \"top k\" problems",
+   "summary": "Priority queues in four languages, the size-k heap trick, merging sorted lists, and two heaps for a running median.",
+   "level": "intermediate",
+   "minutes": 16,
+   "problems": [
+    "kth-largest-element-in-an-array",
+    "top-k-frequent-elements",
+    "k-closest-points-to-origin",
+    "merge-k-sorted-lists",
+    "task-scheduler",
+    "find-median-from-data-stream",
+    "kth-largest-element-in-a-stream",
+    "last-stone-weight"
+   ],
+   "viz": [
+    "heap"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "greedy",
+   "file": "p13-greedy.md",
+   "group": "patterns",
+   "order": 13,
+   "title": "Greedy algorithms and how to trust them",
+   "summary": "When taking the best-looking step every time gives the best answer, how to argue it, and the classic greedy problems on the sheet.",
+   "level": "intermediate",
+   "minutes": 13,
+   "problems": [
+    "assign-cookies",
+    "fractional-knapsack",
+    "n-meetings-in-one-room",
+    "minimum-platforms",
+    "job-sequencing-problem",
+    "jump-game",
+    "jump-game-ii",
+    "gas-station",
+    "valid-parenthesis-string",
+    "candy",
+    "minimum-coins-greedy",
+    "non-overlapping-intervals"
+   ],
+   "viz": [
+    "interval-scheduling"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "binary-search-trees",
+   "file": "p14-binary-search-trees.md",
+   "group": "patterns",
+   "order": 14,
+   "title": "Binary search trees",
+   "summary": "The one rule that makes a BST useful, search and insert and delete, validating with bounds, and why the inorder walk solves half the BST problems.",
+   "level": "intermediate",
+   "minutes": 14,
+   "problems": [
+    "search-in-a-binary-search-tree",
+    "insert-into-a-binary-search-tree",
+    "delete-node-in-a-bst",
+    "floor-and-ceil-in-a-bst",
+    "validate-binary-search-tree",
+    "kth-smallest-element-in-a-bst",
+    "kth-largest-element-in-a-bst",
+    "lowest-common-ancestor-of-a-binary-search-tree",
+    "convert-sorted-array-to-binary-search-tree",
+    "construct-binary-search-tree-from-preorder-traversal",
+    "inorder-successor-in-a-bst",
+    "binary-search-tree-iterator",
+    "two-sum-iv-input-is-a-bst",
+    "recover-binary-search-tree",
+    "largest-bst-in-a-binary-tree"
+   ],
+   "viz": [
+    "bst-search"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "tries",
+   "file": "p15-tries.md",
+   "group": "patterns",
+   "order": 15,
+   "title": "Tries for prefixes and words",
+   "summary": "A tree keyed by letters, how to insert and search in O(word length), counting prefixes, wildcard search, and the bitwise trie behind maximum XOR.",
+   "level": "intermediate",
+   "minutes": 13,
+   "problems": [
+    "implement-trie-prefix-tree",
+    "implement-trie-ii-count-words-and-prefixes",
+    "design-add-and-search-words-data-structure",
+    "replace-words",
+    "longest-word-in-dictionary",
+    "number-of-distinct-substrings-in-a-string",
+    "maximum-xor-of-two-numbers-in-an-array",
+    "maximum-xor-with-an-element-from-array",
+    "word-search-ii"
+   ],
+   "viz": [
+    "trie"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "bit-manipulation",
+   "file": "p16-bit-manipulation.md",
+   "group": "patterns",
+   "order": 16,
+   "title": "Bit manipulation",
+   "summary": "The six operators, the handful of tricks interviews reuse, XOR for finding the odd one out, counting bits, and subsets as bitmasks.",
+   "level": "intermediate",
+   "minutes": 13,
+   "problems": [
+    "bitwise-operators-and-tricks",
+    "power-of-two",
+    "number-of-1-bits",
+    "counting-bits",
+    "reverse-bits",
+    "minimum-bit-flips-to-convert-number",
+    "single-number",
+    "single-number-ii",
+    "single-number-iii",
+    "bitwise-and-of-numbers-range",
+    "xor-of-numbers-in-a-range-l-to-r",
+    "subsets",
+    "count-subarrays-with-xor-k"
+   ],
+   "viz": [],
+   "quiz": 5
+  },
+  {
+   "slug": "union-find-and-shortest-paths",
+   "file": "p17-union-find-and-shortest-paths.md",
+   "group": "patterns",
+   "order": 17,
+   "title": "Union-find, shortest paths and spanning trees",
+   "summary": "Disjoint sets with path compression, Dijkstra with a heap, when you need Bellman-Ford or Floyd-Warshall, and Kruskal's minimum spanning tree.",
+   "level": "advanced",
+   "minutes": 16,
+   "problems": [
+    "disjoint-set-union-union-find",
+    "number-of-provinces",
+    "redundant-connection",
+    "accounts-merge",
+    "making-a-large-island",
+    "minimum-spanning-tree-prim-or-kruskal",
+    "dijkstra-s-algorithm",
+    "network-delay-time",
+    "path-with-minimum-effort",
+    "cheapest-flights-within-k-stops",
+    "bellman-ford-algorithm",
+    "floyd-warshall-algorithm",
+    "shortest-path-in-binary-matrix"
+   ],
+   "viz": [
+    "union-find"
+   ],
+   "quiz": 5
+  },
+  {
+   "slug": "string-matching",
+   "file": "p18-string-matching.md",
+   "group": "patterns",
+   "order": 18,
+   "title": "String matching and palindromes",
+   "summary": "Finding a pattern in a text without O(n·m) work, with Rabin-Karp hashing, the KMP prefix function and the Z-function, plus expand-around-centre for palindromes.",
+   "level": "advanced",
+   "minutes": 15,
+   "problems": [
+    "find-the-index-of-the-first-occurrence-in-a-string-kmp",
+    "repeated-string-match-rabin-karp",
+    "shortest-palindrome",
+    "minimum-characters-to-add-at-front-to-make-a-palindrome",
+    "longest-palindromic-substring",
+    "palindromic-substrings",
+    "longest-common-prefix",
+    "valid-palindrome",
+    "count-and-say"
+   ],
+   "viz": [],
+   "quiz": 5
+  }
+ ]
+}

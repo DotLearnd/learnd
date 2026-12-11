@@ -1,0 +1,14 @@
+/** LearnD builds to a static site (the `out` folder), so it can be hosted for free
+ * on Vercel, Cloudflare Pages or GitHub Pages. Set NEXT_PUBLIC_BASE_PATH=/learnd
+ * when it is served from a sub-folder such as username.github.io/learnd. */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+const nextConfig = {
+  output: 'export',
+  trailingSlash: true,
+  basePath,
+  images: { unoptimized: true },
+  reactStrictMode: true,
+};
+
+export default nextConfig;

@@ -1,0 +1,57 @@
+[
+  {
+    "q": "You read a problem and cannot write one sentence describing what goes in and what comes out. What should you do next?",
+    "options": [
+      "Start coding a brute force and refine it as you go",
+      "Re-read the statement and ask about inputs, edge cases and the expected output until you can restate it",
+      "Look up which pattern the problem uses",
+      "Write the optimal solution first, since a brute force wastes interview time"
+    ],
+    "answer": 1,
+    "why": "If you cannot restate the problem, you do not understand it yet. Any code written now risks solving the wrong problem."
+  },
+  {
+    "q": "Your brute force searches the whole array again for every element. Which improvement does the routine suggest first?",
+    "options": [
+      "Sort the array and use recursion",
+      "Add memoisation",
+      "Replace the repeated search with a hash set or hash map lookup",
+      "Use a sliding window"
+    ],
+    "answer": 2,
+    "why": "Repeatedly searching a list is exactly the waste that an O(1) hash lookup removes."
+  },
+  {
+    "q": "In the one-pass two sum, why is the current number stored in the map only after checking for its partner?",
+    "options": [
+      "So a number is never paired with itself, while [3, 3] with target 6 still works",
+      "Because inserting first would make the loop O(n²)",
+      "Because hash maps cannot hold duplicate values",
+      "It makes no difference; either order is correct"
+    ],
+    "answer": 0,
+    "why": "Checking first means the map only holds earlier indices, so x cannot match itself, yet a second equal value can still find the first."
+  },
+  {
+    "q": "Why does a brute force still matter in an interview, even if it is too slow?",
+    "options": [
+      "Interviewers only grade brute-force solutions",
+      "It is always fast enough for the real constraints",
+      "It shows you understand the problem, gives a baseline to test against, and scores better than a broken fast idea",
+      "It avoids the need to analyse complexity"
+    ],
+    "answer": 2,
+    "why": "A correct slow solution proves understanding and gives you something to check a faster version against."
+  },
+  {
+    "q": "A test fails. Which response matches the 'test like a sceptic' step?",
+    "options": [
+      "Tweak conditions until the test passes",
+      "Delete the failing test case since it is probably an edge case",
+      "Rewrite the whole function from scratch",
+      "Print values inside the loop and find the first line where reality differs from what you expected"
+    ],
+    "answer": 3,
+    "why": "Locating the first point of divergence explains the bug; random changes only hide it."
+  }
+]

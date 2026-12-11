@@ -1,0 +1,57 @@
+[
+  {
+    "q": "You need a BFS queue in JavaScript. Which choice keeps each removal O(1)?",
+    "options": [
+      "arr.shift() on every pop",
+      "arr.splice(0, 1) on every pop",
+      "Keep a head index and read queue[head++]",
+      "Sort the array before each pop"
+    ],
+    "answer": 2,
+    "why": "shift and splice move every remaining element; a head index just moves a pointer."
+  },
+  {
+    "q": "In C++, you write priority_queue<int> pq and push 5, 1, 3. What does pq.top() return?",
+    "options": [
+      "1",
+      "5",
+      "3",
+      "It depends on insertion order"
+    ],
+    "answer": 1,
+    "why": "C++ priority_queue is a max-heap by default; use greater<int> as the comparator for a min-heap."
+  },
+  {
+    "q": "In Java you use int[] arrays as HashMap keys to group equal arrays. What goes wrong?",
+    "options": [
+      "Nothing; arrays compare by contents",
+      "It throws a compile error",
+      "HashMap rejects array keys at runtime",
+      "Arrays compare by identity, so two arrays with equal contents become different keys"
+    ],
+    "answer": 3,
+    "why": "Java arrays do not override equals or hashCode. Convert to a String or a List to compare by value."
+  },
+  {
+    "q": "What does -7 % 3 evaluate to in Python and in Java respectively?",
+    "options": [
+      "2 in Python, -1 in Java",
+      "-1 in both",
+      "2 in both",
+      "-1 in Python, 2 in Java"
+    ],
+    "answer": 0,
+    "why": "Python's result takes the sign of the divisor; C++, Java and JavaScript keep the sign of the dividend."
+  },
+  {
+    "q": "You need the first index where x could be inserted into a sorted Java int[] with duplicates. Why not just use Arrays.binarySearch?",
+    "options": [
+      "It only works on Integer[]",
+      "It runs in O(n)",
+      "With duplicates it may return any matching index, and a coded negative value when x is missing",
+      "It sorts the array first, changing it"
+    ],
+    "answer": 2,
+    "why": "binarySearch does not promise the first match, so a small lowerBound helper is clearer and safer."
+  }
+]

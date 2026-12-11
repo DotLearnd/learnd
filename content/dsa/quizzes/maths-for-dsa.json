@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Why does a divisor search only need to loop d up to √n?",
+    "options": [
+      "Because primes are rare",
+      "Divisors come in pairs (d, n / d), and one of each pair is at most √n",
+      "Because n / d is always prime",
+      "Because larger divisors do not exist"
+    ],
+    "answer": 1,
+    "why": "Finding d also gives n / d, so you collect both halves of every pair by stopping at √n."
+  },
+  {
+    "q": "In C++, Java or JavaScript, how do you safely compute (a - b) mod m when a - b can be negative?",
+    "options": [
+      "(a - b) % m",
+      "abs(a - b) % m",
+      "((a - b) % m + m) % m",
+      "(a % m) - (b % m)"
+    ],
+    "answer": 2,
+    "why": "In those languages % keeps the sign of the left side; adding m and reducing again gives a non-negative result."
+  },
+  {
+    "q": "You compute lcm(a, b) in Java with long values. Which form avoids overflow when the LCM itself fits?",
+    "options": [
+      "a * b / gcd(a, b)",
+      "a / gcd(a, b) * b",
+      "(a * b) % gcd(a, b)",
+      "gcd(a, b) * a * b"
+    ],
+    "answer": 1,
+    "why": "Dividing first keeps the intermediate value no larger than the result."
+  },
+  {
+    "q": "Why is a plain JavaScript Number unsafe for modPow with modulus 10^9 + 7?",
+    "options": [
+      "Numbers cannot be negative",
+      "The % operator does not work on Numbers",
+      "Numbers are always rounded to integers",
+      "A product of two values near 10^9 is about 10^18, beyond the 2^53 range where Numbers are exact"
+    ],
+    "answer": 3,
+    "why": "Above 2^53 a Number loses low digits, so the remainder is wrong; BigInt keeps it exact."
+  },
+  {
+    "q": "Given 0..n with one number missing, what does n(n+1)/2 minus the sum of the array give?",
+    "options": [
+      "The missing number, in O(n) time and O(1) extra space",
+      "The largest number",
+      "The number of duplicates",
+      "The sum of the missing number and n"
+    ],
+    "answer": 0,
+    "why": "n(n+1)/2 is the sum of all of 0..n, so the difference is exactly the absent value."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "q": "In two-sum on a sorted array, the sum nums[left] + nums[right] is smaller than the target. Why is it safe to move left forward?",
+    "options": [
+      "nums[left] is the smallest element, so it can never be in an answer",
+      "Even paired with the largest remaining value, nums[left] is too small, so it cannot be in any answer",
+      "Moving right instead would skip the answer",
+      "The array is sorted, so any move is safe"
+    ],
+    "answer": 1,
+    "why": "nums[right] is the biggest partner still available for nums[left]; if even that sum is too small, nums[left] can be discarded."
+  },
+  {
+    "q": "What is the time complexity of the sort-then-two-pointers 3Sum solution?",
+    "options": [
+      "O(n²)",
+      "O(n log n)",
+      "O(n³)",
+      "O(n)"
+    ],
+    "answer": 0,
+    "why": "Sorting is O(n log n), then each of the n choices of the first number runs an O(n) two-pointer scan, giving O(n²) overall."
+  },
+  {
+    "q": "In container with most water, the left line has height 3 and the right line has height 8. Which pointer should move, and why?",
+    "options": [
+      "The right one, because it is taller and wastes space",
+      "Both, to keep the window centred",
+      "The left one, because any pair that keeps it has smaller width and is still capped at height 3",
+      "Either one; the result is the same"
+    ],
+    "answer": 2,
+    "why": "The shorter line limits the area. Keeping it while the width shrinks can never beat the current area, so it can be dropped."
+  },
+  {
+    "q": "In the move-zeroes solution with read and write pointers, what is always true about the part of the array before write?",
+    "options": [
+      "It contains only zeros",
+      "It is sorted",
+      "It contains the elements that read has not seen yet",
+      "It holds the non-zero elements seen so far, in their original order"
+    ],
+    "answer": 3,
+    "why": "Every time read finds a non-zero, it is placed at write and write moves on, so the prefix before write is the final answer for that part."
+  },
+  {
+    "q": "In the two-pointer trapping rain water solution, when height[left] < height[right], why can the water above position left be decided right away?",
+    "options": [
+      "Because left_max is always larger than right_max",
+      "Because the bar at right is at least as tall as left_max, so the water at left is limited only by left_max",
+      "Because water can never be trapped at the left edge",
+      "Because the right pointer has already visited position left"
+    ],
+    "answer": 1,
+    "why": "The pointer that does not move always sits on the tallest bar scanned so far, so the right side can hold water at least as high as left_max, and the smaller limit for position left is left_max."
+  }
+]

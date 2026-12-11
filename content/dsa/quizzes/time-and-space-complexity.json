@@ -1,0 +1,57 @@
+[
+  {
+    "q": "A function has one loop over n items, followed (not nested) by another loop over the same n items. What is its time complexity?",
+    "options": [
+      "O(n²)",
+      "O(n)",
+      "O(2n log n)",
+      "O(log n)"
+    ],
+    "answer": 1,
+    "why": "Sequential loops add: O(n) + O(n) = O(2n), and dropping the constant gives O(n)."
+  },
+  {
+    "q": "A problem allows n up to 10^5. Which approach should you rule out before writing any code?",
+    "options": [
+      "O(n log n) sorting",
+      "O(n) with a hash map",
+      "Two nested loops over the input, O(n²)",
+      "Binary search inside a single loop"
+    ],
+    "answer": 2,
+    "why": "10^10 operations is far too many in any of the four languages; you need O(n log n) or better."
+  },
+  {
+    "q": "Which line hides an O(n) loop inside an innocent-looking statement?",
+    "options": [
+      "Reading a[i] from an array",
+      "Appending to the end of a dynamic array",
+      "Looking up a key in a hash map",
+      "Removing the first element of an array (pop(0), erase(begin()), remove(0), shift())"
+    ],
+    "answer": 3,
+    "why": "Removing from the front shifts every remaining element one place left."
+  },
+  {
+    "q": "A recursive function goes n levels deep but creates no arrays. What is its extra space?",
+    "options": [
+      "O(n), for the frames waiting on the call stack",
+      "O(1), since it allocates nothing",
+      "O(log n)",
+      "O(n²)"
+    ],
+    "answer": 0,
+    "why": "Each waiting call keeps a stack frame, so depth n means O(n) memory."
+  },
+  {
+    "q": "Why do we usually call appending to a dynamic array O(1) even though it sometimes copies every element?",
+    "options": [
+      "Because the copy happens in another thread",
+      "Because the copies are rare enough that the average cost per append over many appends is constant (amortised O(1))",
+      "Because Big-O ignores memory operations",
+      "Because the array never actually grows"
+    ],
+    "answer": 1,
+    "why": "The array doubles its capacity, so total copying over n appends is O(n), which is O(1) per append on average."
+  }
+]

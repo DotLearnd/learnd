@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Which sort runs in close to O(n) on an array that is already nearly sorted?",
+    "options": [
+      "Selection sort",
+      "Merge sort",
+      "Insertion sort",
+      "Quick sort with the last element as pivot"
+    ],
+    "answer": 2,
+    "why": "Each item only moves as far as it is out of place, so little shifting happens on nearly sorted data."
+  },
+  {
+    "q": "Quick sort that always picks the last element as the pivot is given an already sorted array. What happens?",
+    "options": [
+      "Each partition peels off one element, so it degrades to O(n²)",
+      "It finishes in O(n)",
+      "It becomes stable",
+      "It runs in O(n log n) as usual"
+    ],
+    "answer": 0,
+    "why": "The pivot is always the largest item, so one side is empty every time; a random pivot avoids this."
+  },
+  {
+    "q": "What does [10, 9, 1, 100].sort() return in JavaScript?",
+    "options": [
+      "[1, 9, 10, 100]",
+      "[100, 10, 9, 1]",
+      "An error, because no comparator was given",
+      "[1, 10, 100, 9]"
+    ],
+    "answer": 3,
+    "why": "Without a comparator, items are compared as strings, and \"100\" comes before \"9\". Use (a, b) => a - b."
+  },
+  {
+    "q": "You sort orders by date, then sort the result by customer. When will orders of the same customer still be in date order?",
+    "options": [
+      "Always, with any sorting algorithm",
+      "Only if the second sort is stable",
+      "Only if both sorts use quick sort",
+      "Never; you must sort by date last"
+    ],
+    "answer": 1,
+    "why": "A stable sort keeps equal items (same customer) in their previous relative order, which is the date order."
+  },
+  {
+    "q": "Which comparator is correct for sorting ints in Java when values can be very large or negative?",
+    "options": [
+      "(a, b) -> a - b",
+      "(a, b) -> a > b ? 1 : 0",
+      "(a, b) -> Integer.compare(a, b)",
+      "(a, b) -> a <= b ? -1 : 1"
+    ],
+    "answer": 2,
+    "why": "Subtraction can overflow and flip the sign; Integer.compare always returns the right sign and 0 for ties."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "q": "What does the 'act of trust' mean when writing total(n) = n + total(n - 1)?",
+    "options": [
+      "Trust that the compiler will optimise the recursion away",
+      "Assume total(n - 1) already returns the right answer and only work out how to get total(n) from it",
+      "Trust that n will never be negative",
+      "Trace every call to be sure it works"
+    ],
+    "answer": 1,
+    "why": "Like induction: if the base case is right and each step is right given the smaller case, the whole function is right."
+  },
+  {
+    "q": "Why is fib_slow(40) so slow, and what fixes it?",
+    "options": [
+      "It makes two calls per level and recomputes the same values many times; memoising the answers makes it O(n)",
+      "It recurses too deeply; raising the recursion limit fixes it",
+      "It uses floating-point numbers; switching to integers fixes it",
+      "It is O(n log n); nothing faster exists"
+    ],
+    "answer": 0,
+    "why": "The call tree is exponential because subproblems repeat; remembering each answer computes every value once."
+  },
+  {
+    "q": "Which version of fast power is O(n) rather than O(log n)?",
+    "options": [
+      "half = power(x, n / 2); return half * half",
+      "Using a loop that squares x and halves n",
+      "return power(x, n / 2) * power(x, n / 2)",
+      "Handling negative n by returning 1 / power(x, -n)"
+    ],
+    "answer": 2,
+    "why": "Two calls per level double the work at each level, giving about n calls in total."
+  },
+  {
+    "q": "In the subsets backtracking code, why is cur copied before being added to the output?",
+    "options": [
+      "Copying is required to make the code compile",
+      "Copying sorts the subset",
+      "To make the algorithm O(2ⁿ) instead of O(n!)",
+      "cur keeps changing as choices are undone, so storing it directly would leave every stored entry pointing to the same final list"
+    ],
+    "answer": 3,
+    "why": "Without a copy, all output entries share one list that ends up empty after backtracking."
+  },
+  {
+    "q": "A recursive function throws a stack overflow error on small inputs. What is the most likely cause?",
+    "options": [
+      "The input is too large for recursion",
+      "The input does not shrink towards the base case, or the base case misses some values (such as negatives)",
+      "The language does not support recursion",
+      "The function uses too many local variables"
+    ],
+    "answer": 1,
+    "why": "Small inputs overflowing the stack means the recursion never reaches a base case."
+  }
+]

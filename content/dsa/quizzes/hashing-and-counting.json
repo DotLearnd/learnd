@@ -1,0 +1,57 @@
+[
+  {
+    "q": "What do you trade to turn an O(n²) 'have I seen this before?' check into O(n)?",
+    "options": [
+      "O(n) extra memory for a hash set",
+      "Correctness on duplicates",
+      "The ability to handle negative numbers",
+      "Nothing; it is free"
+    ],
+    "answer": 0,
+    "why": "The set stores up to n items so each membership check is O(1) on average."
+  },
+  {
+    "q": "Why does a one-map check wrongly accept 'badc' and 'baba' as isomorphic?",
+    "options": [
+      "Because the strings have different lengths",
+      "Because the map is cleared too early",
+      "Each letter of s maps consistently, but two different letters of s map to the same letter of t, which only a reverse map detects",
+      "Because hash maps cannot store characters"
+    ],
+    "answer": 2,
+    "why": "b and d both map to b; checking the t-to-s direction catches this."
+  },
+  {
+    "q": "For grouping anagrams in Java, C++ or JavaScript, why build a string key such as the sorted letters rather than use an array of letters as the key?",
+    "options": [
+      "Strings sort faster than arrays",
+      "Arrays are either not hashable or compare by identity in those languages, while strings compare by value",
+      "Strings use less memory than arrays",
+      "Array keys are only allowed in Python"
+    ],
+    "answer": 1,
+    "why": "A key must be equal for items that belong together; strings guarantee value equality in all four languages."
+  },
+  {
+    "q": "In longest consecutive sequence, the inner while loop sits inside a for loop. Why is the total still O(n)?",
+    "options": [
+      "Because the set is sorted",
+      "Because the while loop runs at most once",
+      "Because the input is small",
+      "A run is only walked from its first number, so each number is stepped over at most once across the whole function"
+    ],
+    "answer": 3,
+    "why": "Counting the work across the whole run (amortised analysis) shows each element contributes O(1) steps."
+  },
+  {
+    "q": "Which problem is a poor fit for a hash set?",
+    "options": [
+      "Finding the next larger value for each query",
+      "Checking whether any value repeats",
+      "Counting how often each word appears",
+      "Checking whether two strings are anagrams"
+    ],
+    "answer": 0,
+    "why": "Hash sets have no order; use sorting, binary search, a heap or a sorted map when order matters."
+  }
+]

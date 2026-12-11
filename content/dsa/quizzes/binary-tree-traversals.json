@@ -1,0 +1,57 @@
+[
+  {
+    "q": "Which traversal visits the nodes of a binary search tree in sorted order?",
+    "options": [
+      "Preorder",
+      "Postorder",
+      "Inorder",
+      "Level order"
+    ],
+    "answer": 2,
+    "why": "Inorder visits the left subtree, then the node, then the right subtree. In a BST everything on the left is smaller and everything on the right is larger, so the output is sorted."
+  },
+  {
+    "q": "You need the height of every subtree before you can decide something at the parent. Which order fits?",
+    "options": [
+      "Postorder: handle the node after both children",
+      "Preorder: handle the node before its children",
+      "Level order from the root",
+      "Any order, the result is the same"
+    ],
+    "answer": 0,
+    "why": "A parent can only combine its children's answers once both have been computed, which is exactly postorder."
+  },
+  {
+    "q": "In level order traversal, why do we record the queue's size at the start of each level?",
+    "options": [
+      "To know when the whole tree is finished",
+      "To avoid visiting a node twice",
+      "Because the queue must be sorted before each level",
+      "So the inner loop processes exactly the nodes of the current level, even though children are added to the queue while it runs"
+    ],
+    "answer": 3,
+    "why": "Children of the current level are appended during the loop. Fixing the count first separates one level from the next."
+  },
+  {
+    "q": "In the diameter solution, the recursive function returns the height, but the answer is stored in a separate variable. Why?",
+    "options": [
+      "Returning two values is not allowed in recursion",
+      "The parent needs the height to continue, while the longest path may bend at a node deep down and never pass through the parent",
+      "Heights and diameters are always equal",
+      "It makes the solution run in O(log n)"
+    ],
+    "answer": 1,
+    "why": "The best path can be inside a subtree. The parent only needs heights, so the best path seen so far is tracked on the side."
+  },
+  {
+    "q": "A tree has root 5, left child 4, right child 6, and 6 has a left child 3 and a right child 7. Each node is greater than its left child and less than its right child. Is it a valid BST?",
+    "options": [
+      "Yes, every parent and child pair is in order",
+      "Yes, because inorder traversal is not needed to check it",
+      "No, because 3 is in the right subtree of 5 but is smaller than 5",
+      "No, because a BST cannot have a node with two children"
+    ],
+    "answer": 2,
+    "why": "Every node in the right subtree of 5 must be greater than 5. Passing a (low, high) range down from all ancestors catches this; comparing only parents with their own children does not."
+  }
+]
