@@ -3,7 +3,7 @@ import { confetti } from './Motion';
 // App-wide state: the learner's profile and progress. Always saved in this browser;
 // also synced to Supabase when the learner is signed in.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { emptyState, markDone as markDoneFn, unmark, mergeStates, points as pointsOf, streaks, badges as badgesOf, counts, type State, type Profile, type DoneEntry, type Badge } from '@/lib/progress';
+import { emptyState, markDone as markDoneFn, unmark, mergeStates, points as pointsOf, streaks, badges as badgesOf, type State, type Profile, type DoneEntry, type Badge } from '@/lib/progress';
 import { cloudEnabled, supabase, loadCloud, saveCloud, removeCloudItem } from '@/lib/supabase';
 
 const KEY = 'learnd:v1';
@@ -141,9 +141,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (saveTimer.current) clearTimeout(saveTimer.current);
     setSync('saving');
     saveTimer.current = setTimeout(async () => {
-      const st = streaks(state.activity);
       try {
-        await saveCloud(user.id, state, { points: pointsOf(state), streak: st.current, longest: st.longest, solved: counts(state).problems });
+        // Only what was done is sent; the database counts the points and streak itself.
+        await saveCloud(user.id, state);
         setSync('saved');
       } catch (e) {
         console.error(e);

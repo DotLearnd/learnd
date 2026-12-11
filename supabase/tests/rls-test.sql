@@ -49,7 +49,8 @@ update public.profiles set is_admin = true where id = '00000000-0000-0000-0000-0
 reset role;
 select pg_temp.expect((select score from public.progress where user_id = '00000000-0000-0000-0000-00000000000b') is null
   and (select count(*) from public.progress where user_id = '00000000-0000-0000-0000-00000000000b') = 1, 'another learner''s progress unchanged');
-select pg_temp.expect((select points from public.profiles where id = '00000000-0000-0000-0000-00000000000b') = 0, 'cannot change another learner''s profile');
+-- B's points are what the database counted from B's own progress (one article), not the 1 A tried to set.
+select pg_temp.expect((select points from public.profiles where id = '00000000-0000-0000-0000-00000000000b') = 10, 'cannot change another learner''s profile');
 select pg_temp.expect(not (select is_admin from public.profiles where id = '00000000-0000-0000-0000-00000000000a'), 'cannot make yourself admin');
 
 -- Public data: anyone (signed out) sees public profiles and leaderboard, not private ones, not base tables
@@ -189,6 +190,115 @@ reset role;
 select pg_temp.expect(not exists (select 1 from auth.users where id = '00000000-0000-0000-0000-00000000000d'), 'learner can delete their own account');
 select pg_temp.expect(not exists (select 1 from public.progress where user_id = '00000000-0000-0000-0000-00000000000d'), 'deleting an account removes its progress');
 select pg_temp.expect(exists (select 1 from auth.users where id = '00000000-0000-0000-0000-00000000000a'), 'deleting one account leaves other accounts alone');
+
+-- Points, streaks and solved problems are counted by the database, never sent by the browser.
+-- E is a fresh public learner; A is the bystander whose numbers must not move.
+insert into auth.users (id, raw_user_meta_data) values ('00000000-0000-0000-0000-00000000000e', '{"user_name":"erin"}');
+select points as a_points_before, solved as a_solved_before from public.profiles where id = '00000000-0000-0000-0000-00000000000a' \gset
+select item_key as easy_key, points as easy_pts from public.item_points where kind = 'problem' order by item_key limit 1 \gset
+select item_key as quiz_key, points as quiz_pts, max_score as quiz_max from public.item_points where kind = 'quiz' order by item_key limit 1 \gset
+select pg_temp.expect((select count(*) from public.item_points) > 500, 'the item list is loaded');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000e');
+set role authenticated;
+update public.profiles set points = 5000, streak = 99, longest_streak = 99, solved = 99 where id = '00000000-0000-0000-0000-00000000000e';
+select pg_temp.expect((select (points, streak, longest_streak, solved) = (0, 0, 0, 0) from public.profiles where id = '00000000-0000-0000-0000-00000000000e'),
+  'a learner cannot set their own points, streak or solved count');
+insert into public.progress (user_id, item_key) values ('00000000-0000-0000-0000-00000000000e', 'a:two-pointers');
+select pg_temp.expect((select points from public.profiles where id = '00000000-0000-0000-0000-00000000000e') = 10, 'reading a real article adds 10 points');
+insert into public.progress (user_id, item_key) values ('00000000-0000-0000-0000-00000000000e', :'easy_key');
+select pg_temp.expect((select points = 10 + :easy_pts and solved = 1 from public.profiles where id = '00000000-0000-0000-0000-00000000000e'),
+  'solving a real problem adds its points and counts as solved');
+insert into public.progress (user_id, item_key, score, max_score) values
+  ('00000000-0000-0000-0000-00000000000e', 'p:no-such-problem', null, null),
+  ('00000000-0000-0000-0000-00000000000e', 'a:no-such-article', null, null),
+  ('00000000-0000-0000-0000-00000000000e', 'q:no-such-quiz', 50, 50),
+  ('00000000-0000-0000-0000-00000000000e', 'a:x/*', null, null);
+select pg_temp.expect((select points = 10 + :easy_pts and solved = 1 from public.profiles where id = '00000000-0000-0000-0000-00000000000e'),
+  'unknown keys (and the rule rows themselves) give 0 points');
+insert into public.progress (user_id, item_key, score, max_score, done_at) values ('00000000-0000-0000-0000-00000000000e', :'quiz_key', 999, 999, now() + interval '30 days');
+select pg_temp.expect((select score = :quiz_max and max_score = :quiz_max and done_at <= now() from public.progress
+  where user_id = '00000000-0000-0000-0000-00000000000e' and item_key = :'quiz_key'), 'an inflated quiz score is stored as the real question count');
+select pg_temp.expect((select points from public.profiles where id = '00000000-0000-0000-0000-00000000000e') = 10 + :easy_pts + :quiz_max * :quiz_pts,
+  'an inflated quiz score earns at most full marks');
+update public.progress set score = -40 where user_id = '00000000-0000-0000-0000-00000000000e' and item_key = :'quiz_key';
+select pg_temp.expect((select points from public.profiles where id = '00000000-0000-0000-0000-00000000000e') = 10 + :easy_pts,
+  'a negative quiz score counts as 0');
+delete from public.progress where user_id = '00000000-0000-0000-0000-00000000000e' and item_key = 'a:two-pointers';
+select pg_temp.expect((select points from public.profiles where id = '00000000-0000-0000-0000-00000000000e') = :easy_pts,
+  'removing progress lowers the points');
+reset role;
+select pg_temp.expect((select points = :a_points_before and solved = :a_solved_before from public.profiles where id = '00000000-0000-0000-0000-00000000000a'),
+  'another learner''s points are unaffected');
+
+-- Articles and quizzes an admin published count; drafts do not.
+insert into public.content_items (module_id, slug, title, body, published, quiz)
+  values ('dbms', 'extra-one', 'Extra', 'body', true, '[{"q":"a"},{"q":"b"}]');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000e');
+set role authenticated;
+insert into public.progress (user_id, item_key, score, max_score) values
+  ('00000000-0000-0000-0000-00000000000e', 'a:x/dbms/extra-one', null, null),
+  ('00000000-0000-0000-0000-00000000000e', 'q:x/dbms/extra-one', 9, 9),
+  ('00000000-0000-0000-0000-00000000000e', 'a:x/dbms/draft-one', null, null);
+select pg_temp.expect((select points from public.profiles where id = '00000000-0000-0000-0000-00000000000e') = :easy_pts + 10 + 2 * 4,
+  'a published extra article and quiz count (quiz capped at its 2 questions); a draft does not');
+reset role;
+
+-- Streaks come from activity, and only recent days can be recorded.
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000e');
+set role authenticated;
+insert into public.activity (user_id, day, count) values
+  ('00000000-0000-0000-0000-00000000000e', (now() at time zone 'UTC')::date, 2),
+  ('00000000-0000-0000-0000-00000000000e', (now() at time zone 'UTC')::date - 1, 1);
+insert into public.activity (user_id, day, count) values
+  ('00000000-0000-0000-0000-00000000000e', (now() at time zone 'UTC')::date - 2, 1),
+  ('00000000-0000-0000-0000-00000000000e', (now() at time zone 'UTC')::date - 30, 1),
+  ('00000000-0000-0000-0000-00000000000e', (now() at time zone 'UTC')::date + 5, 1)
+  on conflict (user_id, day) do update set count = excluded.count;
+select pg_temp.expect((select count(*) from public.activity where user_id = '00000000-0000-0000-0000-00000000000e') = 2,
+  'activity for old or future days is skipped (no backfilled streaks)');
+select pg_temp.expect((select streak = 2 and longest_streak = 2 from public.profiles where id = '00000000-0000-0000-0000-00000000000e'),
+  'the streak is counted from activity');
+update public.profiles set streak = 40 where id = '00000000-0000-0000-0000-00000000000e';
+update public.activity set day = day - 10 where user_id = '00000000-0000-0000-0000-00000000000e';
+select pg_temp.expect((select count(*) from public.activity where user_id = '00000000-0000-0000-0000-00000000000e'
+  and day >= (now() at time zone 'UTC')::date - 1) = 2 and (select streak from public.profiles where id = '00000000-0000-0000-0000-00000000000e') = 2,
+  'activity cannot be moved to other days, and the streak cannot be set directly');
+select pg_temp.expect(((public.my_rank())->>'points')::int = :easy_pts + 18 and ((public.my_rank())->>'streak')::int = 2, 'my_rank returns your counted points and streak');
+do $$ begin
+  begin
+    perform public.recompute_all_stats();
+    raise exception 'RLS TEST FAILED: a learner could call recompute_all_stats';
+  exception when insufficient_privilege then raise notice 'ok: learners cannot call recompute_all_stats';
+  end;
+  begin
+    perform public.recompute_user_stats('00000000-0000-0000-0000-00000000000a');
+    raise exception 'RLS TEST FAILED: a learner could call recompute_user_stats';
+  exception when insufficient_privilege then raise notice 'ok: learners cannot call recompute_user_stats';
+  end;
+  begin
+    insert into public.item_points (item_key, kind, points) values ('p:my-own-item', 'problem', 100000);
+    raise exception 'RLS TEST FAILED: a learner could add to the item list';
+  exception when insufficient_privilege then raise notice 'ok: learners cannot change the item list';
+  end;
+end $$;
+reset role;
+
+-- Older history (written before these rules) still counts for the longest streak; a streak
+-- that was missed shows as 0 publicly even before the learner comes back.
+insert into public.activity (user_id, day, count)
+  select '00000000-0000-0000-0000-00000000000e', (now() at time zone 'UTC')::date - d, 1 from generate_series(20, 24) d;
+select pg_temp.expect((select streak = 2 and longest_streak = 5 from public.profiles where id = '00000000-0000-0000-0000-00000000000e'),
+  'the longest streak is the longest run of active days');
+delete from public.activity where user_id = '00000000-0000-0000-0000-00000000000e' and day >= (now() at time zone 'UTC')::date - 1;
+select pg_temp.expect((select streak = 0 and longest_streak = 5 from public.profiles where id = '00000000-0000-0000-0000-00000000000e'),
+  'removing activity lowers the streak');
+update public.profiles set streak = 7 where id = '00000000-0000-0000-0000-00000000000e';
+select pg_temp.as_user('');
+set role anon;
+select pg_temp.expect((select streak from public.public_profiles where id = '00000000-0000-0000-0000-00000000000e') = 0,
+  'a streak with a missed day shows as 0 on the public profile');
+select pg_temp.expect((select count(*) from public.item_points) > 500, 'visitors can read the item list');
+reset role;
 
 -- Every table in public has row level security on
 select pg_temp.expect(not exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace

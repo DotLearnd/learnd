@@ -9,6 +9,7 @@
     "test": "tsx --test tests/*.test.ts",
     "lint": "tsc --noEmit",
     "e2e": "playwright test",
+    "gen:points": "node scripts/build-content.mjs && tsx scripts/gen-item-points.ts",
     "predev": "node scripts/build-content.mjs && tsx scripts/check-modules.ts",
     "prebuild": "node scripts/build-content.mjs && tsx scripts/check-modules.ts",
     "pretest": "node scripts/build-content.mjs && tsx scripts/check-modules.ts"

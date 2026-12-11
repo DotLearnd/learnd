@@ -84,8 +84,18 @@ export async function signOut() {
 }
 
 // ---------- sync ----------
-// One row per user holds the profile fields used by the leaderboard and public
-// profiles; progress and activity live in their own tables.
+// One row per user holds the profile fields; progress and activity live in their own tables.
+// Points, streaks and the solved count on the profile are counted by the database from the
+// progress and activity rows (supabase/migrations/*_server_points.sql), so they are never sent.
+
+/** This browser's time zone, so the database counts streak days the way the learner sees them. */
+export function browserTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  } catch {
+    return 'UTC';
+  }
+}
 
 export async function loadCloud(userId: string): Promise<State | null> {
   const sb = supabase();
@@ -130,7 +140,7 @@ export async function loadCloud(userId: string): Promise<State | null> {
   };
 }
 
-export async function saveCloud(userId: string, s: State, stats: { points: number; streak: number; longest: number; solved: number }) {
+export async function saveCloud(userId: string, s: State) {
   const sb = supabase();
   if (!sb) return;
   const p = s.profile;
@@ -149,10 +159,7 @@ export async function saveCloud(userId: string, s: State, stats: { points: numbe
     is_public: p.isPublic,
     plan_start_day: p.planStart?.day ?? null,
     plan_start_minutes: p.planStart?.minutes ?? null,
-    points: stats.points,
-    streak: stats.streak,
-    longest_streak: stats.longest,
-    solved: stats.solved,
+    time_zone: browserTimeZone(),
     updated_at: s.updatedAt,
   };
   const progress = Object.entries(s.done).map(([k, e]) => ({ user_id: userId, item_key: k, done_at: e.at, score: e.score ?? null, max_score: e.of ?? null }));

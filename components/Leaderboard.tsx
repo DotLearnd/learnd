@@ -3,11 +3,15 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useStore } from './Store';
 import { cloudEnabled, fetchLeaderboard, type LeaderRow } from '@/lib/supabase';
-import { myRank } from '@/lib/community';
+import { myRank, type MyRank } from '@/lib/community';
 
-/** The learner's own place: rank (when public), points, streak and badges. */
-function MyCard({ rank }: { rank: { rank: number | null; of: number } | null }) {
-  const { state, user, points, streak, badges } = useStore();
+/** The learner's own place: rank (when public), points, streak and badges. Signed in, the
+ *  points and streak are the ones the database counted, the same numbers the board shows. */
+function MyCard({ rank }: { rank: MyRank | null }) {
+  const store = useStore();
+  const { state, user, badges } = store;
+  const points = user && rank?.points != null ? rank.points : store.points;
+  const streak = user && rank?.streak != null ? rank.streak : store.streak;
   const earned = badges.filter(b => b.earned).length;
   const handle = state.profile.handle;
   const label = !cloudEnabled ? 'Local' : !user ? 'Not signed in' : !state.profile.isPublic ? 'Private' : rank?.rank ? `#${rank.rank}` : rank ? 'Unranked' : '…';
@@ -32,7 +36,7 @@ export function Leaderboard() {
   const { state, user, points, streak, sync } = useStore();
   const [rows, setRows] = useState<LeaderRow[] | null>(null);
   const [err, setErr] = useState(false);
-  const [rank, setRank] = useState<{ rank: number | null; of: number } | null>(null);
+  const [rank, setRank] = useState<MyRank | null>(null);
   useEffect(() => {
     if (!cloudEnabled) return;
     fetchLeaderboard().then(setRows).catch(() => setErr(true));
