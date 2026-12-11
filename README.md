@@ -47,25 +47,25 @@ npm start          # serve out/ to try the installable app and offline mode
 
 Do these once, in order. Each step says where to click. Nothing here costs money on the free tiers. Keep every key and password out of the code and out of chat; they only go into the dashboards named below.
 
-**1. Create the Supabase project.** Sign up at supabase.com and create a new project. Pick the region closest to your users (Mumbai for India) and save the database password somewhere safe.
+**1. The Supabase project.** Already created: `https://dxnbmqaezqgsqsouqshb.supabase.co` (Mumbai is the best region for India if you ever make a new one).
 
-**2. Create the tables.** Open **SQL Editor → New query**, paste all of [`supabase/schema.sql`](supabase/schema.sql) and press **Run**. It is safe to run again whenever the file changes; it never deletes your data.
+**2. The tables (automatic).** The tables, security rules and functions live in [`supabase/migrations/`](supabase/migrations). With the Supabase GitHub integration connected to this repo, open **Project Settings → Integrations → GitHub**, set the working directory to `.` (the repo root, where the `supabase` folder is), set the production branch to `main` and turn on **Deploy to production**. Every merge to `main` then applies any new migration file. To change the database later, add a new file in `supabase/migrations/` (named `YYYYMMDDHHMMSS_what_changed.sql`) and copy the same change into [`supabase/schema.sql`](supabase/schema.sql), which is the readable full picture. If the integration is not on, you can still paste `supabase/schema.sql` into **SQL Editor → New query** and press **Run**; it is safe to run again and never deletes data.
 
-**3. Copy the two public values.** Open **Project Settings → API** (or **Data API**) and copy the **Project URL** and the **anon public** key. For local development, create `.env.local` in this folder (git ignores it) from [`.env.example`](.env.example):
+**3. The two public values.** The site uses the **Project URL** and the **publishable** key (Supabase's new name for the old *anon public* key). Both are meant to be public, and the Pages workflow already has them. To override them, add repository **variables** (not secrets) named `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` under **Settings → Secrets and variables → Actions → Variables**. For local development, create `.env.local` in this folder (git ignores it) from [`.env.example`](.env.example):
 
 ```
-NEXT_PUBLIC_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_SUPABASE_URL=https://dxnbmqaezqgsqsouqshb.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-publishable-key
 ```
 
-The anon key is meant to be public. Every table has row-level security: people can only write their own rows, private profiles stay hidden, banned users cannot post, and nobody can make themselves an admin.
+Every table has row-level security: people can only write their own rows, private profiles stay hidden, banned users cannot post, reports are visible only to their author and admins, and nobody can make themselves an admin. `supabase/tests/run-rls-tests.sh` checks all of this against a throwaway local Postgres (24 checks; run it as a normal user, not root).
 
 **4. Turn on sign-in.**
 - **Email** works out of the box. Supabase's built-in mail sender is rate limited and only for testing, so before launch add your own SMTP under **Authentication → Emails → SMTP settings** (Resend's free tier works; see step 9).
 - **Google**: in Google Cloud Console create an OAuth client of type *Web application* and add `https://YOUR-PROJECT.supabase.co/auth/v1/callback` as an authorised redirect URI. Paste the client ID and secret into **Authentication → Providers → Google**.
 - **GitHub**: in GitHub **Settings → Developer settings → OAuth Apps → New OAuth App**, use the same callback address. Paste the client ID and secret into **Authentication → Providers → GitHub**.
 
-**5. Set the redirect URLs.** In **Authentication → URL Configuration** set **Site URL** to your live address (for example `https://learnd.vercel.app`) and add these **Redirect URLs**: `http://localhost:3000/**` and `https://learnd.vercel.app/**` (use your real address).
+**5. Set the redirect URLs.** In **Authentication → URL Configuration** set **Site URL** to your live address `https://sachindots.github.io/learnd/` and add these **Redirect URLs**: `https://sachindots.github.io/learnd/**` and `http://localhost:3000/**`. Without this, Google, GitHub and email sign-in send people back to the wrong address.
 
 **6. Make yourself the admin.** Sign in to the site once, then in **SQL Editor** run (with your own email):
 
@@ -86,7 +86,7 @@ supabase secrets set CRON_SECRET=make-up-a-long-random-string \
   VAPID_PUBLIC_KEY=your-public-key VAPID_PRIVATE_KEY=your-private-key \
   VAPID_SUBJECT=mailto:you@example.com \
   RESEND_API_KEY=your-resend-key REMINDER_FROM="LearnD <reminders@yourdomain.com>" \
-  SITE_URL=https://learnd.vercel.app
+  SITE_URL=https://sachindots.github.io/learnd
 supabase functions deploy reminders --no-verify-jwt
 ```
 
@@ -96,22 +96,16 @@ You can also set the secrets in the dashboard under **Edge Functions → Secrets
 
 **10. Run the reminders every hour.** In **SQL Editor** paste the block at the bottom of [`supabase/functions/reminders/index.ts`](supabase/functions/reminders/index.ts), replace `PASTE-THE-SAME-CRON_SECRET` with your `CRON_SECRET` and `YOUR-PROJECT` with your project ref, and run it. It turns on `pg_cron` and `pg_net`, stores the secret in Vault and schedules the call at minute 0 of every hour. Each learner gets their reminder at the hour they chose in Settings, in their own time zone, only if they have not studied yet that day; on Sundays they get the weekly summary instead if they turned it on.
 
-**11. Put it online with Vercel (free).**
-1. Sign in to vercel.com with GitHub and choose **Add New → Project → Import** this repository (it can stay private).
-2. Framework: Next.js (detected). Leave the build settings as they are.
-3. Under **Environment Variables** add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (the public key from step 7). Never add the VAPID private key, the Resend key or the service role key here.
-4. Press **Deploy**. Every push to `main` deploys again. If your address is not `learnd.vercel.app`, update step 5 and `SITE_URL` in step 8.
+**11. It is online with GitHub Pages (free).** The workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds the site and publishes it on every push to `main`, at `https://sachindots.github.io/learnd/`. Pages must be set to **Settings → Pages → Source: GitHub Actions**. For phone notifications, add the VAPID public key from step 7 as a repository variable named `NEXT_PUBLIC_VAPID_PUBLIC_KEY` and run the workflow again from the **Actions** tab. Never put the VAPID private key, the Resend key or the service role key in the repo, in variables or in chat; they go only into Supabase's **Edge Functions → Secrets**.
 
 **12. Check it.** Sign in, open **Settings → Reminders**, turn on phone notifications and email, and pick the current hour; within the hour you should get a nudge (only if you have not studied today). In **SQL Editor**, `select * from cron.job_run_details order by start_time desc limit 5;` shows whether the hourly job ran.
 
 **About the AI features.** The mock interview and resume review need no setup from you. Each learner pastes their own key from Anthropic (console.anthropic.com) or an OpenAI-compatible service. The key is stored only in their browser and sent only to that provider, never to Supabase or to you.
 
-**GitHub Pages instead (after launch).** GitHub Pages needs a public repository on a free plan. When the repo goes public, open **Settings → Pages**, choose **GitHub Actions** as the source, add the Supabase values (and `NEXT_PUBLIC_VAPID_PUBLIC_KEY`) as repository **variables**, then run the **Deploy to GitHub Pages** workflow from the Actions tab. The site will be at `https://USERNAME.github.io/learnd/`; add that address to Supabase's redirect URLs.
-
 ## Free-tier notes (checked December 2026)
 
 - Supabase free: 50,000 monthly active users, 500 MB database, 5 GB egress, 2 active projects. A free project pauses after a week with no activity; opening the dashboard wakes it.
-- Vercel Hobby: free with 100 GB of transfer a month. Hobby is meant for personal, non-commercial projects, which fits a free site with no ads.
+- GitHub Pages: free for public repositories, with a soft limit of 100 GB of transfer a month and a 1 GB site size (LearnD is about 35 MB).
 - LearnD is a static site, so hosting costs nothing per visitor; only sign-in, sync, community features and reminders touch Supabase.
 - Supabase Edge Functions on the free plan include a monthly allowance of invocations far above the roughly 720 a month the hourly reminder job uses.
 - Resend's free tier has daily and monthly sending limits; check its pricing page before a big launch.
