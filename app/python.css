@@ -1,0 +1,88 @@
+/* Python playground and exercises (/code/). Colours come only from the theme variables. */
+.page.wide { max-width: 1320px; }
+
+.py-bench { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 980px) { .py-bench { grid-template-columns: minmax(0, 1fr); } }
+
+.py-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.py-toolbar .spacer { flex: 1; }
+.py-keys { margin: 6px 0 10px; }
+
+/* editor: a transparent textarea over highlighted code, with a line-number gutter */
+.py-editor { --py-lh: 22px; --py-pad: 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); overflow: hidden; transition: border-color 0.15s; }
+.py-editor:focus-within { border-color: var(--gold-line); box-shadow: 0 0 0 3px var(--gold-soft); }
+.py-gutter { overflow: hidden; background: var(--surface-2); border-right: 1px solid var(--border); color: var(--faint); font: 13px/var(--py-lh) var(--mono); text-align: right; user-select: none; }
+.py-gutter-in { padding: var(--py-pad) 10px var(--py-pad) 12px; min-width: 3.2em; }
+.py-gutter-in > div { height: var(--py-lh); }
+.py-gutter .cur { color: var(--gold-ink); font-weight: 700; }
+.py-gutter .err { color: var(--red); font-weight: 700; }
+.py-surface { position: relative; overflow: hidden; min-width: 0; }
+.py-layer { position: absolute; top: 0; left: 0; min-width: 100%; pointer-events: none; will-change: transform; }
+.py-mark { position: absolute; left: 0; right: 0; height: var(--py-lh); }
+.py-mark.cur { background: var(--gold-soft); box-shadow: inset 3px 0 0 var(--gold); }
+.py-mark.err { background: color-mix(in srgb, var(--red) 14%, transparent); box-shadow: inset 3px 0 0 var(--red); }
+.py-hl, .py-input { margin: 0; padding: var(--py-pad); font: 14px/var(--py-lh) var(--mono); white-space: pre; tab-size: 4; letter-spacing: 0; word-spacing: 0; }
+.py-hl { position: relative; color: var(--text); background: none; }
+.py-hl code { font: inherit; padding: 0; background: none; border: 0; color: inherit; }
+textarea.py-input {
+  position: relative; display: block; width: 100%; min-height: 380px; height: 420px; resize: vertical; overflow: auto;
+  border: 0; border-radius: 0; background: transparent; color: transparent; caret-color: var(--text); box-shadow: none; outline: none;
+}
+textarea.py-input:focus { box-shadow: none; border: 0; }
+textarea.py-input::selection { background: var(--gold-line); color: transparent; }
+
+.py-stdin summary { cursor: pointer; font-family: var(--mono); font-size: 0.84rem; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.py-stdin summary:hover { color: var(--text); }
+.py-stdin textarea { margin-top: 8px; font-family: var(--mono); font-size: 13px; }
+
+/* right side: status, panel switcher, panels */
+.py-status { margin: 0 0 10px; min-height: 1.5em; font-family: var(--mono); font-size: 0.84rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.py-status.busy { color: var(--text); }
+.py-status.busy::before { content: ''; content: '' / ''; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; animation: py-pulse 1s ease-in-out infinite; }
+@keyframes py-pulse { 50% { opacity: 0.25; transform: scale(0.7); } }
+.py-panel { margin-top: 10px; padding: 14px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); min-height: 260px; }
+
+.py-out { margin: 0; padding: 10px 12px; max-height: 380px; overflow: auto; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface-2); color: var(--text); font: 13px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.py-stderr { color: var(--red); }
+
+.py-error { padding: 12px 14px; border: 1px solid var(--red); border-radius: var(--r); background: color-mix(in srgb, var(--red) 9%, transparent); }
+.py-error-title { font-family: var(--mono); color: var(--red); }
+.py-error-msg { margin: 6px 0 0; font-family: var(--mono); font-size: 0.88rem; overflow-wrap: anywhere; }
+.py-hint { margin: 10px 0 0; font-size: 0.92rem; }
+.py-hint-label { display: inline-block; margin-right: 6px; padding: 0 6px; border: 1px solid var(--gold-line); border-radius: var(--r); background: var(--gold-soft); color: var(--gold-ink); font-family: var(--mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.py-tb { margin-top: 10px; }
+.py-tb summary { cursor: pointer; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.py-tb pre { margin: 6px 0 0; padding: 8px 10px; overflow: auto; border-radius: var(--r); background: var(--surface-2); font: 12.5px/1.5 var(--mono); }
+
+.py-vars td, .py-vars th { padding: 6px 8px; font-size: 0.86rem; vertical-align: top; }
+.py-val { overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.py-step-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+input[type='range'].py-scrub { flex: 1 1 140px; width: auto; min-width: 120px; }
+.py-step-where { margin: 0; font-family: var(--mono); font-size: 0.88rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.py-test-sum { margin: 0; font-family: var(--mono); font-weight: 700; }
+.py-test-sum.ok { color: var(--green); }
+.py-test-sum.bad { color: var(--red); }
+.py-tests { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.py-tests li { padding: 9px 11px; border: 1px solid var(--border); border-left: 3px solid var(--green); border-radius: var(--r); background: var(--surface-2); }
+.py-tests li.fail { border-left-color: var(--red); }
+.py-call { font-size: 0.84rem; overflow-wrap: anywhere; }
+.py-test-io { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 10px; margin-top: 6px; }
+.py-test-io code { overflow-wrap: anywhere; }
+.py-test-err { color: var(--red); font-family: var(--mono); font-size: 0.84rem; overflow-wrap: anywhere; }
+.py-solved { margin: 0 0 12px; padding: 9px 12px; border: 1px solid var(--green); border-radius: var(--r); color: var(--green); font-family: var(--mono); font-weight: 700; animation: rise 0.35s ease both; }
+
+/* /code/ list */
+.py-play-card { display: flex; align-items: center; gap: 14px; margin-top: 18px; color: var(--text); }
+.py-play-ic { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border: 1px solid var(--gold-line); border-radius: var(--r); background: var(--gold-soft); color: var(--gold-ink); }
+.py-done { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border: 1.5px solid var(--border); border-radius: var(--r); color: var(--surface); }
+.py-done.on { background: var(--green); border-color: var(--green); }
+.py-prompt { max-width: 80ch; margin-bottom: 16px; }
+.py-prompt p { margin: 0 0 0.8em; }
+.code-tabs .tabbar .try-py { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; }
+.code-tabs .try-py + .copy { margin-left: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .py-status.busy::before, .py-solved { animation: none; }
+}

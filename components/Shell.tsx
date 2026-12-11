@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useStore } from './Store';
 import { Prompt, Reveal } from './Motion';
-import { IHome, IBook, IPath, ICode, ICalendar, IChart, ITrophy, ISettings, ISun, IMoon, IMenu, IFlame, IStar, ISearch, IBuilding, IMic, IFile, IShield, Logo } from './icons';
+import { IHome, IBook, IPath, ICode, ICalendar, IChart, ITrophy, ISettings, ISun, IMoon, IMenu, IFlame, IStar, ISearch, IBuilding, IMic, IFile, IShield, ITerminal, Logo } from './icons';
 import { useMe } from './useMe';
 
 type NavItem = { href: string; label: string; icon: typeof IHome };
@@ -17,6 +17,7 @@ const NAV_PREPARE: NavItem[] = [
   { href: '/learn/', label: 'Learn', icon: IBook },
   { href: '/learn/dsa/', label: 'DSA path', icon: IPath },
   { href: '/practice/', label: 'Practice', icon: ICode },
+  { href: '/code/', label: 'Python', icon: ITerminal },
   { href: '/companies/', label: 'Companies', icon: IBuilding },
   { href: '/mock/', label: 'Mock interview', icon: IMic },
   { href: '/resume/', label: 'Resume', icon: IFile },

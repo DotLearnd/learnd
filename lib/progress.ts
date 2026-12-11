@@ -2,6 +2,7 @@
 // so it runs the same in tests, in the browser and when merging with the database.
 import { ARTICLES, ALL_ITEMS, PROBLEMS, STEPS, POINTS, pointsForItem, keyFor, type Level } from './dsa';
 import { MODULE_CONTENT, moduleArticles, moduleKey, parseModuleKey, hasContent } from './modules';
+import { pointsForPyKey } from './py-exercises';
 
 export interface Profile {
   name: string;
@@ -127,6 +128,7 @@ export function points(s: State): number {
     if (key.startsWith('a:')) total += POINTS.article;
     else if (key.startsWith('q:')) total += (e.score || 0) * POINTS.quizCorrect;
     else if (key === 'placement') total += POINTS.placement;
+    else if (key.startsWith('py:')) total += pointsForPyKey(key);
     else if (key.startsWith('p:')) {
       const item = ALL_ITEMS.find(i => i.key === key.slice(2));
       if (item) total += pointsForItem(item);
@@ -169,6 +171,7 @@ export function counts(s: State) {
     problems: keys.filter(k => problemKeys.has(k)).length,
     items: keys.filter(k => k.startsWith('p:')).length,
     quizzes: keys.filter(k => k.startsWith('q:')).length,
+    python: keys.filter(k => k.startsWith('py:')).length,
   };
 }
 

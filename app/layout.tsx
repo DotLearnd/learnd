@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import './terminal.css';
+import './python.css';
 import { StoreProvider } from '@/components/Store';
 import { Shell } from '@/components/Shell';
 import { ServiceWorker } from '@/components/ServiceWorker';

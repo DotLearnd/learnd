@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { useStore } from './Store';
 import { STEPS, ARTICLES, TAG_LABEL, keyFor } from '@/lib/dsa';
@@ -30,6 +31,7 @@ export function Practice() {
     <div className="page">
       <h1 style={{ marginBottom: 4 }}>Practice</h1>
       <p className="muted">Every problem in the path. Solve it on LeetCode, then tick it here. Points: Easy 10, Medium 20, Hard 30.</p>
+      <p className="small muted" style={{ marginTop: -6 }}>Want to write and test code right here? Try the <Link href="/code/">Python exercises</Link>: they run in your browser and check your answer.</p>
       <div className="filters">
         <input type="search" placeholder="Search problems" value={q} onChange={e => setQ(e.target.value)} aria-label="Search problems" />
         <select value={diff} onChange={e => setDiff(e.target.value)} aria-label="Difficulty"><option value="all">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
