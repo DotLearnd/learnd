@@ -49,11 +49,11 @@ export function Logo({ size = 30 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
       <defs>
         <linearGradient id="lg-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f1d88f" />
-          <stop offset="1" stopColor="#c99a35" />
+          <stop offset="0" stopColor="#8fe0d2" />
+          <stop offset="1" stopColor="#2f9e8c" />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="15" fill="#0d0d0f" />
+      <rect width="64" height="64" rx="15" fill="#10151a" />
       <rect x="1" y="1" width="62" height="62" rx="14" fill="none" stroke="url(#lg-gold)" strokeOpacity="0.55" strokeWidth="2" />
       <path d="M19 14v32h12c9.4 0 16-6.4 16-16 0-6.3-3-11.3-7.8-13.9" fill="none" stroke="url(#lg-gold)" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="40.5" cy="16.5" r="3.6" fill="url(#lg-gold)" />

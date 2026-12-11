@@ -102,7 +102,7 @@ export function confetti(count = 90, x = window.innerWidth - 140, y = window.inn
   if (!ctx) { c.remove(); return; }
   ctx.scale(dpr, dpr);
   const css = getComputedStyle(document.documentElement);
-  const colors = [css.getPropertyValue('--gold').trim() || '#ffc940', css.getPropertyValue('--gold-2').trim() || '#ffd970', css.getPropertyValue('--green').trim() || '#7ee2a8', '#ffffff'];
+  const colors = [css.getPropertyValue('--gold').trim() || '#4fb8a6', css.getPropertyValue('--gold-2').trim() || '#6fcab9', css.getPropertyValue('--green').trim() || '#9ad37e', '#ffffff'];
   const glyphs = ['{', '}', '0', '1', '<', '>', '+', '*', ''];
   const parts = Array.from({ length: count }, () => {
     const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.6;

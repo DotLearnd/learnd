@@ -95,18 +95,18 @@ function summary(u: Due) {
   const close = quiet ? 'A new week starts tomorrow. Ten minutes a day adds up fast.' : u.done_today ? 'Nice work this week.' : "You haven't studied yet today; there is still time to add one more day.";
   const body = quiet ? close : `${gained != null ? `+${gained} points, ` : ''}${u.week_articles} articles, ${u.week_problems} problems. Streak: ${u.streak}.`;
   const text = `Hi ${firstName(u.name)},\n\nHere is your week on LearnD:\n\n${lines.map(l => `- ${l}`).join('\n')}\n\n${close}\n\nSee your progress: ${SITE}/progress/\n\nTurn off these emails: ${settingsLink(u)}`;
-  const html = emailHtml(title, `<p>Hi ${esc(firstName(u.name))},</p><p>Here is your week on LearnD:</p><table role="presentation" cellpadding="6" style="border-collapse:collapse;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px">${lines.map(l => { const [k, v] = l.split(': '); return `<tr><td style="color:#a19e94">${esc(k)}</td><td style="color:#ffc940;font-weight:700">${esc(v)}</td></tr>`; }).join('')}</table><p>${esc(close)}</p>`, 'See my progress', `${SITE}/progress/`, u);
+  const html = emailHtml(title, `<p>Hi ${esc(firstName(u.name))},</p><p>Here is your week on LearnD:</p><table role="presentation" cellpadding="6" style="border-collapse:collapse;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px">${lines.map(l => { const [k, v] = l.split(': '); return `<tr><td style="color:#9aa8b0">${esc(k)}</td><td style="color:#4fb8a6;font-weight:700">${esc(v)}</td></tr>`; }).join('')}</table><p>${esc(close)}</p>`, 'See my progress', `${SITE}/progress/`, u);
   return { title, body, text, html, url: '/progress/' };
 }
 
 function emailHtml(title: string, inner: string, cta: string, href: string, u: Due) {
-  return `<!doctype html><html><body style="margin:0;background:#050505;color:#f1efe8;font-family:Inter,Segoe UI,Arial,sans-serif">
+  return `<!doctype html><html><body style="margin:0;background:#0d1114;color:#e6edf0;font-family:Inter,Segoe UI,Arial,sans-serif">
 <div style="max-width:520px;margin:0 auto;padding:28px 22px">
-<div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:20px;margin-bottom:18px">Learn<span style="color:#ffc940">D</span></div>
+<div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:20px;margin-bottom:18px">Learn<span style="color:#4fb8a6">D</span></div>
 <h1 style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;margin:0 0 14px">${esc(title)}</h1>
 <div style="font-size:15px;line-height:1.6">${inner}</div>
-<p style="margin:24px 0"><a href="${esc(href)}" style="background:#ffc940;color:#000;padding:11px 18px;text-decoration:none;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace;border-radius:4px">${esc(cta)}</a></p>
-<p style="font-size:12px;color:#66635c">You get this because you turned it on in LearnD settings. <a href="${esc(settingsLink(u))}" style="color:#a19e94">Unsubscribe</a></p>
+<p style="margin:24px 0"><a href="${esc(href)}" style="background:#4fb8a6;color:#061210;padding:11px 18px;text-decoration:none;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace;border-radius:4px">${esc(cta)}</a></p>
+<p style="font-size:12px;color:#66635c">You get this because you turned it on in LearnD settings. <a href="${esc(settingsLink(u))}" style="color:#9aa8b0">Unsubscribe</a></p>
 </div></body></html>`;
 }
 

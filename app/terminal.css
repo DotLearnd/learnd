@@ -48,7 +48,7 @@ input[type='search'], select, textarea, .check, .wizard-steps span, .skeleton, .
 .stat-pill { font-size: 0.84rem; }
 
 /* blinking caret */
-.caret { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 0.12em; vertical-align: -0.15em; background: var(--gold); animation: blink 1.05s steps(1) infinite; }
+.caret { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 0.12em; vertical-align: -0.15em; background: var(--gold); animation: blink-soft 1.3s ease-in-out infinite; }
 .caret.big { width: 0.5em; height: 0.12em; vertical-align: baseline; margin-left: 0.08em; }
 .prompt .caret { width: 7px; height: 14px; margin-left: 6px; vertical-align: -2px; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -163,15 +163,16 @@ input[type='search'], select, textarea, .check, .wizard-steps span, .skeleton, .
 .wizard-steps span.on { box-shadow: 0 0 10px -2px var(--gold); }
 
 /* ---------- scroll reveal (added by script, so content stays visible without it) ---------- */
-.rv { opacity: 0; transform: translateY(16px); }
-.rv.rv-in { opacity: 1; transform: none; transition: opacity 0.6s cubic-bezier(.2,.8,.2,1) var(--rv-delay, 0ms), transform 0.6s cubic-bezier(.2,.8,.2,1) var(--rv-delay, 0ms); }
+.rv { opacity: 0; transform: translateY(22px); }
+.rv.rv-in { opacity: 1; transform: none; transition: opacity 0.7s cubic-bezier(.22,.7,.2,1) var(--rv-delay, 0ms), transform 0.7s cubic-bezier(.22,.7,.2,1) var(--rv-delay, 0ms); }
 /* the card's own hover lift should not wait for the reveal delay */
 .rv.rv-in:hover { transition-delay: 0ms; }
 
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes flicker { 0%, 100% { transform: scale(1) rotate(-2deg); } 30% { transform: scale(1.08, 0.96) rotate(2deg); } 60% { transform: scale(0.96, 1.06) rotate(-1deg); } }
 @keyframes spin-in { from { transform: rotate(-90deg) scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 14px -2px var(--gold); } }
+@keyframes blink-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 10px -3px var(--gold); } }
 @keyframes unfold { from { opacity: 0; transform: scaleY(0.96) translateY(-6px); } to { opacity: 1; transform: none; } }
 @keyframes flash { 0% { background: var(--gold-soft); } 100% { background: transparent; } }
 @keyframes noteIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
@@ -248,7 +249,7 @@ input[type='search'], select, textarea, .check, .wizard-steps span, .skeleton, .
 .dg-dot { fill: var(--gold-2); stroke: var(--bg); stroke-width: 1.5; filter: drop-shadow(0 0 6px var(--gold)); }
 .diagram-svg path.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dg-draw 0.75s cubic-bezier(.3,.7,.3,1) forwards; }
 @keyframes dg-draw { to { stroke-dashoffset: 0; } }
-[data-theme='light'] .dg-node.to text { fill: #000; }
+[data-theme='light'] .dg-node.to text { fill: var(--on-gold); }
 [data-theme='light'] .dg-edge-cur path.glow { opacity: 0.3; }
 @media (prefers-reduced-motion: reduce) {
   .diagram-svg path.draw { animation: none; stroke-dashoffset: 0; }

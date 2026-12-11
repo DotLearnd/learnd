@@ -39,7 +39,7 @@ export function useTheme() {
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('learnd:theme', next); } catch {}
     const meta = document.querySelector('meta[name="theme-color"]');
-    meta?.setAttribute('content', next === 'dark' ? '#050505' : '#f6f5f0');
+    meta?.setAttribute('content', next === 'dark' ? '#0d1114' : '#f3f6f7');
     setTheme(next);
   };
   const toggle = () => set(theme === 'dark' ? 'light' : 'dark');
