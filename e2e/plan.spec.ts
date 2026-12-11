@@ -130,9 +130,11 @@ test.describe('Dashboard and planner', () => {
     await seed(page, onboardedState());
     await go(page, '/planner/');
     // The first days of a beginner plan can be reading only, so take the first problem anywhere in the plan.
-    const box = page.locator('.day input[type=checkbox]').first();
-    await expect(box, 'The plan has no problem to tick').toBeVisible();
-    await box.check();
+    const first = page.locator('.day input[type=checkbox]').first();
+    await expect(first, 'The plan has no problem to tick').toBeVisible();
+    // A ticked item leaves the plan (the rest moves up), so click it once by its own label.
+    const label = (await first.getAttribute('aria-label'))!;
+    await page.getByLabel(label, { exact: true }).click();
     await expect(page.getByText(/\+\d+ points/).first(), 'No points toast after ticking a plan item').toBeVisible();
     const s = await readState(page);
     expect(Object.keys(s.done).some(k => k.startsWith('p:')), 'Ticked item not saved').toBe(true);
