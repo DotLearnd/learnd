@@ -58,7 +58,11 @@ select pg_temp.as_user('');
 set role anon;
 select pg_temp.expect((select count(*) from public.leaderboard) = 1, 'leaderboard shows public profiles only');
 select pg_temp.expect((select count(*) from public.public_profiles where handle like 'bobby%') = 0, 'private profile hidden from public view');
-select pg_temp.expect((select count(*) from public.profiles) = 0, 'signed-out visitors cannot read the profiles table');
+do $$ begin
+  if (select count(*) from public.profiles) > 0 then raise exception 'FAIL: signed-out visitors can read the profiles table'; end if;
+  raise notice 'ok: signed-out visitors cannot read the profiles table';
+exception when insufficient_privilege then raise notice 'ok: signed-out visitors cannot read the profiles table';
+end $$;
 reset role;
 
 -- Comments: anyone reads, only the author edits or deletes, signed-out cannot post
