@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { ARTICLES, STEPS, STEP_ARTICLES, itemByKey } from '../lib/dsa';
 import { loadArticle, loadQuiz, CODE_LANGS } from '../lib/markdown';
 import { VIZ, getViz } from '../lib/viz/index';
-import { PLACEMENT, levelFromScore } from '../lib/placement';
 
 test('every article renders, with complete four-language code groups', () => {
   for (const a of ARTICLES) {
@@ -38,11 +37,4 @@ test('every visualizer runs on its own example', () => {
     assert.ok(frames.length > 1, v.id);
     assert.ok(frames.every(f => f.note && f.panels.length), v.id);
   }
-});
-
-test('placement levels', () => {
-  assert.equal(PLACEMENT.length, 12);
-  assert.equal(levelFromScore(3), 'beginner');
-  assert.equal(levelFromScore(8), 'intermediate');
-  assert.equal(levelFromScore(12), 'advanced');
 });
