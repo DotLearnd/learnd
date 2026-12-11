@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Every row of today's load passes schema and null checks, but the row count is 60% below the usual Thursday. What should a well-designed pipeline do?",
+    "options": ["Publish it, because every row is valid", "Block publishing and alert, because volume is anomalous compared with history", "Delete yesterday's data to match", "Retry the load ten times automatically and publish whatever arrives"],
+    "answer": 1,
+    "why": "Row-level validity does not mean the dataset is complete. A volume check against history before publishing catches missing data."
+  },
+  {
+    "q": "Two copies of an order differ only in ingested_at. Which approach removes the duplicate?",
+    "options": ["SELECT DISTINCT *", "GROUP BY every column", "ROW_NUMBER() partitioned by order_id, keeping rn = 1", "RANK() partitioned by order_id ordered by order_id, keeping rank 1"],
+    "answer": 2,
+    "why": "The rows are not identical, so DISTINCT and grouping by every column keep both. ROW_NUMBER picks exactly one row per order_id."
+  },
+  {
+    "q": "Why is log-based CDC (for example Debezium reading the PostgreSQL WAL) preferred over polling updated_at?",
+    "options": ["It captures hard deletes and every change in commit order, with low source load", "It does not need Kafka or any other transport", "It makes the source tables smaller", "It avoids the need for an initial snapshot"],
+    "answer": 0,
+    "why": "The transaction log already records every insert, update and delete in order. Polling cannot see deleted rows and depends on updated_at being maintained."
+  },
+  {
+    "q": "Salaries in a department are 90, 90, 80, 70. Which function returns 80 as the 'second highest salary' when filtered to 2?",
+    "options": ["ROW_NUMBER", "RANK", "NTILE(2)", "DENSE_RANK"],
+    "answer": 3,
+    "why": "DENSE_RANK gives 1, 1, 2, 3, so rank 2 is 80. RANK gives 1, 1, 3, 4 with no 2, and ROW_NUMBER returns the second 90."
+  },
+  {
+    "q": "A query uses WHERE ROW_NUMBER() OVER (PARTITION BY id ORDER BY ts DESC) = 1 and fails. Why?",
+    "options": ["ROW_NUMBER needs a GROUP BY", "Window functions are evaluated after WHERE, so filter in an outer query or with QUALIFY", "ROW_NUMBER cannot be ordered descending", "PARTITION BY only works on dates"],
+    "answer": 1,
+    "why": "SQL computes window functions after filtering rows, so they cannot appear in WHERE. Wrap the query and filter the result."
+  },
+  {
+    "q": "In the gaps-and-islands trick, why does login_date minus ROW_NUMBER() identify a streak?",
+    "options": ["Within a run of consecutive days, both values increase by 1 each row, so the difference stays constant", "ROW_NUMBER resets every week", "It converts dates into user ids", "It removes duplicate logins automatically"],
+    "answer": 0,
+    "why": "Consecutive dates and consecutive row numbers move in step, so their difference is the same for every day in the run and changes after a gap."
+  },
+  {
+    "q": "When applying a batch of CDC events with MERGE, why order by the log sequence number rather than a timestamp column?",
+    "options": ["Timestamps are not allowed in MERGE", "The log position reflects true commit order, so the real last change wins", "Log sequence numbers are smaller and faster to sort", "It avoids needing a primary key"],
+    "answer": 1,
+    "why": "Several changes can share a timestamp or carry clock skew. The log position is the database's own commit order."
+  },
+  {
+    "q": "What is the write-audit-publish pattern?",
+    "options": ["Write data directly to production and audit it monthly", "Publish data first, then write tests for it", "Write to a staging area, run quality checks, and only then swap the data into the table readers use", "Audit the source database before every write"],
+    "answer": 2,
+    "why": "Checking data before it becomes visible means bad data never reaches dashboards; failing checks block the publish step."
+  }
+]

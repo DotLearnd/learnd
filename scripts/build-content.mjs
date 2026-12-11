@@ -50,3 +50,75 @@ for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort()) {
 fs.mkdirSync(path.join(root, 'content/generated'), { recursive: true });
 fs.writeFileSync(path.join(root, 'content/generated/index.json'), JSON.stringify({ articles }, null, 1));
 console.log(`content: ${articles.length} articles, ${articles.reduce((a, b) => a + b.quiz, 0)} quiz questions`);
+
+// ---------- subject modules and company guides ----------
+// content/modules/<id>/ holds module.json, articles/<slug>.md and quizzes/<slug>.json.
+// Writers fill these folders over time, so anything missing or half-written is skipped
+// here (scripts/check-modules.ts reports the problems). Folders whose names start with
+// "_" are scratch space and are left out, unless LEARND_SAMPLES=1 is set (used to try
+// the engine with a sample module).
+const modRoot = path.join(root, 'content/modules');
+const withSamples = process.env.LEARND_SAMPLES === '1';
+const visible = name => !name.startsWith('.') && (withSamples || !name.startsWith('_'));
+const LEVELS = ['beginner', 'intermediate', 'advanced'];
+
+function readJson(file) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
+}
+
+const modules = [];
+const modDirs = fs.existsSync(modRoot)
+  ? fs.readdirSync(modRoot).filter(d => visible(d) && d !== 'dsa' && fs.statSync(path.join(modRoot, d)).isDirectory()).sort()
+  : [];
+for (const id of modDirs) {
+  const dirPath = path.join(modRoot, id);
+  const mod = readJson(path.join(dirPath, 'module.json'));
+  if (!mod || !Array.isArray(mod.sections)) continue;
+  const seen = new Set();
+  const sections = [];
+  for (const s of mod.sections) {
+    if (!s || !Array.isArray(s.articles)) continue;
+    const list = [];
+    for (const slug of s.articles) {
+      if (typeof slug !== 'string' || seen.has(slug) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) continue;
+      const file = path.join(dirPath, 'articles', slug + '.md');
+      if (!fs.existsSync(file)) continue;
+      seen.add(slug);
+      const { data, body } = parseFrontmatter(fs.readFileSync(file, 'utf8'));
+      const quiz = readJson(path.join(dirPath, 'quizzes', slug + '.json'));
+      list.push({
+        slug,
+        title: data.title || slug.replace(/-/g, ' '),
+        summary: data.summary || '',
+        level: LEVELS.includes(data.level) ? data.level : 'beginner',
+        minutes: Number(data.minutes) || 10,
+        quiz: Array.isArray(quiz) ? quiz.length : 0,
+        diagrams: [...body.matchAll(/^```(seq|flow)\s*$/gm)].length,
+      });
+    }
+    if (list.length) sections.push({ title: String(s.title || 'Articles'), blurb: String(s.blurb || ''), articles: list });
+  }
+  if (sections.length) modules.push({ id, sections });
+}
+fs.writeFileSync(path.join(root, 'content/generated/modules.json'), JSON.stringify({ modules }, null, 1));
+
+const compRoot = path.join(root, 'content/companies');
+const companies = [];
+if (fs.existsSync(compRoot)) {
+  for (const file of fs.readdirSync(compRoot).filter(f => f.endsWith('.md') && visible(f)).sort()) {
+    const { data } = parseFrontmatter(fs.readFileSync(path.join(compRoot, file), 'utf8'));
+    const id = file.replace(/\.md$/, '');
+    if (!data.name) continue;
+    companies.push({
+      id,
+      name: data.name,
+      group: data.group || '',
+      summary: data.summary || '',
+      updated: data.updated || '',
+      roles: (data.roles || '').split(',').map(s => s.trim()).filter(Boolean),
+    });
+  }
+}
+fs.writeFileSync(path.join(root, 'content/generated/companies.json'), JSON.stringify({ companies }, null, 1));
+const modArticles = modules.reduce((a, m) => a + m.sections.reduce((b, s) => b + s.articles.length, 0), 0);
+console.log(`content: ${modules.length} subject module(s) with ${modArticles} articles, ${companies.length} company guide(s)`);

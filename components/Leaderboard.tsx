@@ -3,20 +3,50 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useStore } from './Store';
 import { cloudEnabled, fetchLeaderboard, type LeaderRow } from '@/lib/supabase';
+import { myRank } from '@/lib/community';
+
+/** The learner's own place: rank (when public), points, streak and badges. */
+function MyCard({ rank }: { rank: { rank: number | null; of: number } | null }) {
+  const { state, user, points, streak, badges } = useStore();
+  const earned = badges.filter(b => b.earned).length;
+  const handle = state.profile.handle;
+  const label = !cloudEnabled ? 'Local' : !user ? 'Not signed in' : !state.profile.isPublic ? 'Private' : rank?.rank ? `#${rank.rank}` : rank ? 'Unranked' : '…';
+  return (
+    <div className="card lb-me section">
+      <div className="lb-me-rank">
+        <span className="label">Your rank</span>
+        <span className="big-number">{label}</span>
+        {rank?.rank && rank.of ? <span className="small muted">of {rank.of} learners</span> : null}
+      </div>
+      <div className="lb-me-stats">
+        <div><span className="label">Points</span><b>{points}</b></div>
+        <div><span className="label">Streak</span><b>{streak}</b></div>
+        <div><span className="label">Badges</span><b>{earned}/{badges.length}</b></div>
+      </div>
+      {user && handle ? <Link className="btn ghost sm" href={`/u/?h=${handle}`}>View profile</Link> : null}
+    </div>
+  );
+}
 
 export function Leaderboard() {
-  const { state, user, points, streak } = useStore();
+  const { state, user, points, streak, sync } = useStore();
   const [rows, setRows] = useState<LeaderRow[] | null>(null);
   const [err, setErr] = useState(false);
+  const [rank, setRank] = useState<{ rank: number | null; of: number } | null>(null);
   useEffect(() => {
     if (!cloudEnabled) return;
     fetchLeaderboard().then(setRows).catch(() => setErr(true));
   }, []);
+  useEffect(() => {
+    if (!cloudEnabled || !user || sync === 'saving') return;
+    myRank().then(setRank).catch(() => setRank(null));
+  }, [user, sync, state.profile.isPublic]);
   const me = state.profile.handle;
   return (
     <div className="page">
       <h1 style={{ marginBottom: 4 }}>Leaderboard</h1>
       <p className="muted">One global ranking by points. Only public profiles appear.</p>
+      <MyCard rank={rank} />
       {!cloudEnabled ? (
         <div className="empty">The leaderboard goes live once LearnD is connected to its database. Your points ({points}) are counted already.</div>
       ) : err ? (

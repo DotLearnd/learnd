@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A dashboard shows a progress bar for a long export job. Updates only flow from server to browser. Which technique is the simplest good fit?",
+    "options": ["Server-Sent Events", "WebSockets", "Short polling every 100 ms", "A CORS preflight"],
+    "answer": 0,
+    "why": "SSE is a one-way server-to-client stream over plain HTTP with automatic reconnection, which is exactly this case. WebSockets add two-way complexity that is not needed."
+  },
+  {
+    "q": "A React app on http://localhost:3000 calls an API on http://localhost:8000 and the browser reports a CORS error. The same request works in curl. Why?",
+    "options": ["curl uses HTTP/2", "The API is down for browsers only", "The browser enforces the same-origin policy and the API did not allow origin localhost:3000; curl does not apply CORS", "Port 8000 is blocked by the firewall"],
+    "answer": 2,
+    "why": "Different ports make different origins. CORS is enforced only by browsers, so the server must return Access-Control-Allow-Origin for the frontend's origin."
+  },
+  {
+    "q": "Which browser request triggers a CORS preflight OPTIONS request?",
+    "options": ["A GET for an image", "A PUT with a JSON body and an Authorization header", "A plain form POST with application/x-www-form-urlencoded", "A top-level navigation by clicking a link"],
+    "answer": 1,
+    "why": "PUT, a JSON content type and custom headers like Authorization are not 'simple', so the browser asks permission first with a preflight."
+  },
+  {
+    "q": "What does Cache-Control: no-cache mean?",
+    "options": ["Never store the response anywhere", "Only CDNs may store it", "Store it for one hour", "The response may be stored, but must be revalidated with the server before each use"],
+    "answer": 3,
+    "why": "no-cache forces revalidation (often via ETag and 304). no-store is the directive that forbids storing at all."
+  },
+  {
+    "q": "A client sends If-None-Match: \"v42\" and the resource has not changed. What should the server return?",
+    "options": ["200 with the full body", "304 Not Modified with no body", "204 No Content", "412 Precondition Failed"],
+    "answer": 1,
+    "why": "304 tells the client its cached copy (tagged v42) is still valid, saving the cost of sending the body again."
+  },
+  {
+    "q": "You need to send /api/* to one group of servers and everything else to another. Which load balancer type is required?",
+    "options": ["Layer 7, because routing depends on the HTTP path", "Layer 4, because it is faster", "Either; both can read the URL path", "Neither; this must be done in DNS"],
+    "answer": 0,
+    "why": "The path is inside the HTTP request, which only a layer 7 balancer parses. Layer 4 sees just IP addresses and ports."
+  },
+  {
+    "q": "Why is cursor pagination (?after=1042) often preferred over offset pagination (?page=500) for large, changing lists?",
+    "options": ["Cursors are required by REST", "Offsets cannot be cached", "Cursors stay fast by seeking from an indexed key and do not skip or repeat rows when items are inserted", "Offset pagination only works with GraphQL"],
+    "answer": 2,
+    "why": "A large offset makes the database walk past many rows, and inserts shift pages. A cursor seeks directly from the last seen key."
+  },
+  {
+    "q": "A team stores user sessions in each app server's memory and enables sticky sessions. What is the main drawback?",
+    "options": ["Sticky sessions disable TLS", "Load can become uneven and users lose their sessions when their server fails", "Sticky sessions require WebSockets", "Requests become non-idempotent"],
+    "answer": 1,
+    "why": "Pinning users to servers breaks even distribution and failover. A shared session store or stateless tokens lets any server handle any request."
+  }
+]

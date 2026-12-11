@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Find the next term: 5, 11, 23, 47, 95, ?",
+    "options": ["190", "191", "189", "187"],
+    "answer": 1,
+    "why": "Each term is the previous term × 2 + 1: 95 × 2 + 1 = 191."
+  },
+  {
+    "q": "If PAPER is coded as QBQFS, how is PENCIL coded?",
+    "options": ["QFODJM", "QFOEJM", "OFODJM", "QEODJM"],
+    "answer": 0,
+    "why": "Each letter moves forward by one: P→Q, E→F, N→O, C→D, I→J, L→M, giving QFODJM."
+  },
+  {
+    "q": "X is the son of Y. Y is the sister of Z. Z is the father of W. How is X related to W?",
+    "options": ["Brother", "Nephew", "Cousin", "Uncle"],
+    "answer": 2,
+    "why": "X's mother Y and W's father Z are siblings, so X and W are cousins."
+  },
+  {
+    "q": "A person walks 10 m south, turns left and walks 6 m, then turns left again and walks 18 m. How far and in which direction is the person from the start?",
+    "options": ["8 m north", "10 m north-west", "14 m north-east", "10 m north-east"],
+    "answer": 3,
+    "why": "Facing south, a left turn faces east (6 m east), and the next left faces north. Net: 6 m east and 18 - 10 = 8 m north, so √(36 + 64) = 10 m north-east."
+  },
+  {
+    "q": "Statements: All pens are books. No book is a chair. Conclusions: I. No pen is a chair. II. Some books are pens. Which follow?",
+    "options": ["Only I follows", "Only II follows", "Both I and II follow", "Neither follows"],
+    "answer": 2,
+    "why": "Pens lie inside books and books share nothing with chairs, so no pen is a chair. And since all pens are books, some books are pens."
+  },
+  {
+    "q": "Five people sit in a row facing north. O is at the left end and Q at the right end. P sits between O and N. M is immediately to the right of N. Who sits in the middle?",
+    "options": ["N", "P", "M", "O"],
+    "answer": 0,
+    "why": "O is in seat 1 and Q in seat 5. N and M are adjacent with M on the right, and P is left of N, so P = 2, N = 3, M = 4. N is in the middle."
+  },
+  {
+    "q": "What is the value of the integer n? Statement I: n is a prime number between 20 and 30. Statement II: n is odd and between 26 and 30.",
+    "options": ["I alone is sufficient", "II alone is sufficient", "Each alone is sufficient", "Both together are needed"],
+    "answer": 3,
+    "why": "I allows 23 or 29; II allows 27 or 29. Neither alone fixes n, but together only 29 fits both."
+  },
+  {
+    "q": "Find the next letter: Z, X, U, Q, L, ?",
+    "options": ["G", "E", "F", "H"],
+    "answer": 2,
+    "why": "Positions 26, 24, 21, 17, 12 fall by 2, 3, 4, 5, so the next falls by 6 to position 6, which is F."
+  }
+]

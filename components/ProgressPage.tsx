@@ -5,6 +5,10 @@ import { counts, stepProgress } from '@/lib/progress';
 import { ARTICLES, PROBLEMS, STEPS } from '@/lib/dsa';
 import { Heatmap, Badges } from './ProgressBits';
 import { CountUp } from './Motion';
+import { MODULE_CONTENT, allModuleArticles, moduleProgress } from '@/lib/modules';
+import { moduleInfo } from '@/lib/catalog';
+
+const QUIZ_TOTAL = ARTICLES.filter(a => a.quiz).length + allModuleArticles.filter(a => a.quiz).length;
 
 export function ProgressPage() {
   const { ready, state, points, streak, longest, badges } = useStore();
@@ -23,7 +27,7 @@ export function ProgressPage() {
         <div className="card kpi"><span className="label">Points</span><span className="big-number"><CountUp value={points} /></span></div>
         <div className="card kpi"><span className="label">Streak</span><span className="big-number"><CountUp value={streak} /></span><span className="small muted">Longest {longest}</span></div>
         <div className="card kpi"><span className="label">Problems</span><span className="big-number"><CountUp value={c.problems} /></span><span className="small muted">of {PROBLEMS.length}</span></div>
-        <div className="card kpi"><span className="label">Quizzes passed</span><span className="big-number"><CountUp value={c.quizzes} /></span><span className="small muted">of {ARTICLES.length}</span></div>
+        <div className="card kpi"><span className="label">Quizzes taken</span><span className="big-number"><CountUp value={c.quizzes} /></span><span className="small muted">of {QUIZ_TOTAL}</span></div>
       </div>
       <div className="card section"><h3>Activity, last 26 weeks</h3><Heatmap activity={state.activity} /></div>
       <div className="grid two section">
@@ -54,6 +58,22 @@ export function ProgressPage() {
           </div>
         </div>
       </div>
+      {MODULE_CONTENT.length > 0 && (
+        <div className="card section">
+          <div className="section-head" style={{ marginBottom: 10 }}><h3 style={{ margin: 0 }}>By subject</h3><span className="small muted">{c.moduleArticles} of {allModuleArticles.length} articles read</span></div>
+          <div className="grid two">
+            {MODULE_CONTENT.map(m => {
+              const mp = moduleProgress(state.done, m.id);
+              return (
+                <Link key={m.id} href={`/learn/${m.id}/`} style={{ color: 'var(--text)' }}>
+                  <div className="row between small"><span>{moduleInfo(m.id).name}</span><span className="muted">{mp.read}/{mp.total} · quizzes {mp.quizzes}/{mp.quizTotal}</span></div>
+                  <div className="bar thin"><span style={{ width: `${mp.total ? (mp.read / mp.total) * 100 : 0}%` }} /></div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
       <div className="section">
         <div className="section-head"><h2>Badges</h2><span className="small muted">{earned} of {badges.length} earned</span></div>
         <Badges badges={badges} />

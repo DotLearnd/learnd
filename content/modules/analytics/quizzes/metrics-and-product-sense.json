@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Which is the strongest north-star metric for a music streaming app?",
+    "options": ["Number of app installs", "Time spent listening per week", "Monthly revenue", "Number of songs in the catalogue"],
+    "answer": 1,
+    "why": "Listening time reflects the value users get and leads revenue. Installs and catalogue size say nothing about use, and revenue lags behaviour."
+  },
+  {
+    "q": "A new feed raises clicks by 5% but increases page load time by 800 ms. What role does load time play here?",
+    "options": ["It is the north-star metric", "It is an input metric to maximise", "It is a guardrail that blocks shipping as is", "It is irrelevant because clicks went up"],
+    "answer": 2,
+    "why": "Guardrails are limits that must not degrade while you improve the primary metric. A large latency regression should stop the launch."
+  },
+  {
+    "q": "Orders dropped 8% day over day. What should you do before segmenting users?",
+    "options": ["Compare with the same weekday last week and check whether tracking or pipelines broke", "Assume a competitor launched a sale", "Roll back the latest release immediately", "Run an A/B test"],
+    "answer": 0,
+    "why": "Clarify the size of the drop against the right baseline and rule out data problems first; many apparent drops are noise or tracking bugs."
+  },
+  {
+    "q": "A metric drop is concentrated in Android users on the newest app version. What does this most suggest?",
+    "options": ["Seasonality", "A national holiday", "A competitor promotion", "A problem introduced by that release"],
+    "answer": 3,
+    "why": "When a drop is confined to one version on one platform, the cause is usually something that shipped in that version."
+  },
+  {
+    "q": "Why decompose orders into sessions × conversion when diagnosing a drop?",
+    "options": ["It makes the numbers smaller", "It shows whether fewer people came or the same people converted less, pointing to different causes", "Because conversion cannot be measured directly", "It removes seasonality"],
+    "answer": 1,
+    "why": "A traffic drop points to acquisition, notifications or outages; a conversion drop points to product steps like search, menu or payment."
+  },
+  {
+    "q": "Support agents are rewarded for short average call time and start ending calls early. Which idea describes this?",
+    "options": ["Simpson's paradox", "The novelty effect", "Goodhart's law", "Regression to the mean"],
+    "answer": 2,
+    "why": "When a measure becomes a target it gets gamed. A guardrail such as repeat contact rate would expose the shortcut."
+  },
+  {
+    "q": "To measure whether a new 'schedule order' feature adds value, which result matters most for the north star?",
+    "options": ["Incremental orders versus a control group, not orders moved from on-demand to scheduled", "The number of scheduled orders", "The number of users who saw the feature", "Clicks on the schedule button"],
+    "answer": 0,
+    "why": "Scheduled orders may simply replace orders that would have happened anyway. Only an experiment's incremental lift shows real impact."
+  },
+  {
+    "q": "A drop appears evenly across every platform, city and user segment at the same moment. What is a likely kind of cause?",
+    "options": ["A bug in one app version", "A local festival in one city", "A change in one acquisition channel", "Something global, such as an outage, a pricing change or a data pipeline issue"],
+    "answer": 3,
+    "why": "Localised causes show up in specific segments. A uniform drop points to something affecting everyone, including measurement."
+  }
+]

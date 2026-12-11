@@ -1,0 +1,44 @@
+[
+  {
+    "q": "An interviewer asks 'How would you improve YouTube?' Which opening is strongest?",
+    "options": ["Propose an AI feature immediately", "Ask a few clarifying questions, then state the goal you will optimise for and why", "List every feature YouTube has", "Say YouTube is already perfect"],
+    "answer": 1,
+    "why": "Interviewers score reasoning. Clarifying scope and choosing a goal first frames everything that follows; jumping to a feature skips the thinking they want to see."
+  },
+  {
+    "q": "Your goal is to increase order frequency. Which segment is usually the best first choice?",
+    "options": ["Users who order once a year on their birthday", "People who have never installed the app", "Restaurant owners", "Users with a frequent, recurring need, such as weekday lunch"],
+    "answer": 3,
+    "why": "Frequency gains are largest where the need already recurs often. A small improvement for a daily user moves the metric far more than for an occasional one."
+  },
+  {
+    "q": "Which is a problem statement rather than a solution?",
+    "options": ["We need a chatbot for support", "Add dark mode to the app", "First-time buyers abandon checkout when asked to create an account, and 40% drop at that step", "Build a loyalty programme"],
+    "answer": 2,
+    "why": "It names the user, the situation, the pain and the evidence without prescribing a fix, which leaves room to compare solutions."
+  },
+  {
+    "q": "You launch scheduled lunch delivery. Which is the best guardrail metric?",
+    "options": ["On-time rate of regular, unscheduled orders", "Number of app downloads", "Scheduled orders per user", "Number of restaurants listed in the city"],
+    "answer": 0,
+    "why": "The new feature could pull delivery partners away from regular orders. A guardrail watches for harm elsewhere while you optimise the primary metric."
+  },
+  {
+    "q": "Why should you brainstorm several solutions that differ in size and kind?",
+    "options": ["To make the answer longer", "Because interviewers want exactly three features built", "To show judgement by comparing options on impact, effort and risk before choosing", "Because the first idea is always wrong"],
+    "answer": 2,
+    "why": "Choosing between real alternatives with clear criteria is the skill being tested. A single idea gives you nothing to compare."
+  },
+  {
+    "q": "In a 'design a product for elderly people living alone' question, what is different from an 'improve' question?",
+    "options": ["You can skip metrics", "You must first justify who the users are and which needs are real, because there is no existing product data", "You should design for every age group", "You start by choosing a tech stack"],
+    "answer": 1,
+    "why": "With no existing usage to lean on, you set a mission and establish users and needs explicitly, including stakeholders such as family members who may pay."
+  },
+  {
+    "q": "Jobs to be done suggests a metro commuter 'hires' a ticketing app to do what?",
+    "options": ["Get through the gate and to work reliably without queueing", "Browse metro history", "Collect loyalty points", "Watch ads"],
+    "answer": 0,
+    "why": "JTBD frames demand as progress in a situation. Seeing the job as fast, reliable entry suggests solutions like offline QR tickets that a feature list might miss."
+  }
+]

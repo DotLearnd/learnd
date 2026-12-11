@@ -1,0 +1,50 @@
+[
+  {
+    "q": "T1 reads a row, T2 updates that row and commits, T1 reads it again and sees a new value. What anomaly is this?",
+    "options": ["Dirty read", "Non-repeatable read", "Phantom read", "Write skew"],
+    "answer": 1,
+    "why": "Reading the same row twice and getting different committed values is a non-repeatable read."
+  },
+  {
+    "q": "Which ACID property is mainly implemented by flushing a write-ahead log to disk before acknowledging COMMIT?",
+    "options": ["Durability", "Isolation", "Consistency", "Atomicity"],
+    "answer": 0,
+    "why": "Once the log record is on disk, the committed change can be replayed after a crash, which is durability."
+  },
+  {
+    "q": "Two app servers each read stock = 10, then write stock = 9 and stock = 8. Which change is the simplest fix?",
+    "options": ["Lower the isolation level", "Add an index on stock", "Write UPDATE items SET stock = stock - n WHERE id = 7 instead of computing in the app", "Use SELECT DISTINCT"],
+    "answer": 2,
+    "why": "Doing the arithmetic in one UPDATE makes the read-modify-write atomic on the row, so no update is lost."
+  },
+  {
+    "q": "What is the default isolation level of MySQL InnoDB (as of 2026)?",
+    "options": ["Read uncommitted", "Read committed", "Serializable", "Repeatable read"],
+    "answer": 3,
+    "why": "InnoDB defaults to REPEATABLE READ, while PostgreSQL, Oracle and SQL Server default to READ COMMITTED."
+  },
+  {
+    "q": "With MVCC, a long report query runs while other users update rows. What happens?",
+    "options": ["The report blocks all updates until it finishes", "The report reads a consistent snapshot while updates proceed and create new row versions", "The updates fail", "The report sees half-finished updates"],
+    "answer": 1,
+    "why": "MVCC lets readers use a snapshot of committed versions, so readers and writers do not block each other."
+  },
+  {
+    "q": "An UPDATE ... WHERE id = 7 AND version = 42 reports 0 rows updated. Under optimistic locking, what should the application do?",
+    "options": ["Ignore it; the update succeeded", "Retry with version = 41", "Re-read the row and retry or report a conflict, because someone else changed it", "Run VACUUM"],
+    "answer": 2,
+    "why": "Zero rows means the version moved on, so another transaction modified the row first."
+  },
+  {
+    "q": "Two on-call doctors each check that the other is on call, then each sets themselves off call. Which isolation level reliably prevents this?",
+    "options": ["Serializable", "Read committed", "Repeatable read (snapshot isolation)", "Read uncommitted"],
+    "answer": 0,
+    "why": "This is write skew. Snapshot isolation allows it because the transactions update different rows; serializable isolation detects and aborts one."
+  },
+  {
+    "q": "Many workers pull jobs from a jobs table. Which clause lets each worker grab a different pending job without waiting on the others?",
+    "options": ["FOR SHARE", "LOCK TABLE jobs", "SET TRANSACTION READ ONLY", "FOR UPDATE SKIP LOCKED"],
+    "answer": 3,
+    "why": "SKIP LOCKED skips rows already locked by other transactions, so workers do not queue behind each other."
+  }
+]

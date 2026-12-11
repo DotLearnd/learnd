@@ -1,0 +1,50 @@
+[
+  {
+    "q": "In self-attention, what determines how much token i attends to token j?",
+    "options": ["The distance between i and j in the sentence only", "The softmaxed, scaled dot product of token i's query with token j's key", "Token j's value vector alone", "A fixed weight learned per position pair"],
+    "answer": 1,
+    "why": "Scores are Q_i dot K_j divided by sqrt(d_k), normalised with softmax over all j; values are then averaged with those weights."
+  },
+  {
+    "q": "What does the causal mask in a decoder-only model do?",
+    "options": ["Prevents each token from attending to tokens after it", "Removes stop words", "Hides the prompt from the model", "Randomly drops attention heads"],
+    "answer": 0,
+    "why": "Setting future positions' scores to minus infinity makes their softmax weight zero, so the model can be trained to predict the next token without seeing it."
+  },
+  {
+    "q": "You double the prompt length from 4,000 to 8,000 tokens. Roughly how does self-attention compute change?",
+    "options": ["It stays the same", "It doubles", "It halves", "It roughly quadruples"],
+    "answer": 3,
+    "why": "Attention compares every token with every other, so its cost grows with the square of sequence length."
+  },
+  {
+    "q": "You need consistent, deterministic output for extracting invoice fields into JSON. Which decoding setting fits best?",
+    "options": ["Temperature 1.5 with top-p 1.0", "Temperature near 0 (greedy-like)", "Top-k = vocabulary size", "Beam search with random restarts"],
+    "answer": 1,
+    "why": "Low temperature makes the model choose its most likely tokens consistently, which suits extraction and structured output."
+  },
+  {
+    "q": "A company's product catalogue changes daily and the chatbot must answer questions about it. What is the best first approach?",
+    "options": ["Pre-train a new model every day", "Fine-tune the model every night on the catalogue", "Retrieve relevant catalogue entries and include them in the prompt (RAG)", "Raise the temperature"],
+    "answer": 2,
+    "why": "Retrieval lets you update knowledge by updating documents, with no retraining; fine-tuning is a poor tool for frequently changing facts."
+  },
+  {
+    "q": "What does a base model produce right after pre-training?",
+    "options": ["A plausible continuation of the input text, not necessarily an answer", "Only classification labels", "Embeddings but no text", "Safe, instruction-following chat answers"],
+    "answer": 0,
+    "why": "Pre-training only teaches next-token prediction; instruction following and helpful behaviour come from supervised and preference fine-tuning."
+  },
+  {
+    "q": "Why does the same sentence often cost more tokens in Hindi than in English?",
+    "options": ["Hindi has a longer alphabet so models refuse it", "Tokens are always single characters in Hindi", "Pricing is set per language", "Tokenisers built mostly from English-heavy data split other scripts into more, smaller pieces"],
+    "answer": 3,
+    "why": "Subword vocabularies are learned from training data; scripts that appear less often get fewer merged tokens, so text splits into more tokens."
+  },
+  {
+    "q": "What is LoRA?",
+    "options": ["A decoding method that limits output length", "A fine-tuning method that freezes base weights and learns small low-rank update matrices", "A tokenisation algorithm", "A benchmark for long-context reasoning"],
+    "answer": 1,
+    "why": "LoRA trains a tiny fraction of parameters as low-rank adapters, cutting memory and storage compared with full fine-tuning."
+  }
+]

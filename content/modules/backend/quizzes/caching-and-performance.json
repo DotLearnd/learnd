@@ -1,0 +1,50 @@
+[
+  {
+    "q": "An endpoint has an average latency of 120 ms but users complain it sometimes takes 3 seconds. Which metric reveals this best?",
+    "options": ["The average", "p99 latency", "p50 latency", "Requests per second"],
+    "answer": 1,
+    "why": "p99 shows what the slowest 1 percent of requests experience; the average and median hide rare but severe slow requests."
+  },
+  {
+    "q": "A page waits on 100 backend calls in parallel, each slow 1 percent of the time. About how often is the page slow?",
+    "options": ["About 1 percent", "About 10 percent", "About 99 percent", "About 63 percent"],
+    "answer": 3,
+    "why": "The chance none are slow is 0.99^100, about 0.37, so roughly 63 percent of page loads include at least one slow call."
+  },
+  {
+    "q": "You have p99 latency from 10 servers. How do you get the overall p99?",
+    "options": ["Merge the servers' latency histograms and compute p99 from the combined data", "Average the ten p99 values", "Take the smallest p99", "Add the ten p99 values"],
+    "answer": 0,
+    "why": "Percentiles do not average correctly; combining the underlying histograms gives a valid overall percentile."
+  },
+  {
+    "q": "What does Cache-Control: no-cache actually mean?",
+    "options": ["The response must never be stored", "Only CDNs may cache it", "Caches may store it but must revalidate with the server before using it", "It can be cached for one year"],
+    "answer": 2,
+    "why": "no-cache requires revalidation before each use; no-store is the directive that forbids storing the response."
+  },
+  {
+    "q": "A client sends If-None-Match with the ETag it has, and the resource has not changed. What should the server return?",
+    "options": ["200 OK with the full body", "412 Precondition Failed", "204 No Content", "304 Not Modified with no body"],
+    "answer": 3,
+    "why": "304 tells the client its cached copy is still valid, so only headers cross the network."
+  },
+  {
+    "q": "Which Redis data type fits a 'top 10 players and my rank' feature?",
+    "options": ["Sorted set (ZINCRBY, ZREVRANGE, ZREVRANK)", "Plain string with GET and SET", "List with LPUSH", "A key per player with EXPIRE"],
+    "answer": 0,
+    "why": "Sorted sets keep members ordered by score with O(log n) updates, making top-N and rank queries fast."
+  },
+  {
+    "q": "An endpoint got slow after a release. What should you do first?",
+    "options": ["Add a Redis cache in front of it", "Measure: use traces and a profiler to find where the time goes", "Double the number of servers", "Rewrite it in a faster language"],
+    "answer": 1,
+    "why": "Optimising without measuring usually targets the wrong thing; traces, EXPLAIN ANALYZE and profiles show the real bottleneck."
+  },
+  {
+    "q": "Why should you avoid running KEYS * on a busy production Redis server?",
+    "options": ["It deletes all keys", "It is not a valid command", "Redis runs commands on one main thread, so a full scan delays every other client", "It only works on replicas"],
+    "answer": 2,
+    "why": "A command that walks the whole keyspace blocks the main thread; use SCAN for incremental iteration instead."
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A team's CI takes 70 minutes and fails randomly because most tests drive a browser through the whole deployed system. What is the best long-term change?",
+    "options": ["Run the end-to-end tests twice and keep the passing result", "Delete all tests", "Move most checks down to unit and integration tests, keeping a few end-to-end tests for critical journeys", "Only test in production"],
+    "answer": 2,
+    "why": "The testing pyramid favours many fast, reliable lower-level tests; end-to-end tests are slow and flaky, so keep only a thin layer."
+  },
+  {
+    "q": "Unit tests with a mocked repository pass, but a query fails in production because of a PostgreSQL-specific type. Which test would have caught it?",
+    "options": ["An integration test against a real PostgreSQL instance in a container", "Another unit test with a better mock", "A contract test with a consumer", "A load test"],
+    "answer": 0,
+    "why": "Only running the real database engine exercises its actual SQL dialect, types and constraints."
+  },
+  {
+    "q": "The payment team renamed a response field and the order service broke in production. Which practice prevents this before deployment?",
+    "options": ["Structured logging", "Consumer-driven contract tests verified in the provider's CI", "Higher test coverage in the order service", "Alerting on CPU usage"],
+    "answer": 1,
+    "why": "The provider runs the consumer's contract against its API, so a change that removes a field the consumer needs fails the provider's build."
+  },
+  {
+    "q": "You want a dashboard of request latency with p95 and p99. Which metric type do you record?",
+    "options": ["Counter", "Gauge", "A log line per request only", "Histogram"],
+    "answer": 3,
+    "why": "Histograms count observations in buckets, which lets the monitoring system estimate latency percentiles."
+  },
+  {
+    "q": "Why should user_id not be used as a metric label?",
+    "options": ["It creates one time series per user, which can overwhelm the metrics system", "Metrics cannot store numbers", "It breaks distributed tracing", "Labels must be booleans"],
+    "answer": 0,
+    "why": "High-cardinality labels multiply time series; per-user detail belongs in logs and traces."
+  },
+  {
+    "q": "A checkout request is slow and passes through four services. Which signal shows most directly which service spent the time?",
+    "options": ["A CPU usage graph", "The error rate counter", "A distributed trace of that request", "The deployment log"],
+    "answer": 2,
+    "why": "A trace breaks one request into timed spans across services, showing exactly where the time went."
+  },
+  {
+    "q": "Which alert is most appropriate to page an engineer at night?",
+    "options": ["CPU above 80 percent for 1 minute", "Disk usage above 50 percent", "A single 500 error", "Checkout error rate above 2 percent for 10 minutes, with a runbook link"],
+    "answer": 3,
+    "why": "Good pages are user-facing symptoms that persist and need action now; resource metrics and single errors belong on dashboards."
+  }
+]

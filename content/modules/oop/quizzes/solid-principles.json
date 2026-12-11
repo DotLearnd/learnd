@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Every time marketing adds a new coupon type, a developer edits the same if-else chain in PriceCalculator. Which principle is being violated most directly?",
+    "options": ["Interface Segregation", "Liskov Substitution", "Open/Closed", "Dependency Inversion"],
+    "answer": 2,
+    "why": "Adding behaviour requires modifying working code. Moving each coupon into its own class behind a common interface lets new types be added without editing the calculator."
+  },
+  {
+    "q": "A ReadOnlyList extends List and throws UnsupportedOperationException from add(). Code that accepts a List and calls add() crashes. Which principle is broken?",
+    "options": ["Liskov Substitution", "Single Responsibility", "Open/Closed", "Dependency Inversion"],
+    "answer": 0,
+    "why": "The subtype cannot be used wherever its parent is expected, because it removes a behaviour the parent promised."
+  },
+  {
+    "q": "A UserService does validation, sends welcome emails, writes to the database and formats reports. What is the best first refactor?",
+    "options": ["Make UserService abstract", "Add more comments", "Make all methods static", "Split it into classes such as UserValidator, EmailSender, UserRepository and ReportFormatter"],
+    "answer": 3,
+    "why": "The class has several reasons to change, owned by different concerns. Separating them follows Single Responsibility."
+  },
+  {
+    "q": "OrderService does this.db = new MySqlDb() in its constructor, so tests need a real database. Which fix follows Dependency Inversion?",
+    "options": ["Make MySqlDb a singleton", "Accept an OrderRepository interface through the constructor and pass in an implementation", "Subclass MySqlDb for tests", "Catch database exceptions in tests"],
+    "answer": 1,
+    "why": "Depending on an abstraction that is injected from outside lets the app pass MySQL and the tests pass an in-memory fake, with no change to OrderService."
+  },
+  {
+    "q": "A Worker interface has work() and eat(). RobotWorker implements eat() as an empty method. What principle suggests splitting the interface?",
+    "options": ["Interface Segregation", "Open/Closed", "Single Responsibility", "Liskov Substitution only"],
+    "answer": 0,
+    "why": "Clients should not be forced to depend on methods they do not use. Separate Workable and Eatable interfaces let each class implement only what applies."
+  },
+  {
+    "q": "Which statement about Dependency Inversion and Dependency Injection is correct?",
+    "options": ["They are two names for the same thing", "Dependency Injection is a principle and Dependency Inversion is a framework", "Dependency Inversion is the principle; Dependency Injection is one technique for following it", "Dependency Injection requires Spring"],
+    "answer": 2,
+    "why": "DIP says depend on abstractions. DI supplies concrete implementations from outside, by hand or with a container, which is a common way to satisfy DIP."
+  },
+  {
+    "q": "Square extends Rectangle with setWidth and setHeight that keep sides equal. Which test written for Rectangle fails for Square?",
+    "options": ["area() returns a number", "setWidth(5); setHeight(4); expect area() == 20", "A new Rectangle has non-negative sides", "toString() contains the word Rectangle"],
+    "answer": 1,
+    "why": "On a Square, setHeight(4) also changes the width to 4, so the area is 16. Code relying on independent sides breaks, which is the Liskov violation."
+  }
+]

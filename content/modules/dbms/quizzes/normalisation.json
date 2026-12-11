@@ -1,0 +1,50 @@
+[
+  {
+    "q": "R(A, B, C, D, E) has FDs A → B, B → C, CD → E. What is the candidate key?",
+    "options": ["{A}", "{A, D}", "{C, D}", "{A, B, D}"],
+    "answer": 1,
+    "why": "A and D never appear on a right side, so both must be in every key. {A, D}+ = {A, B, C, D, E}, and neither alone suffices."
+  },
+  {
+    "q": "In enrolments(roll_no, course_id, student_name, grade) with key {roll_no, course_id}, student_name depends only on roll_no. Which normal form is violated?",
+    "options": ["1NF", "3NF only", "2NF", "BCNF only"],
+    "answer": 2,
+    "why": "A non-prime attribute depending on part of a composite key is a partial dependency, which 2NF forbids."
+  },
+  {
+    "q": "courses(course_id, instructor, instructor_office) with course_id → instructor and instructor → instructor_office. What should you do?",
+    "options": ["Move instructor_office into a separate instructors table keyed by instructor", "Add instructor_office to the primary key", "Nothing; it is in BCNF", "Store office as a comma-separated list"],
+    "answer": 0,
+    "why": "course_id → instructor → instructor_office is a transitive dependency. Moving the office to an instructors table gives 3NF."
+  },
+  {
+    "q": "A table is in 3NF but not BCNF. What must be true?",
+    "options": ["It has repeating groups", "Some FD X → Y has a non-super-key X, but Y is a prime attribute", "It has no candidate key", "It has only one column"],
+    "answer": 1,
+    "why": "3NF permits X → Y with X not a super key when Y is prime; BCNF does not. This happens with overlapping candidate keys."
+  },
+  {
+    "q": "Deleting the last student enrolled in a course also deletes the only record of the course. This is a…",
+    "options": ["Update anomaly", "Insertion anomaly", "Lossy join", "Deletion anomaly"],
+    "answer": 3,
+    "why": "A deletion anomaly loses unrelated facts when a row is removed, because several facts shared one row."
+  },
+  {
+    "q": "R(student, course, grade) is split into R1(student, course) and R2(course, grade). When is this decomposition guaranteed lossless?",
+    "options": ["Always", "Never", "When course is a key of R2, i.e. course → grade", "When grade is a key of R1"],
+    "answer": 2,
+    "why": "A binary decomposition is lossless if the shared attributes (course) form a key of at least one piece."
+  },
+  {
+    "q": "Which is a sound reason to denormalise?",
+    "options": ["A measured, read-heavy dashboard query that joins many tables is too slow", "To avoid writing foreign keys", "Because 3NF uses more tables", "Normalised tables cannot be indexed"],
+    "answer": 0,
+    "why": "Denormalise a specific hot read path after measuring, and accept the cost of keeping copies in sync."
+  },
+  {
+    "q": "A column stores '98400 12345, 99620 67890' (two phone numbers). Which normal form does this break?",
+    "options": ["2NF", "BCNF", "3NF", "1NF"],
+    "answer": 3,
+    "why": "1NF requires atomic values. Each phone number should be its own row, typically in a separate phones table."
+  }
+]

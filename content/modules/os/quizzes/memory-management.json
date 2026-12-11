@@ -1,0 +1,50 @@
+[
+  {
+    "q": "With 4 KB pages, how many low-order bits of a virtual address form the page offset?",
+    "options": ["10", "4", "12", "16"],
+    "answer": 2,
+    "why": "4 KB = 2^12 bytes, so 12 bits address a byte within the page; the remaining bits are the page number."
+  },
+  {
+    "q": "TLB lookup takes 10 ns, a memory access 100 ns, the page table has one level, and the hit ratio is 90%. What is the effective access time?",
+    "options": ["110 ns", "120 ns", "200 ns", "210 ns"],
+    "answer": 1,
+    "why": "0.9 × (10 + 100) + 0.1 × (10 + 100 + 100) = 99 + 21 = 120 ns."
+  },
+  {
+    "q": "Reference string 1 2 3 4 1 2 5 1 2 3 4 5 under FIFO gives 9 faults with 3 frames and 10 with 4 frames. What is this called?",
+    "options": ["Belady's anomaly", "Thrashing", "The working set effect", "A TLB miss storm"],
+    "answer": 0,
+    "why": "Belady's anomaly is FIFO producing more faults with more frames. Stack algorithms like LRU never do this."
+  },
+  {
+    "q": "Frames hold pages 1, 2 and 3. Future references are 2, 1, 2, 3. Which page does the Optimal algorithm evict to load page 4?",
+    "options": ["Page 1", "Page 2", "Page 4", "Page 3"],
+    "answer": 3,
+    "why": "Optimal evicts the page whose next use is furthest in the future; page 3 is used last of the three."
+  },
+  {
+    "q": "During a major page fault, what does the faulting process do while the page is read from disk?",
+    "options": ["It busy-waits on the CPU", "It is blocked, and the scheduler runs another process", "It continues with the next instruction", "It is terminated"],
+    "answer": 1,
+    "why": "Disk I/O takes milliseconds, so the process sleeps; when the read completes, it is made ready and later restarts the faulting instruction."
+  },
+  {
+    "q": "CPU utilisation is very low, the disk is constantly busy with paging, and every process runs slowly. What is happening?",
+    "options": ["Deadlock", "Belady's anomaly", "Thrashing: the active pages of running processes do not fit in RAM", "A TLB flush"],
+    "answer": 2,
+    "why": "Thrashing means the system spends its time servicing page faults; reduce the number of active processes or give each its working set."
+  },
+  {
+    "q": "Why do operating systems use the clock (second-chance) algorithm instead of exact LRU?",
+    "options": ["Clock gives fewer faults than Optimal", "LRU suffers from Belady's anomaly", "Clock needs knowledge of future references", "Exact LRU needs bookkeeping on every memory access, which is too costly; clock approximates it with a reference bit"],
+    "answer": 3,
+    "why": "Hardware sets a reference bit on access, and the clock hand gives recently used pages a second chance, approximating LRU cheaply."
+  },
+  {
+    "q": "Why are multilevel page tables used instead of one flat table per process?",
+    "options": ["Second-level tables are allocated only for address ranges in use, saving memory", "They make each translation faster", "They remove the need for a TLB", "They eliminate internal fragmentation"],
+    "answer": 0,
+    "why": "A flat table must cover the whole address space even when most of it is unused; multilevel tables skip unused regions, at the cost of extra lookups that the TLB hides."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "q": "In how many ways can the letters of the word LETTER be arranged?",
+    "options": ["360", "720", "180", "90"],
+    "answer": 2,
+    "why": "LETTER has 6 letters with E twice and T twice, so 6!/(2! × 2!) = 720/4 = 180."
+  },
+  {
+    "q": "A committee of 5 is to be formed from 7 men and 6 women with exactly 3 men. In how many ways can this be done?",
+    "options": ["525", "700", "350", "1287"],
+    "answer": 0,
+    "why": "Choose 3 of 7 men and 2 of 6 women: 7C3 × 6C2 = 35 × 15 = 525."
+  },
+  {
+    "q": "Two dice are rolled. What is the probability that the sum is 8?",
+    "options": ["1/6", "5/36", "1/9", "7/36"],
+    "answer": 1,
+    "why": "The favourable outcomes are (2,6), (3,5), (4,4), (5,3), (6,2): 5 out of 36."
+  },
+  {
+    "q": "One card is drawn from a standard deck of 52. What is the probability that it is a face card or a spade?",
+    "options": ["25/52", "1/4", "11/26", "3/13"],
+    "answer": 2,
+    "why": "Face cards 12 + spades 13 - face cards that are spades 3 = 22, and 22/52 = 11/26."
+  },
+  {
+    "q": "In how many ways can 7 people be seated around a round table?",
+    "options": ["5040", "720", "360", "120"],
+    "answer": 1,
+    "why": "Circular arrangements of n people are (n - 1)! = 6! = 720."
+  },
+  {
+    "q": "A bag holds 4 white and 6 black balls. Three balls are drawn at random. What is the probability of getting exactly 2 white balls?",
+    "options": ["1/5", "1/2", "1/6", "3/10"],
+    "answer": 3,
+    "why": "Favourable = 4C2 × 6C1 = 6 × 6 = 36; total = 10C3 = 120; probability = 36/120 = 3/10."
+  },
+  {
+    "q": "Four coins are tossed together. What is the probability of getting at least one tail?",
+    "options": ["15/16", "1/16", "3/4", "7/8"],
+    "answer": 0,
+    "why": "The only case with no tail is all heads, probability 1/16, so at least one tail = 1 - 1/16 = 15/16."
+  },
+  {
+    "q": "How many four-digit numbers can be formed from the digits 1 to 6, without repetition, that are divisible by 5?",
+    "options": ["120", "60", "72", "30"],
+    "answer": 1,
+    "why": "The units digit must be 5 (1 way). The other three places use the remaining 5 digits in order: 5 × 4 × 3 = 60."
+  }
+]

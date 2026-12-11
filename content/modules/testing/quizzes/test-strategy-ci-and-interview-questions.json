@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A release changes the retry logic of 'send money' and the layout of 'profile photo'. You have two days. How should risk-based testing guide you?",
+    "options": ["Split the time equally between both features", "Test profile photo first because it is quicker", "Test send money first and deepest, because both likelihood and impact of failure are high", "Skip testing and rely on production monitoring"],
+    "answer": 2,
+    "why": "Risk is likelihood times impact. Newly changed payment logic is both likely to break and costly if it does, so it gets priority and depth."
+  },
+  {
+    "q": "90 defects were found before release and 10 were found in production. What is the defect removal efficiency?",
+    "options": ["90%", "10%", "900%", "Cannot be calculated without code coverage"],
+    "answer": 0,
+    "why": "DRE = defects found before release / (before + after) x 100 = 90 / 100 x 100 = 90%."
+  },
+  {
+    "q": "Which tests should normally gate every merge to the main branch?",
+    "options": ["A 3-hour full UI regression suite", "A 12-hour soak test", "Manual exploratory sessions", "Fast, reliable checks such as lint, unit and key integration tests"],
+    "answer": 3,
+    "why": "Merge gates must give fast, trustworthy feedback. Long or flaky suites run after merge, after deployment or on a schedule."
+  },
+  {
+    "q": "A manager proposes ranking testers by number of bugs logged each month. What is the main problem?",
+    "options": ["Bug counts are hard to export from Jira", "It rewards splitting bugs and discourages preventing defects early", "Testers would log too few bugs", "It is the industry-standard metric, so there is no problem"],
+    "answer": 1,
+    "why": "When a metric becomes a target it gets gamed. Counting bugs rewards volume, not quality, and ignores the value of catching problems in requirements."
+  },
+  {
+    "q": "In a URL shortener, which test targets a concurrency risk?",
+    "options": ["Shortening a URL with a fragment and checking it is preserved", "Checking the redirect returns 301 or 302", "Creating thousands of short links in parallel and checking no two long URLs share a code", "Rejecting a javascript: URL"],
+    "answer": 2,
+    "why": "Code generation under parallel requests can race and hand out the same code twice. Only a concurrent test exposes that."
+  },
+  {
+    "q": "What is the first thing to do when asked 'How would you test a pen?'",
+    "options": ["Ask clarifying questions about the type of pen and who uses it, then state assumptions", "List every possible test immediately", "Say pens cannot be tested", "Start with load testing"],
+    "answer": 0,
+    "why": "The interviewer grades structure and judgement. Clarifying the user and context decides which tests matter most."
+  },
+  {
+    "q": "Which statement about a test plan is accurate?",
+    "options": ["It is the same thing as a test case", "It only lists automated tests", "It is written after the release to record what happened", "It defines scope, approach, risks, environments, schedule, and entry and exit criteria for a project or release"],
+    "answer": 3,
+    "why": "A test plan applies the test strategy to one project or release. Scope and exit criteria are the parts teams most often need to agree on."
+  }
+]

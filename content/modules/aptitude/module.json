@@ -1,0 +1,19 @@
+{
+  "sections": [
+    {
+      "title": "Number skills",
+      "blurb": "The arithmetic every online assessment is built on: numbers, percentages and ratios.",
+      "articles": ["number-system-hcf-lcm", "percentages-profit-interest", "ratio-averages-mixtures-ages"]
+    },
+    {
+      "title": "Applied quant",
+      "blurb": "Word problems with a fixed method: speed, work, counting and chance.",
+      "articles": ["time-speed-distance-work", "permutations-combinations-probability"]
+    },
+    {
+      "title": "Reasoning and verbal",
+      "blurb": "Logical reasoning puzzles, English and data interpretation sections.",
+      "articles": ["logical-reasoning", "verbal-ability-data-interpretation"]
+    }
+  ]
+}

@@ -1,0 +1,1522 @@
+{
+ "modules": [
+  {
+   "id": "analytics",
+   "sections": [
+    {
+     "title": "Statistics foundations",
+     "blurb": "Summarising data and reasoning about uncertainty with probability.",
+     "articles": [
+      {
+       "slug": "descriptive-statistics",
+       "title": "Descriptive statistics",
+       "summary": "Summarise any dataset with the right centre, spread and shape, spot and handle outliers, and explain why correlation does not prove causation.",
+       "level": "beginner",
+       "minutes": 12,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "probability-and-distributions",
+       "title": "Probability and distributions",
+       "summary": "Conditional probability and Bayes' theorem with a worked example, the binomial, Poisson and normal distributions, the central limit theorem, and the expected value puzzles interviewers like.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Experiments and SQL",
+     "blurb": "Running A/B tests correctly and answering product questions with SQL.",
+     "articles": [
+      {
+       "slug": "hypothesis-testing-and-ab-tests",
+       "title": "Hypothesis testing and A/B tests",
+       "summary": "Null and alternative hypotheses, what a p-value really means, type I and II errors, power and sample size, t-tests and chi-square tests, and the pitfalls that ruin real experiments.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "sql-for-analysis",
+       "title": "SQL for product analysis",
+       "summary": "Write the SQL analysts are tested on - funnels, retention cohorts, DAU and MAU, growth rates and window-function patterns - with the reasoning behind each query.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Product and communication",
+     "blurb": "Choosing and diagnosing metrics, then presenting what the data says.",
+     "articles": [
+      {
+       "slug": "metrics-and-product-sense",
+       "title": "Metrics and product sense",
+       "summary": "Choose a north-star metric and its input metrics, protect against side effects with guardrails, and diagnose a sudden metric drop step by step, the way product analytics interviews expect.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "data-visualisation-and-storytelling",
+       "title": "Data visualisation, storytelling and tools",
+       "summary": "Pick the right chart for the question, design dashboards people actually use, cover the Excel and pandas essentials interviews check, and present an insight so it leads to a decision.",
+       "level": "beginner",
+       "minutes": 14,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aptitude",
+   "sections": [
+    {
+     "title": "Number skills",
+     "blurb": "The arithmetic every online assessment is built on: numbers, percentages and ratios.",
+     "articles": [
+      {
+       "slug": "number-system-hcf-lcm",
+       "title": "Number system, HCF, LCM, divisibility and remainders",
+       "summary": "The number tricks behind a third of every aptitude paper, with divisibility rules, the HCF/LCM toolkit, unit digits, remainders of big powers and trailing zeros, each shown on worked problems.",
+       "level": "beginner",
+       "minutes": 13,
+       "quiz": 8,
+       "diagrams": 0
+      },
+      {
+       "slug": "percentages-profit-interest",
+       "title": "Percentages, profit and loss, simple and compound interest",
+       "summary": "One idea, the multiplier, solves percentage change, discounts, profit and loss and compound interest. Learn it with fraction equivalents and a dozen worked problems.",
+       "level": "beginner",
+       "minutes": 12,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "ratio-averages-mixtures-ages",
+       "title": "Ratio and proportion, averages, mixtures and alligation, ages",
+       "summary": "Four topics that share one skill, turning words into parts. Learn ratio chaining, partnership, the deviation method for averages, the alligation cross and the replacement formula, with fully worked problems.",
+       "level": "beginner",
+       "minutes": 12,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Applied quant",
+     "blurb": "Word problems with a fixed method: speed, work, counting and chance.",
+     "articles": [
+      {
+       "slug": "time-speed-distance-work",
+       "title": "Time, speed and distance, time and work, pipes and cisterns",
+       "summary": "Trains, boats, relative speed, average speed, work done together and pipes filling a tank, all solved with two ideas, relative speed and total work as an LCM, across many worked problems.",
+       "level": "intermediate",
+       "minutes": 12,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "permutations-combinations-probability",
+       "title": "Permutations, combinations and probability",
+       "summary": "Learn when order matters and when it does not, count arrangements with repeats, blocks and circles, choose committees with conditions, and turn counts into probabilities for dice, cards, coins and bags of balls.",
+       "level": "intermediate",
+       "minutes": 12,
+       "quiz": 8,
+       "diagrams": 0
+      }
+     ]
+    },
+    {
+     "title": "Reasoning and verbal",
+     "blurb": "Logical reasoning puzzles, English and data interpretation sections.",
+     "articles": [
+      {
+       "slug": "logical-reasoning",
+       "title": "Logical reasoning for online assessments",
+       "summary": "A method for each reasoning type that shows up in company tests, covering number and letter series, coding-decoding, blood relations, direction sense, seating arrangements, syllogisms and data sufficiency, with worked puzzles.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "verbal-ability-data-interpretation",
+       "title": "Verbal ability and data interpretation",
+       "summary": "A reading-comprehension strategy, the grammar rules sentence-correction questions test most, a method for para jumbles, and fast ways to read tables, bar charts and pie charts, with worked questions throughout.",
+       "level": "beginner",
+       "minutes": 13,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "backend",
+   "sections": [
+    {
+     "title": "APIs and identity",
+     "blurb": "Designing clean HTTP APIs and knowing who is calling them.",
+     "articles": [
+      {
+       "slug": "rest-api-design",
+       "title": "Designing REST APIs",
+       "summary": "How to design clean HTTP APIs - resources and URLs, methods, status codes, idempotency, pagination, filtering, versioning and error formats - with a short look at GraphQL and gRPC.",
+       "level": "beginner",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "backend-authentication",
+       "title": "Authentication and sessions on the backend",
+       "summary": "How to store passwords safely, how server-side sessions and JWTs work and where each falls short, refresh tokens, logging in with OAuth and OpenID Connect, API keys, and rate limiting.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 2
+      }
+     ]
+    },
+    {
+     "title": "Data and performance",
+     "blurb": "Talking to the database well, handling many requests at once, and making things fast.",
+     "articles": [
+      {
+       "slug": "databases-from-the-backend",
+       "title": "Databases from the backend - pools, ORMs, migrations and locking",
+       "summary": "What a backend engineer must get right when talking to a database - connection pools, the N+1 query problem, safe migrations, transactions in application code, and optimistic versus pessimistic locking.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 2
+      },
+      {
+       "slug": "concurrency-and-async",
+       "title": "Concurrency and async on the backend",
+       "summary": "How servers handle many requests at once - threads versus event loops, async/await, worker pools for CPU work, the race conditions that bite web apps, and moving slow work into background jobs.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 2
+      },
+      {
+       "slug": "caching-and-performance",
+       "title": "Caching and performance on the backend",
+       "summary": "Practical Redis patterns, HTTP caching headers and ETags, how to profile before you optimise, and why p50 and p99 latency tell different stories.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Running in production",
+     "blurb": "Knowing your code works, seeing what it does in production, and surviving failures.",
+     "articles": [
+      {
+       "slug": "testing-and-observability",
+       "title": "Testing and observability",
+       "summary": "How backend teams know their code works before release and what it is doing after - unit, integration and contract tests, structured logs, metrics, distributed traces and alerts that wake people for the right reasons.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 2
+      },
+      {
+       "slug": "production-readiness",
+       "title": "Production readiness - config, deployments and surviving failure",
+       "summary": "What makes a service safe to run in production - twelve-factor configuration, blue-green and canary deployments, timeouts, retries with backoff and jitter, circuit breakers, idempotency keys, health checks and graceful shutdown.",
+       "level": "advanced",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "behavioural",
+   "sections": [
+    {
+     "title": "Answering well",
+     "blurb": "The structure behind every good behavioural answer, and how to prepare the stories you will tell.",
+     "articles": [
+      {
+       "slug": "star-method",
+       "title": "The STAR method for behavioural answers",
+       "summary": "How to structure any \"tell me about a time\" answer with Situation, Task, Action and Result, how long each part should take, how much detail to give, and how to finish with a measurable result and a reflection.",
+       "level": "beginner",
+       "minutes": 10,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "story-bank",
+       "title": "Building your story bank",
+       "summary": "Pick eight to ten real stories that together cover the questions you will be asked, map them to themes and Amazon's Leadership Principles, and learn to tell one story from different angles, including how freshers can use projects and internships.",
+       "level": "beginner",
+       "minutes": 11,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "hr-questions",
+       "title": "HR questions and \"tell me about yourself\"",
+       "summary": "Model answers and structures for the HR round in India, including tell me about yourself, strengths and weaknesses, why this company, why you are leaving, career gaps, relocation, notice period and bonds, for freshers and job switchers.",
+       "level": "beginner",
+       "minutes": 12,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Harder rounds",
+     "blurb": "Amazon's Leadership Principles and the questions that trip most candidates up.",
+     "articles": [
+      {
+       "slug": "amazon-leadership-principles",
+       "title": "Amazon Leadership Principles for interviews",
+       "summary": "All 16 Leadership Principles as Amazon publishes them, what each means in practice, what interviewers probe for, a story outline and likely follow-ups for each, plus how the interview loop and the Bar Raiser work.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "hard-behavioural-questions",
+       "title": "Hard behavioural questions with model answers",
+       "summary": "How to answer the questions candidates fear most, covering failure, conflict with a teammate, disagreeing with your manager, impossible deadlines, leading without authority and ethical dilemmas, with what interviewers listen for and a model STAR answer for each.",
+       "level": "intermediate",
+       "minutes": 13,
+       "quiz": 7,
+       "diagrams": 2
+      }
+     ]
+    },
+    {
+     "title": "Getting to the offer",
+     "blurb": "Closing an interview well, comparing offers and negotiating salary in India.",
+     "articles": [
+      {
+       "slug": "closing-and-offer-stage",
+       "title": "Closing the interview and handling the offer",
+       "summary": "What to ask at the end of an interview, how to write follow-up mails, how to read an Indian offer letter (CTC versus in-hand, variable pay, joining bonus, notice period buyout), how to compare multiple offers and how to negotiate politely.",
+       "level": "intermediate",
+       "minutes": 13,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cn",
+   "sections": [
+    {
+     "title": "Foundations",
+     "blurb": "How networks are layered and how machines are addressed.",
+     "articles": [
+      {
+       "slug": "network-layers",
+       "title": "Network layers, the OSI and TCP/IP models",
+       "summary": "Why networks are built in layers, what each OSI and TCP/IP layer does, how data is wrapped and unwrapped on its way, and which devices work at which layer.",
+       "level": "beginner",
+       "minutes": 11,
+       "quiz": 7,
+       "diagrams": 2
+      },
+      {
+       "slug": "ip-addressing-and-subnetting",
+       "title": "IP addressing, subnetting, NAT, ARP and DHCP",
+       "summary": "Read IPv4 addresses and CIDR prefixes, subnet a network by hand, and explain how NAT, ARP, DHCP and IPv6 fit into everyday networking.",
+       "level": "beginner",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 3
+      }
+     ]
+    },
+    {
+     "title": "Transport and naming",
+     "blurb": "Moving bytes reliably or quickly, and turning names into addresses.",
+     "articles": [
+      {
+       "slug": "tcp-and-udp",
+       "title": "TCP and UDP, reliability, flow control and congestion control",
+       "summary": "How TCP sets up, tears down and keeps a connection reliable, how flow control and congestion control differ, when UDP is the better choice, and where QUIC fits.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 3
+      },
+      {
+       "slug": "dns",
+       "title": "DNS, how names become addresses",
+       "summary": "The DNS hierarchy, recursive and iterative resolution step by step, the record types you will meet, and how caching and TTL shape what users see.",
+       "level": "beginner",
+       "minutes": 13,
+       "quiz": 7,
+       "diagrams": 3
+      }
+     ]
+    },
+    {
+     "title": "The web",
+     "blurb": "HTTP, TLS and the end-to-end path of a web request, then the patterns real APIs use.",
+     "articles": [
+      {
+       "slug": "http-https-and-tls",
+       "title": "HTTP, HTTPS and TLS",
+       "summary": "HTTP requests and responses, methods, status codes, headers and cookies, how HTTP/1.1, HTTP/2 and HTTP/3 differ, and how the TLS 1.3 handshake and certificates make HTTPS secure.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 2
+      },
+      {
+       "slug": "what-happens-when-you-type-a-url",
+       "title": "What happens when you type a URL and press Enter",
+       "summary": "The classic interview question answered end to end, from parsing the URL through DNS, TCP, TLS, load balancers and servers to rendering pixels, with a structure you can adapt to any depth.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 7,
+       "diagrams": 3
+      },
+      {
+       "slug": "apis-and-the-web-in-practice",
+       "title": "APIs and the web in practice, REST, real-time, CORS, caching and load balancing",
+       "summary": "How real web systems talk, designing REST APIs, choosing between polling, long polling, SSE and WebSockets, why CORS errors happen, how caching headers and CDNs work, and L4 versus L7 load balancers.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-eng",
+   "sections": [
+    {
+     "title": "Foundations",
+     "blurb": "How analytical data is modelled and how it moves from source systems into a warehouse.",
+     "articles": [
+      {
+       "slug": "data-modelling-and-warehousing",
+       "title": "Data modelling and warehousing",
+       "summary": "Why analytics needs a different database design from an app, how star and snowflake schemas work, and how to keep history with slowly changing dimensions.",
+       "level": "beginner",
+       "minutes": 12,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "etl-elt-and-orchestration",
+       "title": "ETL, ELT and pipeline orchestration",
+       "summary": "How data moves from source systems to a warehouse, why ELT replaced ETL in many teams, and how Airflow-style orchestration keeps jobs idempotent and easy to backfill.",
+       "level": "beginner",
+       "minutes": 12,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Processing at scale",
+     "blurb": "Where big data is stored, and how batch and streaming engines process it.",
+     "articles": [
+      {
+       "slug": "storage-formats-and-lakehouse",
+       "title": "Storage, file formats and the lakehouse",
+       "summary": "Row versus columnar storage, when to use Parquet, ORC or Avro, how compression and partitioning cut cost, and how Delta Lake and Iceberg turn a data lake into a lakehouse.",
+       "level": "intermediate",
+       "minutes": 13,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "batch-processing-with-spark",
+       "title": "Batch processing with Spark",
+       "summary": "How Spark splits work across a cluster, why it is lazy, what partitions and shuffles cost, how broadcast and sort-merge joins differ, and how to fix skewed data.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "streaming-and-kafka",
+       "title": "Streaming with Kafka, Spark and Flink",
+       "summary": "How Kafka topics, partitions, consumer groups and offsets work, what at-least-once and exactly-once really mean, and how windows and watermarks handle late events.",
+       "level": "advanced",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Trustworthy data",
+     "blurb": "Testing data, change data capture and the SQL patterns data engineers are asked about.",
+     "articles": [
+      {
+       "slug": "data-quality-and-sql",
+       "title": "Data quality, CDC and SQL for data engineers",
+       "summary": "How to test data like code, remove duplicates reliably, capture changes from source databases with CDC, and solve the window-function SQL tasks that data engineering interviews love.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dbms",
+   "sections": [
+    {
+     "title": "Foundations",
+     "blurb": "How relational databases model data, and the core SQL you will write every day.",
+     "articles": [
+      {
+       "slug": "relational-model-keys-and-er",
+       "title": "The relational model, keys and ER diagrams",
+       "summary": "How a relational database stores data as tables, what primary, candidate, foreign and composite keys do, and how to turn an ER diagram into a schema.",
+       "level": "beginner",
+       "minutes": 10,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "sql-basics",
+       "title": "SQL basics - SELECT, filtering, sorting and changing data",
+       "summary": "Write SELECT queries with WHERE, ORDER BY and LIMIT, change data with INSERT, UPDATE and DELETE, and handle NULL correctly with three-valued logic.",
+       "level": "beginner",
+       "minutes": 12,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Querying like a pro",
+     "blurb": "Combine tables with joins and subqueries, then summarise and rank rows with GROUP BY and window functions.",
+     "articles": [
+      {
+       "slug": "joins-and-subqueries",
+       "title": "Joins and subqueries",
+       "summary": "Combine tables with inner, left, right, full, self and cross joins, write correlated subqueries, and know when to use EXISTS, IN or NOT EXISTS.",
+       "level": "intermediate",
+       "minutes": 13,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "grouping-and-window-functions",
+       "title": "Grouping, aggregation and window functions",
+       "summary": "Summarise data with GROUP BY and HAVING, then rank, compare and accumulate rows with ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD and running totals, including the classic nth-highest-salary problem.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Designing and running databases",
+     "blurb": "Normalise a schema, keep data correct under concurrency, and make queries fast with indexes.",
+     "articles": [
+      {
+       "slug": "normalisation",
+       "title": "Normalisation from 1NF to BCNF",
+       "summary": "Spot update, insert and delete anomalies, reason with functional dependencies and attribute closure, normalise a table step by step to BCNF, and know when to denormalise on purpose.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "transactions-and-isolation",
+       "title": "Transactions, ACID, isolation levels, locking and MVCC",
+       "summary": "What ACID really guarantees, the anomalies that appear when transactions overlap, what each isolation level prevents, and how databases implement it with locks and MVCC.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 2
+      },
+      {
+       "slug": "indexes",
+       "title": "Indexes and how a database finds rows fast",
+       "summary": "How B-tree and hash indexes work, how to design composite and covering indexes, how to read EXPLAIN, and when an index makes things slower.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Interview practice",
+     "blurb": "Ten classic SQL interview problems, solved and explained step by step.",
+     "articles": [
+      {
+       "slug": "sql-interview-problems",
+       "title": "Ten classic SQL interview problems, solved",
+       "summary": "Step-by-step solutions to the SQL problems interviewers ask most, from second highest salary and top-N per group to consecutive rows, duplicate deletion and gaps-and-islands streaks.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "devops",
+   "sections": [
+    {
+     "title": "Foundations",
+     "blurb": "The Linux command line and the Git and CI/CD workflow every DevOps interview assumes.",
+     "articles": [
+      {
+       "slug": "linux-essentials",
+       "title": "Linux essentials for DevOps interviews",
+       "summary": "Processes, signals, permissions, the file system and networking commands, plus a step-by-step method for troubleshooting a slow server, the most common practical Linux interview question.",
+       "level": "beginner",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "git-and-ci-cd",
+       "title": "Git workflows and CI/CD pipelines",
+       "summary": "How Git really stores history, merge versus rebase, branching strategies, what a good CI pipeline does, build artefacts, and deployment strategies from rolling to canary, with a complete GitHub Actions workflow.",
+       "level": "beginner",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Containers and orchestration",
+     "blurb": "Packaging applications with Docker and running them at scale on Kubernetes.",
+     "articles": [
+      {
+       "slug": "docker-and-containers",
+       "title": "Docker and containers",
+       "summary": "What a container really is, how images and layers work, how to write a small, fast, secure Dockerfile, and how container networking and volumes behave, with the containers-versus-VMs comparison interviewers always ask.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "kubernetes",
+       "title": "Kubernetes for interviews",
+       "summary": "The control plane and nodes, pods, deployments, services, ingress, ConfigMaps and Secrets, probes, resource limits and autoscaling, with real manifests, the path of a request into the cluster, and how to debug common failures.",
+       "level": "intermediate",
+       "minutes": 18,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Cloud and reliability",
+     "blurb": "Core cloud services, infrastructure as code, and keeping systems reliable with SRE practices.",
+     "articles": [
+      {
+       "slug": "cloud-fundamentals",
+       "title": "Cloud fundamentals - AWS with Azure and GCP equivalents",
+       "summary": "Regions and availability zones, the core compute, storage, database and networking services with their Azure and GCP equivalents, VPC design, IAM, the shared responsibility model and how cloud costs really add up.",
+       "level": "beginner",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "infrastructure-as-code",
+       "title": "Infrastructure as code with Terraform",
+       "summary": "Why infrastructure belongs in code, how Terraform's plan and apply work, what state is and how to store it safely, how to structure modules and environments, and how to detect and fix drift.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "observability-and-sre",
+       "title": "Observability and SRE - SLOs, error budgets, incidents and on-call",
+       "summary": "Metrics, logs and traces; SLIs, SLOs, SLAs and error budgets with the maths worked out; alerting that pages on symptoms; incident response, blameless postmortems, healthy on-call and chaos engineering.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frontend",
+   "sections": [
+    {
+     "title": "The language and the platform",
+     "blurb": "How JavaScript really runs, how the browser turns code into pixels, and how CSS lays out a page.",
+     "articles": [
+      {
+       "slug": "javascript-in-depth",
+       "title": "JavaScript in depth: scope, closures, this and prototypes",
+       "summary": "The parts of JavaScript that interviewers love to probe, from hoisting and closures to this, prototypes, classes and equality, with the output-prediction questions you will actually be asked.",
+       "level": "beginner",
+       "minutes": 14,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "event-loop-and-async",
+       "title": "The event loop and async JavaScript",
+       "summary": "How a single-threaded language handles timers, network calls and promises, the difference between tasks and microtasks, and how to solve any output-ordering puzzle step by step.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "browser-dom-events-rendering",
+       "title": "The browser: DOM, events and rendering",
+       "summary": "How events travel through the DOM, how the browser turns HTML and CSS into pixels, what makes pages janky, where to store data on the client, and how to write debounce and throttle from scratch.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "css-layout",
+       "title": "CSS layout: box model, specificity, flexbox and grid",
+       "summary": "How the browser sizes boxes, decides which rule wins, and lays elements out with flexbox, grid and positioning, plus the responsive-design habits interviewers expect.",
+       "level": "beginner",
+       "minutes": 14,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Building real apps",
+     "blurb": "React from rendering to hooks, then making pages fast and usable by everyone.",
+     "articles": [
+      {
+       "slug": "react-fundamentals-and-hooks",
+       "title": "React fundamentals and hooks",
+       "summary": "What a render really is, how state and props flow, why keys matter, the useEffect mistakes that cause most bugs, when memoisation helps, and how to write the custom hooks interviewers ask for.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "web-performance-and-accessibility",
+       "title": "Web performance and accessibility",
+       "summary": "How Core Web Vitals measure a page, the techniques that make pages load and respond fast (bundling, code splitting, lazy loading, images, caching), and the accessibility basics every frontend engineer is expected to know.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Design rounds",
+     "blurb": "How to approach a frontend system design interview, with two worked designs.",
+     "articles": [
+      {
+       "slug": "frontend-system-design",
+       "title": "Frontend system design: autocomplete and infinite feeds",
+       "summary": "A repeatable way to run a frontend system design round, worked through two classic prompts, an autocomplete (typeahead) and an infinite news feed, covering components, state, API, caching and performance.",
+       "level": "advanced",
+       "minutes": 17,
+       "quiz": 8,
+       "diagrams": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hld",
+   "sections": [
+    {
+     "title": "Foundations",
+     "blurb": "How a system design round works, rough maths, and the basic tools for scaling a web service.",
+     "articles": [
+      {
+       "slug": "system-design-interview-framework",
+       "title": "How to approach a system design interview",
+       "summary": "A step-by-step framework for the 45-minute design round, from requirements to trade-offs, plus the back-of-the-envelope maths interviewers expect you to do out loud.",
+       "level": "beginner",
+       "minutes": 13,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "scaling-basics",
+       "title": "Scaling basics - load balancers, stateless services and CDNs",
+       "summary": "How a web service grows from one server to many, using vertical and horizontal scaling, stateless app servers, load balancers, reverse proxies and CDNs.",
+       "level": "beginner",
+       "minutes": 13,
+       "quiz": 7,
+       "diagrams": 2
+      }
+     ]
+    },
+    {
+     "title": "Building blocks",
+     "blurb": "Caches, databases at scale, partitioning and message queues: the parts every design is made of.",
+     "articles": [
+      {
+       "slug": "caching",
+       "title": "Caching - patterns, eviction, invalidation and stampedes",
+       "summary": "Where to put caches in a system, the four classic caching patterns, how eviction and invalidation work, and how to stop a cache stampede from knocking over your database.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 7,
+       "diagrams": 2
+      },
+      {
+       "slug": "databases-at-scale",
+       "title": "Databases at scale - replication, sharding, CAP and consistency",
+       "summary": "How to choose between SQL and NoSQL, how leader-follower and multi-leader replication work, the main sharding strategies, what CAP and PACELC really say, and the consistency models you will be asked about.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "consistent-hashing",
+       "title": "Consistent hashing and partitioning, with a worked example",
+       "summary": "Why hash-mod-N breaks when servers change, how the consistent hashing ring fixes it, why virtual nodes matter, and how real systems use it for caches and databases.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "messaging-and-async",
+       "title": "Messaging and async processing - queues, pub/sub and Kafka",
+       "summary": "When to move work off the request path, the difference between queues and pub/sub, Kafka's core ideas, delivery guarantees, idempotent consumers, backpressure and event-driven design.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 2
+      }
+     ]
+    },
+    {
+     "title": "Classic design questions",
+     "blurb": "Full walkthroughs of the questions interviewers ask most, from requirements to trade-offs.",
+     "articles": [
+      {
+       "slug": "design-url-shortener",
+       "title": "Design a URL shortener",
+       "summary": "A full walkthrough of the classic design question, from requirements and estimates to short-code generation, the read and write paths, caching, redirects and analytics.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 3
+      },
+      {
+       "slug": "design-chat-app",
+       "title": "Design a chat application like WhatsApp",
+       "summary": "A walkthrough of one-to-one and group messaging at scale, covering persistent connections, message routing, delivery receipts, offline delivery, message storage, ordering, presence and media.",
+       "level": "advanced",
+       "minutes": 16,
+       "quiz": 7,
+       "diagrams": 4
+      },
+      {
+       "slug": "design-news-feed",
+       "title": "Design a news feed",
+       "summary": "A walkthrough of a social media home feed, centred on the key trade-off between fan-out on write and fan-out on read, plus the celebrity problem, feed caches, ranking and pagination.",
+       "level": "advanced",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lld",
+   "sections": [
+    {
+     "title": "The method",
+     "blurb": "A repeatable way to run a low-level design round, and the UML relationships you need to draw a class diagram.",
+     "articles": [
+      {
+       "slug": "how-to-approach-lld-interview",
+       "title": "How to approach a low-level design interview",
+       "summary": "A step-by-step method for LLD rounds, from clarifying requirements to a class diagram, APIs, a walkthrough and extensions, plus the UML relationships (association, aggregation, composition, dependency) explained with code.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Classic designs",
+     "blurb": "The designs interviewers ask most, each worked from requirements to entities, classes, code and extension questions.",
+     "articles": [
+      {
+       "slug": "design-parking-lot",
+       "title": "Design a parking lot",
+       "summary": "The most common LLD question, worked end to end: requirements, entities, a class design with allocation and pricing strategies, thread-safe park and unpark code, and the extensions interviewers ask next.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "design-elevator-system",
+       "title": "Design an elevator system",
+       "summary": "Model a multi-elevator building with hall and car calls, a dispatcher that assigns calls through a strategy, the LOOK scheduling algorithm, elevator states, and the extension questions interviewers ask.",
+       "level": "advanced",
+       "minutes": 16,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "design-splitwise",
+       "title": "Design Splitwise (expense sharing)",
+       "summary": "Design an expense-sharing app with equal, exact and percentage splits, a balance ledger kept in integer paise, and a debt-simplification algorithm, with the extension questions interviewers ask.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 7,
+       "diagrams": 2
+      },
+      {
+       "slug": "design-lru-cache-and-rate-limiter",
+       "title": "Design an LRU cache and a rate limiter",
+       "summary": "Two small, code-heavy LLD questions: an O(1) LRU cache built from a hash map and a doubly linked list, and a rate limiter using token bucket and sliding window, both made thread-safe.",
+       "level": "advanced",
+       "minutes": 18,
+       "quiz": 8,
+       "diagrams": 2
+      },
+      {
+       "slug": "design-bookmyshow",
+       "title": "Design BookMyShow (movie ticket booking)",
+       "summary": "Design a movie ticket booking system with theatres, shows and seats, and solve the real problem in this question: holding seats for a few minutes and making sure two people can never book the same seat.",
+       "level": "advanced",
+       "minutes": 18,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "design-vending-machine",
+       "title": "Design a vending machine (state pattern)",
+       "summary": "Design a vending machine whose behaviour changes with its state, using the State pattern for idle, collecting money and out-of-service modes, with change-making, refunds and the extension questions interviewers ask.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ml",
+   "sections": [
+    {
+     "title": "Classic machine learning",
+     "blurb": "How models learn from data, the core algorithms, and how to tell whether a model is any good.",
+     "articles": [
+      {
+       "slug": "ml-foundations",
+       "title": "Machine learning foundations",
+       "summary": "What it means for a model to learn, the three kinds of learning, why we split data three ways, and how bias, variance, overfitting and regularisation fit together.",
+       "level": "beginner",
+       "minutes": 12,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "linear-and-logistic-regression",
+       "title": "Linear and logistic regression with gradient descent",
+       "summary": "The two models every ML interview starts from. Fit them by hand with gradient descent, understand their loss functions, read their coefficients, and code both in numpy.",
+       "level": "beginner",
+       "minutes": 14,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "trees-ensembles-and-classic-algorithms",
+       "title": "Trees, ensembles and the classic algorithms",
+       "summary": "How decision trees split, why random forests and gradient boosting beat single trees, and the intuition behind k-NN, k-means, PCA and SVMs, with the trade-offs interviewers ask about.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "evaluation-metrics",
+       "title": "Evaluation metrics and choosing the right one",
+       "summary": "Confusion matrix, precision, recall, F1, ROC-AUC, PR curves and regression metrics, worked through on a fraud example, plus how to handle class imbalance and pick a metric the business actually cares about.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Deep learning and LLMs",
+     "blurb": "Neural networks, transformers and large language models, and how to build applications on top of them.",
+     "articles": [
+      {
+       "slug": "neural-networks-and-deep-learning",
+       "title": "Neural networks and deep learning",
+       "summary": "From a single perceptron to CNNs and RNNs. How backpropagation really works, why activations and optimisers matter, and what dropout and batch normalisation fix, with a small network coded in numpy.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "transformers-and-llms",
+       "title": "Transformers and large language models",
+       "summary": "How attention works, what tokenisation does, how LLMs are pre-trained and fine-tuned, how text is decoded, and why models hallucinate. With attention and sampling coded in numpy.",
+       "level": "advanced",
+       "minutes": 17,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "building-llm-applications",
+       "title": "Building LLM applications - RAG, vector search, agents and cost",
+       "summary": "How retrieval-augmented generation works end to end, how to chunk documents and choose a vector index, how to evaluate an LLM app, what agents and tool use are, and how to control cost and latency.",
+       "level": "advanced",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 2
+      }
+     ]
+    },
+    {
+     "title": "ML in production",
+     "blurb": "Designing a complete ML system: framing, data, training, serving and monitoring.",
+     "articles": [
+      {
+       "slug": "ml-system-design",
+       "title": "ML system design interviews",
+       "summary": "A repeatable framework for designing a production ML system, from framing the problem and building features to online versus batch serving and monitoring drift, worked through on a real-time fraud system and a recommendation system.",
+       "level": "advanced",
+       "minutes": 18,
+       "quiz": 8,
+       "diagrams": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mobile",
+   "sections": [
+    {
+     "title": "Platform foundations",
+     "blurb": "The languages, components and lifecycles of Android and iOS apps.",
+     "articles": [
+      {
+       "slug": "android-fundamentals",
+       "title": "Android fundamentals: Kotlin, components and the lifecycle",
+       "summary": "The Kotlin features interviewers expect, the four app components, the activity and fragment lifecycles, intents, services and background work, and the basics of Jetpack Compose.",
+       "level": "beginner",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "ios-fundamentals",
+       "title": "iOS fundamentals: Swift, lifecycles, SwiftUI and ARC",
+       "summary": "The Swift features interviewers probe (optionals, value and reference types, protocols, closures), the app and view controller lifecycles, SwiftUI state, and how ARC works and leaks through retain cycles.",
+       "level": "beginner",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Building solid apps",
+     "blurb": "Architecture patterns, networking, storage and working offline.",
+     "articles": [
+      {
+       "slug": "mobile-architecture",
+       "title": "Mobile architecture: MVC, MVP, MVVM, MVI and clean architecture",
+       "summary": "How the common presentation patterns divide responsibilities, how clean architecture layers an app, why dependency injection matters, and how unidirectional data flow keeps screens predictable, with Kotlin and Swift examples.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "networking-storage-offline",
+       "title": "Networking, storage and offline-first apps",
+       "summary": "How mobile apps call APIs reliably, cache responses, store data with Room, Core Data or SQLite, keep secrets safe, sync changes made offline, and schedule background work on Android and iOS.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Quality and shipping",
+     "blurb": "Keeping apps fast and lean, testing them, choosing a stack and getting releases out safely.",
+     "articles": [
+      {
+       "slug": "mobile-performance-and-testing",
+       "title": "Mobile performance, memory and testing",
+       "summary": "Why apps jank and how to find the cause, how memory leaks happen on Android and iOS, what drains battery, how to shrink an app, which profiling tools to use, and how to structure unit and UI tests.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "cross-platform-and-shipping",
+       "title": "Cross-platform choices, shipping apps and mobile system design",
+       "summary": "How React Native, Flutter, Kotlin Multiplatform and native development compare, how a mobile CI/CD pipeline and store release work, how crash reporting and feature flags keep releases safe, and how to approach a mobile system design round.",
+       "level": "advanced",
+       "minutes": 17,
+       "quiz": 8,
+       "diagrams": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oop",
+   "sections": [
+    {
+     "title": "Foundations",
+     "blurb": "Classes, objects, the four pillars and the tools OOP gives you for modelling: interfaces, abstract classes and composition.",
+     "articles": [
+      {
+       "slug": "classes-objects-and-four-pillars",
+       "title": "Classes, objects and the four pillars of OOP",
+       "summary": "What a class and an object really are, and how encapsulation, abstraction, inheritance and polymorphism work, including overloading versus overriding and compile-time versus run-time polymorphism.",
+       "level": "beginner",
+       "minutes": 14,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "interfaces-abstract-classes-composition",
+       "title": "Interfaces, abstract classes, and composition vs inheritance",
+       "summary": "When to use an interface, when an abstract class, and why \"favour composition over inheritance\" is the advice senior engineers give, with the classic examples where inheritance goes wrong.",
+       "level": "beginner",
+       "minutes": 13,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Design principles",
+     "blurb": "The SOLID principles, each shown as broken code and then fixed.",
+     "articles": [
+      {
+       "slug": "solid-principles",
+       "title": "SOLID principles with bad and fixed code",
+       "summary": "The five SOLID principles explained through code that breaks each one and a fixed version, so you can spot violations in an interview and explain the fix.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Design patterns",
+     "blurb": "The classic patterns interviewers ask about, grouped as creational, structural and behavioural.",
+     "articles": [
+      {
+       "slug": "creational-patterns",
+       "title": "Creational patterns: singleton, factory, abstract factory, builder, prototype",
+       "summary": "How to control object creation with the five classic creational patterns, including a thread-safe singleton in each language and when each pattern is the wrong choice.",
+       "level": "intermediate",
+       "minutes": 17,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "structural-patterns",
+       "title": "Structural patterns: adapter, decorator, facade, proxy, composite",
+       "summary": "How to fit classes together with the five structural patterns interviewers ask about most, with a runnable example of each and the differences people mix up (decorator vs proxy, adapter vs facade).",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "behavioural-patterns",
+       "title": "Behavioural patterns: strategy, observer, command, state, template method, iterator, chain of responsibility",
+       "summary": "Seven behavioural patterns that decide how objects share work and talk to each other, each with a compact example in four languages and the confusions interviewers probe (strategy vs state, observer vs pub-sub).",
+       "level": "intermediate",
+       "minutes": 20,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "os",
+   "sections": [
+    {
+     "title": "Processes and scheduling",
+     "blurb": "What a process and a thread really are, and how the OS decides who runs next.",
+     "articles": [
+      {
+       "slug": "processes-and-threads",
+       "title": "Processes, threads and the process lifecycle",
+       "summary": "What a process and a thread are, the states a process moves through, what the PCB holds, what a context switch costs, and how fork, exec and wait create and reap processes.",
+       "level": "beginner",
+       "minutes": 13,
+       "quiz": 8,
+       "diagrams": 2
+      },
+      {
+       "slug": "cpu-scheduling",
+       "title": "CPU scheduling - FCFS, SJF, SRTF, round robin, priority and MLFQ",
+       "summary": "How the OS picks the next process to run, the metrics used to compare schedulers, and worked Gantt charts for FCFS, SJF, SRTF, round robin and a multilevel feedback queue.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Concurrency",
+     "blurb": "Keep shared data correct with locks, semaphores and condition variables, and avoid deadlock.",
+     "articles": [
+      {
+       "slug": "synchronisation",
+       "title": "Synchronisation - race conditions, mutexes, semaphores and monitors",
+       "summary": "Why concurrent code breaks, how mutexes, semaphores, monitors and condition variables fix it, and how to solve producer-consumer, readers-writers and dining philosophers, with code in four languages.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "deadlocks",
+       "title": "Deadlocks - conditions, prevention, avoidance with the banker's algorithm, detection and recovery",
+       "summary": "The four Coffman conditions, resource allocation graphs, how to prevent deadlock by breaking a condition, a full worked banker's algorithm example, and how systems detect and recover.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 2
+      }
+     ]
+    },
+    {
+     "title": "Memory and storage",
+     "blurb": "Paging, virtual memory and page replacement, then files, disks and I/O.",
+     "articles": [
+      {
+       "slug": "memory-management",
+       "title": "Memory management - paging, TLB, virtual memory and page replacement",
+       "summary": "How the OS maps virtual addresses to physical memory with paging and segmentation, why the TLB matters, what happens on a page fault, and worked FIFO, LRU and Optimal page replacement examples.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 1
+      },
+      {
+       "slug": "file-systems-and-io",
+       "title": "File systems, storage and I/O",
+       "summary": "How files are stored with inodes and allocation methods, hard and soft links, journaling, disk scheduling with a worked example, RAID levels, and how the OS talks to devices with interrupts, DMA and buffering.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Interview practice",
+     "blurb": "User and kernel mode, system calls, IPC and the OS questions interviewers love.",
+     "articles": [
+      {
+       "slug": "os-interview-favourites",
+       "title": "Concurrency in practice and OS interview favourites",
+       "summary": "User and kernel mode, system calls, interrupts and traps, IPC mechanisms, choosing threads or processes, blocking versus async I/O with epoll, and step-by-step answers to the OS questions interviewers ask most.",
+       "level": "advanced",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "sections": [
+    {
+     "title": "Thinking like a PM",
+     "blurb": "Understanding users, framing problems and deciding what to build first.",
+     "articles": [
+      {
+       "slug": "product-sense",
+       "title": "Product sense - understanding users and answering \"improve\" and \"design\" questions",
+       "summary": "What interviewers mean by product sense, how to understand users and frame the right problem, and a step-by-step framework for \"improve product X\" and \"design a product for Y\" questions, with a full worked answer.",
+       "level": "beginner",
+       "minutes": 14,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "prioritisation",
+       "title": "Prioritisation - RICE, MoSCoW, Kano, impact versus effort and roadmaps",
+       "summary": "How product teams decide what to build first, with worked RICE scores, MoSCoW for a fixed deadline, the Kano model for customer delight, the impact-effort matrix, how to say no well, and how to build a roadmap people trust.",
+       "level": "beginner",
+       "minutes": 13,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "product-metrics",
+       "title": "Metrics for product managers - north star, funnels, retention and A/B tests",
+       "summary": "How to choose a north-star metric, use the AARRR funnel, read retention cohorts and engagement ratios, diagnose a sudden metric drop step by step, and run an A/B test without fooling yourself.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Working with engineering",
+     "blurb": "The technical depth a TPM needs and how to ship with a team.",
+     "articles": [
+      {
+       "slug": "technical-depth-for-tpms",
+       "title": "Technical depth for TPMs - the web, APIs, system design, estimation, tech debt and releases",
+       "summary": "The technical knowledge a technical product or program manager is expected to speak to - how a web request travels, what APIs are and how they break, system design trade-offs, estimating engineering effort, managing technical debt, and running a release train.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 7,
+       "diagrams": 2
+      },
+      {
+       "slug": "execution-with-engineering",
+       "title": "Execution - PRDs, user stories, agile and working with engineering",
+       "summary": "How PMs and TPMs turn an idea into shipped software - writing a PRD, user stories with acceptance criteria, Scrum and Kanban in practice, managing stakeholders, resolving conflicts, and handling a deadline that is about to slip.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Strategy and estimation",
+     "blurb": "Market sizing, competition, go-to-market and pricing questions.",
+     "articles": [
+      {
+       "slug": "product-strategy-and-estimation",
+       "title": "Product strategy and estimation - market sizing, competition, go-to-market and pricing",
+       "summary": "How to size a market top-down and bottom-up with worked Indian examples, analyse competitors, plan a go-to-market launch, and reason about pricing models, unit economics and the trade-offs interviewers probe.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "sections": [
+    {
+     "title": "Foundations",
+     "blurb": "The vocabulary and principles of security, and the most common web application risks.",
+     "articles": [
+      {
+       "slug": "security-foundations",
+       "title": "Security foundations, CIA, threats, attack surface and core principles",
+       "summary": "The vocabulary every security conversation uses, the CIA triad, threat actors, risk, attack surface, defence in depth and least privilege, with examples you can reuse in interviews.",
+       "level": "beginner",
+       "minutes": 13,
+       "quiz": 7,
+       "diagrams": 2
+      },
+      {
+       "slug": "owasp-top-ten",
+       "title": "The OWASP Top 10 explained with examples",
+       "summary": "What each category in the current OWASP Top 10 (the 2025 edition) means, a realistic example of each, how to prevent it, and how the list changed from 2021.",
+       "level": "intermediate",
+       "minutes": 17,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Web application security",
+     "blurb": "The classic web vulnerabilities in code, and how to prove who users are and what they may do.",
+     "articles": [
+      {
+       "slug": "injection-xss-csrf-ssrf",
+       "title": "Injection, XSS, CSRF and SSRF in depth",
+       "summary": "How SQL and command injection, cross-site scripting, cross-site request forgery and server-side request forgery work, shown with vulnerable and fixed code, and the layered defences that stop each one.",
+       "level": "intermediate",
+       "minutes": 18,
+       "quiz": 8,
+       "diagrams": 3
+      },
+      {
+       "slug": "authentication-and-authorisation",
+       "title": "Authentication and authorisation, passwords, sessions, JWT, OAuth and access control",
+       "summary": "Store passwords safely with Argon2id or bcrypt, choose between sessions and JWTs, follow OAuth 2.0 and OpenID Connect flows step by step, add MFA, and model permissions with RBAC and ABAC.",
+       "level": "intermediate",
+       "minutes": 19,
+       "quiz": 8,
+       "diagrams": 2
+      }
+     ]
+    },
+    {
+     "title": "Building secure systems",
+     "blurb": "Cryptography you will actually use, threat modelling, secure design and responding to incidents.",
+     "articles": [
+      {
+       "slug": "cryptography-for-engineers",
+       "title": "Cryptography for engineers",
+       "summary": "Hashing versus encryption versus encoding, symmetric and asymmetric encryption, MACs, digital signatures and key exchange, how TLS combines them, and the mistakes that break real systems.",
+       "level": "intermediate",
+       "minutes": 17,
+       "quiz": 8,
+       "diagrams": 2
+      },
+      {
+       "slug": "threat-modelling-and-incident-response",
+       "title": "Threat modelling, secure design and incident response",
+       "summary": "Find design flaws early with STRIDE, keep secrets out of code, log what matters, handle vulnerability reports, understand firewalls and VPNs, and respond to incidents in a calm, structured way.",
+       "level": "advanced",
+       "minutes": 18,
+       "quiz": 8,
+       "diagrams": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "testing",
+   "sections": [
+    {
+     "title": "Foundations",
+     "blurb": "How testing fits into building software, and how to design test cases that find bugs.",
+     "articles": [
+      {
+       "slug": "testing-fundamentals",
+       "title": "Testing fundamentals - SDLC, STLC and writing a good bug report",
+       "summary": "Where testing fits in the software life cycle, verification versus validation, the levels and types of testing, severity versus priority, and how to write a bug report a developer can act on.",
+       "level": "beginner",
+       "minutes": 11,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "test-design-techniques",
+       "title": "Test design techniques - partitions, boundaries, decision tables and more",
+       "summary": "How to pick a small set of test cases that finds most bugs, using equivalence partitioning, boundary value analysis, decision tables, state transition testing and pairwise testing, with worked examples for a login form and a lift.",
+       "level": "beginner",
+       "minutes": 13,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Automation",
+     "blurb": "Unit, integration, UI, API and performance tests, and the tools interviewers expect you to know.",
+     "articles": [
+      {
+       "slug": "test-pyramid-and-unit-testing",
+       "title": "The test pyramid - unit, integration and end-to-end tests",
+       "summary": "Why teams write many unit tests and few end-to-end tests, how mocks, stubs, fakes and spies work, what TDD and BDD look like in practice, and how to deal with flaky tests. Unit-test code in pytest, GoogleTest, JUnit and Vitest.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "ui-automation-selenium-playwright",
+       "title": "UI automation with Selenium and Playwright",
+       "summary": "How browser automation works, how to choose stable locators, why explicit waits beat sleeps, how the page object model keeps suites maintainable, and how to run UI tests in parallel. Examples in Python, Java and TypeScript.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "api-and-performance-testing",
+       "title": "API and performance testing",
+       "summary": "What to check in an API test, status codes that matter, Postman and REST Assured concepts, consumer-driven contract tests, and load, stress, spike and soak testing with JMeter and k6, including how to read latency percentiles.",
+       "level": "intermediate",
+       "minutes": 16,
+       "quiz": 8,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Strategy and interviews",
+     "blurb": "Planning what to test, running tests in CI, and answering SDET interview questions.",
+     "articles": [
+      {
+       "slug": "test-strategy-ci-and-interview-questions",
+       "title": "Test strategy, testing in CI and SDET interview questions",
+       "summary": "How to decide what to test with risk-based testing, what goes into a test plan, which quality metrics mean something, how tests run in a CI pipeline, and how to answer \"how would you test a pen, a lift or a URL shortener\".",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

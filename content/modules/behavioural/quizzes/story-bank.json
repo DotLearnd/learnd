@@ -1,0 +1,79 @@
+[
+  {
+    "q": "Why is a bank of about eight to ten stories usually enough?",
+    "options": [
+      "Interviewers only ask eight questions",
+      "Each good story covers two or three common themes, so a small set covers most questions",
+      "Interviewers forbid using more than ten stories",
+      "Every story should answer every question"
+    ],
+    "answer": 1,
+    "why": "Behavioural questions repeat a handful of themes, and a single rich story can answer several of them from different angles."
+  },
+  {
+    "q": "A fresher's story is \"I made the slides for our group project.\" What is the main weakness?",
+    "options": [
+      "It is too technical",
+      "It is too recent",
+      "The candidate made no real decisions, so there is little to assess",
+      "Group projects are never allowed"
+    ],
+    "answer": 2,
+    "why": "Interviewers assess your decisions and their effects. Pick moments where you chose something and it mattered."
+  },
+  {
+    "q": "Which part of the story template do most candidates skip, even though it helps the most?",
+    "options": [
+      "The title",
+      "The situation",
+      "The date",
+      "The likely follow-up questions and your answers"
+    ],
+    "answer": 3,
+    "why": "Interviewers probe with follow-ups. Preparing them in advance is what makes a story hold up under questioning."
+  },
+  {
+    "q": "Your story bank has no failure story. What should you do?",
+    "options": [
+      "Go back to your brainstorm list and find a genuine failure with consequences",
+      "Tell a success story and call it a failure",
+      "Say you have never failed",
+      "Use a story from school ten years ago"
+    ],
+    "answer": 0,
+    "why": "Failure questions are very common. A real failure with an honest reflection is far stronger than a disguised success."
+  },
+  {
+    "q": "How can one story answer both \"a difficult technical problem\" and \"a tight deadline\"?",
+    "options": [
+      "Change the facts for each question",
+      "Tell it twice to the same interviewer",
+      "Keep the facts and shift the emphasis to the part of the story the question asks about",
+      "It cannot; each question needs a separate story"
+    ],
+    "answer": 2,
+    "why": "The facts stay the same; you spend more time on the investigation for one question and on prioritisation for the other."
+  },
+  {
+    "q": "A job switcher wants to use a story involving a client. What is the right approach?",
+    "options": [
+      "Name the client and share exact revenue to sound impressive",
+      "Describe the client generally and use percentages instead of confidential figures",
+      "Avoid all work stories",
+      "Make up a different client"
+    ],
+    "answer": 1,
+    "why": "Interviewers respect discretion. A general description and relative numbers keep the story concrete without leaking confidential information."
+  },
+  {
+    "q": "In one interview loop, what should you avoid?",
+    "options": [
+      "Using the same story twice",
+      "Telling the same story in contradictory ways to different interviewers",
+      "Mentioning teammates",
+      "Including numbers"
+    ],
+    "answer": 1,
+    "why": "Interviewers compare notes in the debrief. Reusing a story is fine; contradicting yourself damages trust."
+  }
+]

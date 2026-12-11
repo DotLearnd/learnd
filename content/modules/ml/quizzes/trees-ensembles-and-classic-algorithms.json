@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A node has 8 positive and 2 negative examples. What is its Gini impurity?",
+    "options": ["0.20", "0.32", "0.50", "0.80"],
+    "answer": 1,
+    "why": "Gini = 1 - (0.8^2 + 0.2^2) = 1 - (0.64 + 0.04) = 0.32."
+  },
+  {
+    "q": "Which statement about random forests is true?",
+    "options": ["Adding more trees makes the forest overfit badly", "Each tree is trained to fix the previous tree's errors", "Trees must be trained one after another", "Trees use bootstrap samples and random feature subsets to stay decorrelated"],
+    "answer": 3,
+    "why": "Bootstrapping rows and sampling features at each split make the trees differ, so averaging them cancels variance. More trees only costs time."
+  },
+  {
+    "q": "In gradient boosting with squared-error loss, what does each new tree learn to predict?",
+    "options": ["The residuals of the current ensemble", "The original labels", "A random subset of the labels", "The feature importances"],
+    "answer": 0,
+    "why": "For squared error the negative gradient is the residual, so each tree fits what the ensemble still gets wrong."
+  },
+  {
+    "q": "You run k-NN on features 'salary in rupees' and 'age in years' without scaling. What goes wrong?",
+    "options": ["k-NN cannot handle two features", "The model trains too slowly", "Distances are dominated by salary, so age is effectively ignored", "Nothing; k-NN is scale-invariant"],
+    "answer": 2,
+    "why": "Salary differences are in lakhs while age differences are tens, so Euclidean distance is almost entirely driven by salary."
+  },
+  {
+    "q": "k-means gives different clusters each time you run it. Why?",
+    "options": ["It depends on random initial centroids and converges to a local optimum", "It uses labels that change", "It always diverges", "It randomly drops features each run"],
+    "answer": 0,
+    "why": "k-means is guaranteed to converge but only to a local optimum that depends on the starting centroids; k-means++ and multiple restarts reduce this."
+  },
+  {
+    "q": "What does the first principal component in PCA represent?",
+    "options": ["The feature most correlated with the label", "The direction along which the data has the greatest variance", "The cluster with the most points", "The average of all features"],
+    "answer": 1,
+    "why": "PCA is unsupervised: the first component is the direction of maximum variance, regardless of any label."
+  },
+  {
+    "q": "An SVM with a very large C is overfitting. What does lowering C do?",
+    "options": ["Switches to a linear kernel", "Removes the support vectors", "Forces zero training errors", "Allows more margin violations in exchange for a wider, smoother margin"],
+    "answer": 3,
+    "why": "C is the penalty on violations; a smaller C tolerates some training errors for a wider margin, which usually generalises better."
+  },
+  {
+    "q": "Bagging mainly reduces which part of the error?",
+    "options": ["Bias", "Irreducible noise", "Variance", "Label leakage"],
+    "answer": 2,
+    "why": "Averaging many high-variance models trained on different samples cancels out their individual fluctuations, reducing variance."
+  }
+]

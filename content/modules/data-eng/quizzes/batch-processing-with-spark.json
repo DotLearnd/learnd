@@ -1,0 +1,50 @@
+[
+  {
+    "q": "You run df = spark.read.parquet(path).filter(...).groupBy('city').count() and nothing happens on the cluster. Why?",
+    "options": ["groupBy needs a cache() first", "These are transformations; Spark waits for an action such as show() or write", "Parquet reads are always deferred to the next day", "count() on a grouped DataFrame is an action that runs on the driver only"],
+    "answer": 1,
+    "why": "groupBy().count() on a DataFrame returns a new DataFrame, so the whole chain is still lazy. Execution starts when an action asks for a result."
+  },
+  {
+    "q": "Which operation causes a shuffle?",
+    "options": ["filter", "withColumn", "groupBy followed by agg", "select"],
+    "answer": 2,
+    "why": "Grouping needs all rows with the same key in one partition, so data must move between partitions. The others are narrow transformations."
+  },
+  {
+    "q": "You join a 2 TB orders table with a 4 MB table of cities. Which join strategy is best?",
+    "options": ["Broadcast hash join of the cities table", "Sort-merge join, shuffling both sides", "A cross join followed by a filter", "Collect both tables to the driver and join in Python"],
+    "answer": 0,
+    "why": "Copying the tiny table to every executor avoids shuffling 2 TB at all. Sort-merge would shuffle and sort both sides for no reason."
+  },
+  {
+    "q": "A job sits at 199 of 200 tasks for an hour; the last task processes 40 GB while others process 200 MB. What is happening?",
+    "options": ["The cluster has too many executors", "Lazy evaluation has not finished planning", "The broadcast threshold is too high", "Data skew: one key has far more rows than the rest"],
+    "answer": 3,
+    "why": "One oversized partition means one key dominates. Fixes include filtering junk keys, AQE skew join, broadcasting or salting."
+  },
+  {
+    "q": "Why is a Python UDF often much slower than an equivalent built-in function in PySpark?",
+    "options": ["Rows must travel to a Python worker and back, and Catalyst cannot optimise inside it", "Python UDFs always run on the driver", "UDFs disable partitioning", "Built-in functions are cached automatically"],
+    "answer": 0,
+    "why": "A UDF is a black box to the optimiser and forces serialisation between the JVM and Python for every row. Built-in functions run inside the JVM."
+  },
+  {
+    "q": "Before writing output you want 20 files instead of 2,000 small ones, as cheaply as possible. What should you use?",
+    "options": ["repartition(2000)", "cache()", "coalesce(20)", "broadcast()"],
+    "answer": 2,
+    "why": "coalesce merges existing partitions without a full shuffle, which is the cheap way to reduce the count. repartition(20) also works but shuffles all the data."
+  },
+  {
+    "q": "What does salting a skewed join key do?",
+    "options": ["Encrypts the key for privacy", "Removes duplicate keys before the join", "Forces Spark to use a broadcast join", "Spreads one heavy key across many partitions by adding a random suffix, with the other side replicated per suffix"],
+    "answer": 3,
+    "why": "Adding a salt value splits a hot key into several keys handled by different tasks; replicating the other side per salt keeps every match."
+  },
+  {
+    "q": "What marks the boundary between two stages in a Spark job?",
+    "options": ["Every filter", "A shuffle", "Every new column", "Each Parquet file read"],
+    "answer": 1,
+    "why": "Narrow operations are pipelined inside a stage; a wide operation needs a shuffle, and the next stage reads the shuffle output."
+  }
+]

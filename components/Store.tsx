@@ -208,3 +208,28 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
+
+/**
+ * Small browser-only value kept under `learnd:<name>` in localStorage (not synced, earns no
+ * points, not counted as activity). Used for things like the resume builder and its checklist.
+ */
+export function usePersisted<T>(name: string, initial: T): [T, (v: T | ((prev: T) => T)) => void, boolean] {
+  const storageKey = `learnd:${name}`;
+  const [value, setValue] = useState<T>(initial);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (raw !== null) setValue(JSON.parse(raw) as T);
+    } catch { /* ignore broken or blocked storage */ }
+    setLoaded(true);
+  }, [storageKey]);
+  const set = useCallback((v: T | ((prev: T) => T)) => {
+    setValue(prev => {
+      const next = typeof v === 'function' ? (v as (p: T) => T)(prev) : v;
+      try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* storage full or blocked */ }
+      return next;
+    });
+  }, [storageKey]);
+  return [value, set, loaded];
+}

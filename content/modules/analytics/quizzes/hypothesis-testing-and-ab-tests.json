@@ -1,0 +1,50 @@
+[
+  {
+    "q": "An A/B test gives p = 0.03. Which statement is correct?",
+    "options": ["There is a 97% chance the treatment works", "If there were no real effect, a difference at least this large would appear about 3% of the time", "The effect size is 3%", "There is a 3% chance the null hypothesis is true"],
+    "answer": 1,
+    "why": "A p-value is computed assuming the null is true; it measures how surprising the data is under that assumption, not the probability of any hypothesis."
+  },
+  {
+    "q": "Shipping a change that actually has no effect, because the test said it was significant, is which error?",
+    "options": ["Type II error", "Sample ratio mismatch", "Type I error", "A power failure"],
+    "answer": 2,
+    "why": "Rejecting a true null hypothesis is a type I error, a false positive. Its rate is controlled by α."
+  },
+  {
+    "q": "You halve the minimum detectable effect from 1 point to 0.5 points. Roughly how does the required sample size change?",
+    "options": ["It doubles", "It stays the same", "It halves", "It becomes about four times larger"],
+    "answer": 3,
+    "why": "The effect size is squared in the denominator of the sample size formula, so halving it multiplies n by about four."
+  },
+  {
+    "q": "A PM checks the dashboard daily and stops the test the first day p < 0.05. What is the main problem?",
+    "options": ["Peeking inflates the false positive rate well above 5%", "The test loses statistical power", "It causes sample ratio mismatch", "Daily checks change user behaviour"],
+    "answer": 0,
+    "why": "Each look is another chance for random noise to cross the threshold. Fix the sample size in advance or use sequential testing."
+  },
+  {
+    "q": "You compare average revenue per user between two variants. Which test is the usual choice?",
+    "options": ["Chi-square test of independence", "Welch's two-sample t-test", "Poisson test", "Paired t-test"],
+    "answer": 1,
+    "why": "Revenue per user is a continuous metric measured on two independent groups; Welch's t-test compares their means without assuming equal variances."
+  },
+  {
+    "q": "A 50/50 test ends with 51,000 users in control and 49,000 in treatment. What should you do first?",
+    "options": ["Weight the groups and analyse as usual", "Ship whichever variant has more users", "Treat it as a sample ratio mismatch and investigate assignment and logging before trusting results", "Ignore it; random splits are never exact"],
+    "answer": 2,
+    "why": "A gap of 2,000 on 100,000 users is far too large for chance. Something in assignment or tracking is broken, which can bias every metric."
+  },
+  {
+    "q": "A new home screen shows a big lift in week one that fades by week three. What is the most likely explanation?",
+    "options": ["A novelty effect", "Simpson's paradox", "A type II error", "Too large a sample"],
+    "answer": 0,
+    "why": "Users engage with something because it is new, and the effect wears off. Run longer and compare new versus existing users."
+  },
+  {
+    "q": "A ride-hailing company tests new driver incentives by randomising individual riders. Why is this design flawed?",
+    "options": ["Riders cannot be randomised", "The metric has too little variance", "Chi-square tests cannot be used", "Treated and control riders share the same drivers, so groups interfere with each other"],
+    "answer": 3,
+    "why": "In marketplaces, one group's treatment changes supply for the other. Randomising by city or time slot reduces this interference."
+  }
+]

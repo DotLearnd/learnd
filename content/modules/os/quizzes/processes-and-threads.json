@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Which of these do threads of the same process NOT share?",
+    "options": ["The heap", "Open file descriptors", "Their stacks", "Global variables"],
+    "answer": 2,
+    "why": "Each thread has its own stack and registers; code, globals, heap and open files are shared."
+  },
+  {
+    "q": "A process blocked on disk I/O finishes its read. Which state does it enter next?",
+    "options": ["Ready", "Running", "Terminated", "New"],
+    "answer": 0,
+    "why": "When the event completes the process becomes ready and must wait for the scheduler to dispatch it."
+  },
+  {
+    "q": "What does fork() return in the child process?",
+    "options": ["The parent's PID", "The child's own PID", "-1", "0"],
+    "answer": 3,
+    "why": "fork returns 0 in the child and the child's PID in the parent, which is how each side knows its role."
+  },
+  {
+    "q": "A program calls fork() three times in a row, then prints once. How many lines are printed?",
+    "options": ["3", "8", "6", "4"],
+    "answer": 1,
+    "why": "Each fork doubles the number of processes: 2^3 = 8 processes each print once."
+  },
+  {
+    "q": "Why is switching between two threads of the same process usually cheaper than between two processes?",
+    "options": ["Threads do not have registers", "Threads never use the kernel", "The address space and page tables stay the same, so TLB and cache state remain useful", "Threads share one program counter"],
+    "answer": 2,
+    "why": "Same-process switches skip changing page tables, so cached translations and data are more likely to remain valid."
+  },
+  {
+    "q": "ps shows a process in state Z (<defunct>). What is going on?",
+    "options": ["It is a zombie: it exited but its parent has not called wait() yet", "It is an orphan that init will kill", "It is waiting for disk I/O", "It is being swapped to disk"],
+    "answer": 0,
+    "why": "A zombie keeps only its exit status in the process table until the parent reaps it with wait()."
+  },
+  {
+    "q": "What does exec() do to the calling process?",
+    "options": ["Creates a new child with a new PID", "Replaces its program image with a new program while keeping the same PID", "Pauses it until a child exits", "Copies its memory to a new process"],
+    "answer": 1,
+    "why": "exec loads a new program into the current process; on success it never returns to the old code."
+  },
+  {
+    "q": "Why does fork() stay fast even for a process using 4 GB of memory?",
+    "options": ["The child gets no memory", "The kernel compresses the pages", "Only the stack is copied", "Copy-on-write: pages are shared read-only and copied only when written"],
+    "answer": 3,
+    "why": "COW defers copying until a write, so a fork followed by exec copies almost nothing."
+  }
+]

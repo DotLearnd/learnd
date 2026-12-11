@@ -1,0 +1,50 @@
+[
+  {
+    "q": "The client sends SYN with seq=1000 and the server replies SYN-ACK with seq=5000. What acknowledgement number does the client put in its final ACK?",
+    "options": ["5000", "1001", "5001", "1000"],
+    "answer": 2,
+    "why": "The SYN flag consumes one sequence number, so the client acknowledges the server's ISN plus one: 5001."
+  },
+  {
+    "q": "Which side of a TCP connection ends up in TIME_WAIT?",
+    "options": ["The side that sends the first FIN (the active closer)", "Always the server", "The side that receives the first FIN", "Neither; TIME_WAIT only happens after a RST"],
+    "answer": 0,
+    "why": "The active closer waits 2 x MSL after sending the final ACK, so it can resend that ACK and let stale segments expire."
+  },
+  {
+    "q": "A receiver's application stops reading from its socket. What does TCP do?",
+    "options": ["Congestion control halves cwnd", "The receiver drops new segments and the sender times out", "The connection is reset", "The receiver advertises a shrinking, then zero, receive window and the sender pauses"],
+    "answer": 3,
+    "why": "That is flow control: the receive window reflects free buffer space. At zero, the sender stops and sends small window probes until space opens."
+  },
+  {
+    "q": "During slow start, how does the congestion window grow?",
+    "options": ["By one segment per round trip", "It roughly doubles every round trip", "It stays fixed until the first loss", "It grows by the size of the receive window"],
+    "answer": 1,
+    "why": "Each ACK adds one segment, so a full window of ACKs doubles cwnd per RTT. Linear growth is congestion avoidance."
+  },
+  {
+    "q": "In classic TCP Reno, what happens when the sender receives three duplicate ACKs?",
+    "options": ["It retransmits the missing segment and halves the congestion window", "It resets cwnd to one segment and restarts slow start", "It closes the connection", "It ignores them until the retransmission timer expires"],
+    "answer": 0,
+    "why": "Three duplicate ACKs trigger fast retransmit and fast recovery: ssthresh and cwnd drop to half. A timeout is the case that resets cwnd to one segment."
+  },
+  {
+    "q": "Which application is the best fit for UDP?",
+    "options": ["Downloading a software update", "Submitting a bank transfer form", "A live voice call where late audio is useless", "Replicating database transactions"],
+    "answer": 2,
+    "why": "Voice needs low latency and can tolerate small losses; retransmitting old audio would only add delay. The others need every byte in order."
+  },
+  {
+    "q": "A server shows thousands of sockets in CLOSE_WAIT. What is the most likely cause?",
+    "options": ["A SYN flood attack", "The application is not calling close() after the peer closed", "The network is congested", "The receive window is zero"],
+    "answer": 1,
+    "why": "CLOSE_WAIT means the peer sent FIN and the kernel is waiting for the local application to close its side. Piling up points to a connection leak in the code."
+  },
+  {
+    "q": "Why does HTTP/3 over QUIC avoid the head-of-line blocking that HTTP/2 over TCP suffers from?",
+    "options": ["QUIC never loses packets", "QUIC uses larger windows", "QUIC sends each request over a separate TCP connection", "QUIC delivers each stream independently, so a loss only stalls its own stream"],
+    "answer": 3,
+    "why": "TCP is one ordered byte stream, so one loss blocks everything behind it. QUIC tracks ordering per stream, so other streams keep flowing."
+  }
+]

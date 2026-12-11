@@ -1,0 +1,50 @@
+[
+  {
+    "q": "If A : B = 3 : 4 and B : C = 6 : 7, what is A : B : C?",
+    "options": ["3 : 4 : 7", "9 : 12 : 14", "18 : 24 : 21", "9 : 12 : 16"],
+    "answer": 1,
+    "why": "Make B equal: 3 : 4 = 9 : 12 and 6 : 7 = 12 : 14, so A : B : C = 9 : 12 : 14."
+  },
+  {
+    "q": "The average of 11 results is 50. The average of the first six is 49 and of the last six is 52. What is the sixth result?",
+    "options": ["56", "52", "50", "54"],
+    "answer": 0,
+    "why": "The sixth result is counted in both groups: 6 × 49 + 6 × 52 - 11 × 50 = 294 + 312 - 550 = 56."
+  },
+  {
+    "q": "How many kg of sugar at ₹36/kg must be mixed with 20 kg of sugar at ₹50/kg to get a mixture worth ₹44/kg?",
+    "options": ["12 kg", "16 kg", "18 kg", "15 kg"],
+    "answer": 3,
+    "why": "Alligation: cheaper : dearer = (50 - 44) : (44 - 36) = 6 : 8 = 3 : 4. With 20 kg of the dearer sugar, the cheaper is 20 × 3/4 = 15 kg. Check: (540 + 1000) / 35 = 44."
+  },
+  {
+    "q": "A container holds 80 litres of pure milk. 8 litres are removed and replaced with water, and this is done twice. How much milk is left?",
+    "options": ["64 L", "64.8 L", "65.6 L", "72 L"],
+    "answer": 1,
+    "why": "Milk left = 80 × (1 - 8/80)² = 80 × 0.81 = 64.8 L."
+  },
+  {
+    "q": "The sum of a mother's and her daughter's ages is 50. Five years ago the mother was 7 times as old as the daughter. What is the mother's present age?",
+    "options": ["35", "38", "40", "42"],
+    "answer": 2,
+    "why": "Let the daughter be d, mother 50 - d. Then 45 - d = 7(d - 5), so 80 = 8d and d = 10. The mother is 40."
+  },
+  {
+    "q": "A starts a business with ₹20,000. B joins 4 months later with ₹30,000. Out of a year-end profit of ₹13,000, what is B's share?",
+    "options": ["₹7,800", "₹5,200", "₹8,125", "₹6,500"],
+    "answer": 3,
+    "why": "Capital × time: A = 20000 × 12 = 240000, B = 30000 × 8 = 240000. The ratio is 1 : 1, so B gets ₹6,500."
+  },
+  {
+    "q": "The average weight of 8 people rises by 2.5 kg when one person weighing 65 kg is replaced by a new person. What does the new person weigh?",
+    "options": ["75 kg", "80 kg", "85 kg", "90 kg"],
+    "answer": 2,
+    "why": "The total rises by 8 × 2.5 = 20 kg, so the new person weighs 65 + 20 = 85 kg."
+  },
+  {
+    "q": "40 litres of a mixture has milk and water in the ratio 5 : 3. How much water must be added to make the ratio 1 : 1?",
+    "options": ["10 L", "8 L", "12 L", "15 L"],
+    "answer": 0,
+    "why": "Milk = 25 L and water = 15 L. Milk stays the same, so water must become 25 L: add 10 L."
+  }
+]

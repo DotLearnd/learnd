@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A team reviews the design document line by line against the requirements before any code is written. What is this?",
+    "options": ["Validation through acceptance testing", "Verification through static testing", "Regression testing", "Exploratory testing"],
+    "answer": 1,
+    "why": "Reviewing a work product against its specification without running anything is verification, and it is a form of static testing."
+  },
+  {
+    "q": "The company logo on the login page shows the old brand name after a rebrand. Nothing else is affected. How would you usually classify it?",
+    "options": ["High severity, low priority", "High severity, high priority", "Low severity, high priority", "Low severity, low priority"],
+    "answer": 2,
+    "why": "The defect does no functional damage, so severity is low, but every user sees it and it hurts the brand, so the business wants it fixed soon."
+  },
+  {
+    "q": "A developer fixes a bug in the coupon code field. Which activity confirms that this exact bug is gone?",
+    "options": ["Retesting the failed case", "A full regression run", "Smoke testing the build", "Load testing"],
+    "answer": 0,
+    "why": "Retesting (confirmation testing) runs the specific failed test again after the fix. Regression checks that other things did not break."
+  },
+  {
+    "q": "A new build arrives. Before the full test cycle, you check the app starts, login works and the home page loads. What is this called?",
+    "options": ["Sanity testing", "Acceptance testing", "Integration testing", "Smoke testing"],
+    "answer": 3,
+    "why": "Smoke testing is a broad, shallow check of critical paths on a fresh build to decide whether it is stable enough to test further."
+  },
+  {
+    "q": "The software matches every line of its specification, but users cannot do their job with it because the spec missed a key need. Which statement fits?",
+    "options": ["It failed verification", "It failed validation", "It failed unit testing", "It failed smoke testing"],
+    "answer": 1,
+    "why": "Validation asks whether we built the right product for the user. Meeting the spec means verification passed; missing the real need means validation failed."
+  },
+  {
+    "q": "Which part of a bug report most often decides whether a developer can act on it quickly?",
+    "options": ["The tester's opinion of how serious it is", "A request to fix it urgently", "Exact steps, environment, and expected versus actual results", "A long description of the whole feature"],
+    "answer": 2,
+    "why": "If a developer cannot reproduce the bug, it bounces back. Precise steps, build, environment, test data and expected versus actual make reproduction fast."
+  },
+  {
+    "q": "In the V-model, which test level is planned alongside the requirements phase?",
+    "options": ["Acceptance testing", "Unit testing", "Integration testing", "Static analysis"],
+    "answer": 0,
+    "why": "The V-model pairs requirements with acceptance testing, system design with system testing, detailed design with integration testing and code with unit testing."
+  }
+]

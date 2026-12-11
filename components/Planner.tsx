@@ -28,7 +28,7 @@ export function Planner() {
         ) : <span className="tiny faint" style={{ width: 22, textAlign: 'center' }}>{e.type === 'quiz' ? '?' : '❏'}</span>}
         <Link href={e.href} style={{ flex: 1, minWidth: 0, color: 'var(--text)' }}>
           <span style={{ fontWeight: 600 }}>{e.title}</span>
-          <span className="tiny muted" style={{ display: 'block' }}>{e.stepTitle}{e.item?.difficulty ? ` · ${e.item.difficulty}` : ''}</span>
+          <span className="tiny muted" style={{ display: 'block' }}>{e.moduleName ? <span className="gold">{e.moduleName} · </span> : null}{e.stepTitle}{e.item?.difficulty ? ` · ${e.item.difficulty}` : ''}</span>
         </Link>
         <span className="tiny muted nowrap">{e.minutes} min</span>
       </div>
@@ -37,7 +37,7 @@ export function Planner() {
 
   return (
     <div className="page">
-      <div className="section-head"><div><h1 style={{ marginBottom: 4 }}>Planner</h1><p className="muted" style={{ margin: 0 }}>Your next two weeks, rebuilt every day from what&apos;s left.</p></div></div>
+      <div className="section-head"><div><h1 style={{ marginBottom: 4 }}>Planner</h1><p className="muted" style={{ margin: 0 }}>Your next two weeks, rebuilt every day from what&apos;s left. Each day mixes DSA practice with the theory of your subjects.</p></div></div>
 
       <div className="card" style={{ marginBottom: 18 }}>
         <div className="grid three">
@@ -55,7 +55,7 @@ export function Planner() {
       {plan.pace === 'ahead' && <div className="callout plain" style={{ marginBottom: 14 }}>You&apos;re ahead of pace. Nice work.</div>}
       {plan.focused && (
         <div className="callout plain" style={{ marginBottom: 14 }}>
-          Everything left would need about {plan.fullHoursPerDay} hours a day before your date, so I&apos;ve kept the must-do problems{p.companies.includes('amazon') ? ' (Amazon favourites, Blind 75 and core easy and medium)' : ' (Blind 75 and core easy and medium)'} and set {plan.dropped} optional items aside.
+          Everything left would need about {plan.fullHoursPerDay} hours a day before your date, so I&apos;ve kept the must-do problems{p.companies.includes('amazon') ? ' (Amazon favourites, Blind 75 and core easy and medium)' : ' (Blind 75 and core easy and medium)'} and the beginner and intermediate theory, and set {plan.dropped} optional items aside.
           {plan.plannedMinutes < plan.focusedMinutes ? ` Even those need about ${plan.neededHoursPerDay} hours a day, so the days below take them in learning order. More hours a day or a later date fits more in.` : ' More hours a day or a later date brings the rest back.'}
         </div>
       )}

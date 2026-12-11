@@ -4,7 +4,24 @@ import { useStore } from './Store';
 import { buildPlan, formatMinutes } from '@/lib/planner';
 import { ARTICLES, PROBLEMS, STEPS, START_STEP, keyFor, stepArticles } from '@/lib/dsa';
 import { stepProgress, daysBetween, dayKey, counts } from '@/lib/progress';
-import { modulesFor } from '@/lib/catalog';
+import { modulesFor, MODULES, type Module } from '@/lib/catalog';
+import { allModuleArticles, moduleProgress, startArticle } from '@/lib/modules';
+import type { State } from '@/lib/progress';
+
+/** Every article on LearnD: DSA plus every subject module. */
+const TOTAL_ARTICLES = ARTICLES.length + allModuleArticles.length;
+const LIVE_SUBJECTS = MODULES.filter(m => m.status === 'live');
+
+/** Done and total for one module: DSA counts path items, other modules count articles read. */
+function progressOf(state: State, m: Module) {
+  if (m.id === 'dsa') {
+    const total = STEPS.reduce((a, s) => a + s.items.length, 0);
+    const done = STEPS.reduce((a, s) => a + stepProgress(state, s.n).done, 0);
+    return { done, total, unit: 'items' };
+  }
+  const p = moduleProgress(state.done, m.id);
+  return { done: p.read, total: p.total, unit: 'articles' };
+}
 import { Heatmap } from './ProgressBits';
 import { Logo, IFlame, IStar, ICheck } from './icons';
 import { Visualizer } from './Visualizer';
@@ -27,14 +44,14 @@ function Landing() {
           <p className="lead">LearnD builds a plan around your role, your target companies and your interview date. Learn each pattern with step-by-step visuals, practise on LeetCode, and watch your streak grow.</p>
           <div className="row wrap" style={{ marginTop: 22 }}>
             <Link href="/start/" className="btn primary lg">Get started, it takes 3 minutes</Link>
-            <Link href="/learn/dsa/" className="btn lg">Browse the DSA path</Link>
+            <Link href="/learn/" className="btn lg">Browse {LIVE_SUBJECTS.length > 1 ? `${LIVE_SUBJECTS.length} subjects` : 'the DSA path'}</Link>
           </div>
         </div>
         <TerminalHero />
       </section>
       <section className="section grid three">
         {[
-          ['▶', 'See it move', `${new Set(ARTICLES.flatMap(a => a.viz)).size} visualizers walk through pointers, trees, graphs and DP tables one step at a time.`],
+          ['▶', 'See it move', `${new Set(ARTICLES.flatMap(a => a.viz)).size} visualizers walk through pointers, trees, graphs and DP tables one step at a time.${allModuleArticles.some(a => a.diagrams > 0) ? ' Theory articles add animated protocol and architecture diagrams.' : ''}`],
           ['{ }', 'Four languages', 'Every code example in Python, C++, Java and JavaScript. Pick yours once and it sticks.'],
           ['◎', 'Starts where you are', 'A short placement quiz sets your level, so you skip what you already know.'],
           ['▦', 'A plan that adapts', 'Give your interview date and daily hours. Miss a day and the plan spreads the work again.'],
@@ -49,8 +66,8 @@ function Landing() {
         <Visualizer id="two-pointers" />
       </section>
       <section className="section card" style={{ textAlign: 'center' }}>
-        <h2><CountUp value={STEPS.length} /> steps, <CountUp value={ARTICLES.length} /> articles, <CountUp value={PROBLEMS.length} ms={1400} /> problems</h2>
-        <p className="muted">DSA is live now. Databases, OS, networks, system design and 14 role paths are on the way.</p>
+        <h2><CountUp value={LIVE_SUBJECTS.length} /> subject{LIVE_SUBJECTS.length === 1 ? '' : 's'}, <CountUp value={TOTAL_ARTICLES} /> articles, <CountUp value={PROBLEMS.length} ms={1400} /> problems</h2>
+        <p className="muted">{landingLine()}</p>
         <Link href="/start/" className="btn primary">Start my plan</Link>
       </section>
     </div>
@@ -88,7 +105,7 @@ function Dashboard() {
         <div className="card kpi"><span className="label">Day streak</span><span className="big-number row" style={{ gap: 6 }}><IFlame width={26} className="flame-live" style={{ color: 'var(--gold)' }} /><CountUp value={streak} /></span><span className="small muted">Longest: {longest}</span></div>
         <div className="card kpi"><span className="label">Points</span><span className="big-number row" style={{ gap: 6 }}><IStar width={26} className="star-live" style={{ color: 'var(--gold)' }} /><CountUp value={points} /></span><Link href="/leaderboard/" className="small">See leaderboard</Link></div>
         <div className="card kpi"><span className="label">Problems solved</span><span className="big-number"><CountUp value={c.problems} /></span><span className="small muted">of {PROBLEMS.length}</span></div>
-        <div className="card kpi"><span className="label">Articles read</span><span className="big-number"><CountUp value={c.articles} /></span><span className="small muted">of {ARTICLES.length}</span></div>
+        <div className="card kpi"><span className="label">Articles read</span><span className="big-number"><CountUp value={c.articles} /></span><span className="small muted">of {TOTAL_ARTICLES} in {LIVE_SUBJECTS.length} subject{LIVE_SUBJECTS.length === 1 ? '' : 's'}</span></div>
       </div>
 
       <div className="grid two section">
@@ -102,7 +119,7 @@ function Dashboard() {
                 {today.entries.slice(0, 6).map(e => (
                   <Link key={e.key} href={e.href} className="article-card" style={{ padding: '9px 12px' }}>
                     <span className="ic" style={{ width: 30, height: 30 }}>{e.type === 'article' ? '❏' : e.type === 'quiz' ? '?' : '✓'}</span>
-                    <span style={{ flex: 1, minWidth: 0 }}><span style={{ display: 'block', fontWeight: 600 }}>{e.title}</span><span className="tiny muted">{e.stepTitle} · {e.minutes} min</span></span>
+                    <span style={{ flex: 1, minWidth: 0 }}><span style={{ display: 'block', fontWeight: 600 }}>{e.title}</span><span className="tiny muted">{e.moduleName ? `${e.moduleName} · ` : ''}{e.stepTitle} · {e.minutes} min</span></span>
                   </Link>
                 ))}
                 {today.entries.length > 6 && <span className="small muted">and {today.entries.length - 6} more</span>}
@@ -131,16 +148,32 @@ function Dashboard() {
       <div className="section">
         <div className="section-head"><h2>Your modules</h2><Link href="/learn/" className="small">All modules</Link></div>
         <div className="grid three">
-          {mods.slice(0, 6).map(m => (
-            <Link key={m.id} href={m.status === 'live' ? `/learn/${m.id}/` : '/learn/'} className="card hover" style={{ color: 'var(--text)', textDecoration: 'none' }}>
-              <div className="row between"><strong>{m.name}</strong>{m.status === 'live' ? <span className="badge green">Live</span> : <span className="badge">Soon</span>}</div>
-              <p className="small muted" style={{ margin: '6px 0 0' }}>{m.blurb}</p>
-            </Link>
-          ))}
+          {[...mods.filter(m => m.status === 'live'), ...mods.filter(m => m.status !== 'live')].slice(0, 9).map(m => {
+            const live = m.status === 'live';
+            const pr = live ? progressOf(state, m) : null;
+            const next = live && m.id !== 'dsa' ? startArticle(state.done, m.id, p.level) : undefined;
+            return (
+              <Link key={m.id} href={live ? `/learn/${m.id}/` : '/learn/'} className="card hover module-card" style={{ color: 'var(--text)', textDecoration: 'none', opacity: live ? 1 : 0.7 }}>
+                <div className="row between"><strong>{m.name}</strong>{live ? <span className="count">{pr!.done}/{pr!.total} {pr!.unit}</span> : <span className="badge">Being written</span>}</div>
+                <p className="small muted" style={{ margin: '6px 0 0' }}>{live && next && pr!.done < pr!.total ? `Next: ${next.title}` : m.blurb}</p>
+                {pr && <div className="bar thin"><span style={{ width: `${pr.total ? (pr.done / pr.total) * 100 : 0}%` }} /></div>}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </div>
   );
+}
+
+function landingLine() {
+  const live = LIVE_SUBJECTS.filter(m => m.id !== 'dsa');
+  const soon = MODULES.filter(m => m.status !== 'live');
+  if (!live.length) return 'DSA is live now. Databases, OS, networks, system design and 14 role paths are on the way.';
+  const names = live.slice(0, 5).map(m => m.short).join(', ') + (live.length > 5 ? ` and ${live.length - 5} more` : '');
+  return soon.length
+    ? `DSA plus ${names}, across 14 role paths. More subjects are being written.`
+    : `DSA plus ${names}: every subject for all 14 role paths.`;
 }
 
 function greeting() {

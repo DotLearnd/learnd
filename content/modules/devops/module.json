@@ -1,0 +1,19 @@
+{
+  "sections": [
+    {
+      "title": "Foundations",
+      "blurb": "The Linux command line and the Git and CI/CD workflow every DevOps interview assumes.",
+      "articles": ["linux-essentials", "git-and-ci-cd"]
+    },
+    {
+      "title": "Containers and orchestration",
+      "blurb": "Packaging applications with Docker and running them at scale on Kubernetes.",
+      "articles": ["docker-and-containers", "kubernetes"]
+    },
+    {
+      "title": "Cloud and reliability",
+      "blurb": "Core cloud services, infrastructure as code, and keeping systems reliable with SRE practices.",
+      "articles": ["cloud-fundamentals", "infrastructure-as-code", "observability-and-sre"]
+    }
+  ]
+}

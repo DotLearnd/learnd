@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Which structure works best for \"Tell me about yourself\"?",
+    "options": ["Name, hometown, schooling, family and hobbies", "Present, past highlights, future goals and why this role", "A full reading of your resume", "Your salary expectations"],
+    "answer": 1,
+    "why": "A 60 to 90 second pitch about what you do now, your best achievements and why you want this role sets up the rest of the interview."
+  },
+  {
+    "q": "Which is the strongest answer to \"What is your biggest weakness?\"",
+    "options": ["I am a perfectionist.", "I have no weaknesses.", "I don't enjoy coding much.", "I used to overcommit; I now check my load before agreeing, and I've met every commitment in the last three sprints."],
+    "answer": 3,
+    "why": "It names a real weakness, shows its effect and gives concrete evidence of improvement. The others are fake, untrue or fatal for the role."
+  },
+  {
+    "q": "A switcher's manager has been unfair. How should the candidate answer \"Why are you leaving?\"",
+    "options": ["Explain in detail how the manager behaved", "Say there is no reason", "Talk briefly and positively about the growth or ownership they want next", "Say the company is badly run"],
+    "answer": 2,
+    "why": "Interviewers look for red flags. Focusing on what you are moving towards answers the question without criticising anyone."
+  },
+  {
+    "q": "A candidate spent a year preparing for a government exam. What is the best way to explain the gap?",
+    "options": ["Briefly say what happened, what they did meanwhile, and why they are ready now", "Hide it by stretching the dates of an internship", "Refuse to discuss it", "Give a long account of the exam syllabus"],
+    "answer": 0,
+    "why": "A short, honest account with evidence of current readiness turns the gap into a non-issue. Hiding it can lead to an offer being withdrawn after a background check."
+  },
+  {
+    "q": "Your notice period is 90 days, and your company allows a buyout. The interviewer asks when you can join. What should you say?",
+    "options": ["\"Immediately\"", "\"In 30 days\", to sound attractive", "\"My notice period is 90 days; a buyout is possible, so I might join around 60 days\"", "\"I don't know\""],
+    "answer": 2,
+    "why": "Give the official period and the realistic options. Promising a date you cannot meet can cost you the offer."
+  },
+  {
+    "q": "What makes an answer to \"Why do you want to join us?\" strong?",
+    "options": ["Saying it is a big brand with a good salary", "Something specific about the company, linked to your skills, and what the role offers you", "Saying you applied to many companies", "Praising the interviewer"],
+    "answer": 1,
+    "why": "Specific research connected to your own experience shows genuine interest and suggests you are likely to stay."
+  },
+  {
+    "q": "You can only work in two cities because of family responsibilities. When should you say so?",
+    "options": ["Never; accept everything and decide later", "Only after the offer letter arrives", "After joining", "Early and calmly, when relocation comes up"],
+    "answer": 3,
+    "why": "Being honest early lets both sides find a fit. Declining after the offer wastes everyone's time and can affect future applications."
+  }
+]

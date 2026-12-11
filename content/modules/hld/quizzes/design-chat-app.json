@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Why are chat servers in a messaging system considered stateful?",
+    "options": ["They store all message history in memory", "Each holds specific users' persistent connections, so a message must reach the right server", "They run database transactions", "They cache user profiles"],
+    "answer": 1,
+    "why": "A recipient's live connection lives on one particular server, so routing must know which server that is."
+  },
+  {
+    "q": "When should the sender's app show the first tick (sent)?",
+    "options": ["As soon as the user presses send", "When the recipient reads the message", "After the server has persisted the message and acknowledged it", "When the push notification is delivered"],
+    "answer": 2,
+    "why": "Acknowledging only after persistence guarantees that a 'sent' message cannot be lost; until then the client keeps retrying from its outbox."
+  },
+  {
+    "q": "A flaky network makes the client resend the same message twice. How does the server avoid storing it twice?",
+    "options": ["By deduplicating on a client-generated message ID", "By comparing message text", "By rejecting all retries", "By using a 301 redirect"],
+    "answer": 0,
+    "why": "The client attaches a unique ID to each message and reuses it on retries, so the server can recognise and drop duplicates."
+  },
+  {
+    "q": "Ravi was offline for an hour and reconnects. How does he get the messages he missed?",
+    "options": ["The push notification contains all of them", "Senders must resend them", "They are lost if he was offline more than a few minutes", "His app asks for all messages after its last synced message ID"],
+    "answer": 3,
+    "why": "Messages are persisted and the client tracks its sync position, so reconnecting is a simple query for everything after that ID."
+  },
+  {
+    "q": "Which partition key fits a wide-column message store where the main query is 'latest 50 messages in this chat'?",
+    "options": ["sender_id", "conversation_id", "message timestamp alone", "recipient's country"],
+    "answer": 1,
+    "why": "Partitioning by conversation puts a chat's messages together, sorted by message ID, so the query reads one partition."
+  },
+  {
+    "q": "Why should media files not be sent through the chat servers?",
+    "options": ["Chat servers cannot handle binary data", "Media must be stored in the relational database", "Large uploads would tie up connection servers; clients upload to object storage and send only a reference", "WebSockets forbid files"],
+    "answer": 2,
+    "why": "Chat servers are optimised for many small messages; large files go directly to object storage and are served through a CDN."
+  },
+  {
+    "q": "What is a sensible way to implement online status for hundreds of millions of users?",
+    "options": ["Broadcast every status change to all contacts immediately", "Query each user's phone when someone opens a chat", "Store status in the message store", "Track heartbeats and send status only to users viewing that chat, or on demand"],
+    "answer": 3,
+    "why": "Presence is high-volume and tolerates slight staleness; broadcasting every change to every contact would multiply traffic enormously."
+  }
+]

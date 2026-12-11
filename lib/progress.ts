@@ -1,6 +1,7 @@
 // Pure progress logic: state shape, points, streaks, badges. No browser APIs here,
 // so it runs the same in tests, in the browser and when merging with the database.
 import { ARTICLES, ALL_ITEMS, PROBLEMS, STEPS, POINTS, pointsForItem, keyFor, type Level } from './dsa';
+import { MODULE_CONTENT, moduleArticles, moduleKey, parseModuleKey, hasContent } from './modules';
 
 export interface Profile {
   name: string;
@@ -154,11 +155,17 @@ export function streaks(activity: Record<string, number>, today = dayKey()): { c
   return { current, longest: Math.max(longest, current) };
 }
 
+const DSA_ARTICLE_KEYS = new Set(ARTICLES.map(a => keyFor.article(a.slug)));
+
+/** Counts of finished work. `articles` and `quizzes` cover DSA and every subject module. */
 export function counts(s: State) {
   const keys = Object.keys(s.done);
   const problemKeys = new Set(PROBLEMS.map(p => keyFor.item(p.key)));
   return {
     articles: keys.filter(k => k.startsWith('a:')).length,
+    dsaArticles: keys.filter(k => DSA_ARTICLE_KEYS.has(k)).length,
+    moduleArticles: keys.filter(k => k.startsWith('a:') && parseModuleKey(k)).length,
+    moduleQuizzes: keys.filter(k => k.startsWith('q:') && parseModuleKey(k)).length,
     problems: keys.filter(k => problemKeys.has(k)).length,
     items: keys.filter(k => k.startsWith('p:')).length,
     quizzes: keys.filter(k => k.startsWith('q:')).length,
@@ -196,7 +203,7 @@ export function badges(s: State, today = dayKey()): Badge[] {
   add('first-step', 'First step', 'Finish anything on LearnD', '✦', Object.keys(s.done).length > 0);
   add('placed', 'Placed', 'Take the placement quiz', '◎', !!s.done['placement']);
   add('reader-5', 'Reader', 'Read 5 articles', '❏', c.articles >= 5);
-  add('reader-all', 'Bookworm', `Read all ${ARTICLES.length} DSA articles`, '❐', c.articles >= ARTICLES.length);
+  add('reader-all', 'Bookworm', `Read all ${ARTICLES.length} DSA articles`, '❐', c.dsaArticles >= ARTICLES.length);
   add('solver-10', 'Solver', 'Solve 10 problems', '✓', c.problems >= 10);
   add('solver-50', 'Grinder', 'Solve 50 problems', '✔', c.problems >= 50);
   add('solver-150', 'Problem crusher', 'Solve 150 problems', '★', c.problems >= 150);
@@ -208,6 +215,22 @@ export function badges(s: State, today = dayKey()): Badge[] {
   add('step-done', 'Step cleared', 'Finish every item in one step', '▲', STEPS.some(st => allDone(st.items)));
   add('blind75', 'Blind 75', 'Solve every Blind 75 problem', '⬢', allDone(tagged('blind75')));
   add('amazon', 'Amazon ready', 'Solve every Amazon-reported problem', '⬡', allDone(tagged('amazon')));
+  // Subject modules
+  const readAll = (id: string) => {
+    const list = moduleArticles(id);
+    return list.length > 0 && list.every(a => s.done[moduleKey.article(id, a.slug)]);
+  };
+  const touched = new Set<string>();
+  for (const k of Object.keys(s.done)) {
+    if (DSA_ARTICLE_KEYS.has(k)) touched.add('dsa');
+    const m = parseModuleKey(k);
+    if (m?.kind === 'article') touched.add(m.module);
+  }
+  const passed = Object.entries(s.done).filter(([k, e]) => parseModuleKey(k)?.kind === 'quiz' && e.of && (e.score ?? 0) >= e.of * 0.6).length;
+  add('subject-cleared', 'Subject cleared', 'Read every article in one subject other than DSA', '▣', MODULE_CONTENT.some(m => readAll(m.id)));
+  add('all-rounder', 'All-rounder', 'Read at least one article in 5 different subjects', '✺', touched.size >= 5);
+  add('theory-buff', 'Theory buff', 'Pass 20 subject quizzes with 60% or more', '◈', passed >= 20);
+  if (hasContent('hld')) add('system-thinker', 'System thinker', 'Read every system design article', '⌘', readAll('hld'));
   return list.map(b => ({ ...b, earned: earned[b.id] }));
 }
 

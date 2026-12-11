@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Why should an expense-sharing app store ₹899.50 as the integer 89950 rather than the double 899.5?",
+    "options": ["Integers use less memory", "Binary floating point can't represent most decimal fractions exactly, so sums drift and balances stop adding to zero", "Doubles cannot be negative", "Databases cannot store doubles"],
+    "answer": 1,
+    "why": "Rounding errors accumulate across many additions. Integer paise (or BigDecimal) keep every balance exact."
+  },
+  {
+    "q": "₹100 (10000 paise) is split equally among 3 people. Which set of shares is correct?",
+    "options": ["3333, 3333, 3333", "3333.33 each", "3334, 3333, 3333", "3400, 3300, 3300"],
+    "answer": 2,
+    "why": "Shares must total exactly 10000. Integer division gives 3333 with 1 paisa left over, which goes to one participant deterministically."
+  },
+  {
+    "q": "Aman owes Bela ₹100 and Bela owes Chirag ₹100. What does debt simplification produce?",
+    "options": ["Aman pays Chirag ₹100", "Aman pays Bela ₹100 and Bela pays Chirag ₹100", "Chirag pays Aman ₹100", "Nothing; the debts cancel"],
+    "answer": 0,
+    "why": "Net balances are Aman −100, Bela 0, Chirag +100. One payment from Aman to Chirag settles everyone."
+  },
+  {
+    "q": "The greedy algorithm repeatedly matches the largest creditor with the largest debtor. What can you guarantee about the result for n people with non-zero balances?",
+    "options": ["It is always the true minimum number of payments", "Exactly n payments", "It needs n² payments in the worst case", "At most n − 1 payments, though not always the true minimum"],
+    "answer": 3,
+    "why": "Each step fully settles at least one person, so there are at most n − 1 steps. The exact minimum is NP-hard in general."
+  },
+  {
+    "q": "Product wants a new 'split by shares' option (for example 2:1:1). With split types behind a SplitStrategy interface, what is the change?",
+    "options": ["Add a switch case inside Ledger.addExpense", "Add a ShareSplit class implementing SplitStrategy", "Change the Expense table schema", "Rewrite the simplifier"],
+    "answer": 1,
+    "why": "Each split type is its own strategy, so a new type is a new class and existing code is untouched (Open/Closed)."
+  },
+  {
+    "q": "Why does the ledger keep one net balance per user instead of every pairwise debt?",
+    "options": ["Net balances are enough to settle and simplify, always sum to zero, and stay small to update", "Pairwise debts are illegal to store", "Net balances are faster to print", "It hides who paid"],
+    "answer": 0,
+    "why": "Settlement only depends on each person's net position. Expense history can still be kept separately for auditing and display."
+  },
+  {
+    "q": "A PercentSplit receives percentages [50, 30, 10]. What should it do?",
+    "options": ["Scale them up to 100 silently", "Split only 90% of the amount", "Reject the input because the percentages do not add up to 100", "Give the remaining 10% to the payer"],
+    "answer": 2,
+    "why": "Validation belongs in the strategy. Silently adjusting user input would create balances nobody agreed to."
+  }
+]

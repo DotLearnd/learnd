@@ -1,0 +1,44 @@
+[
+  {
+    "q": "The backend team wants to rename a field in the orders API response. Why should a TPM push for a versioned change and a deprecation period?",
+    "options": ["Renaming fields is always slow to deploy", "Old app versions installed on users' phones still expect the old field and would break", "CDNs cannot cache renamed fields", "It is required by HTTP"],
+    "answer": 1,
+    "why": "Mobile users update slowly. Breaking the contract breaks every old version still in use, so changes must stay backward compatible or be versioned."
+  },
+  {
+    "q": "An engineer estimates a task as optimistic 2 days, most likely 5 days, pessimistic 14 days. What is the three-point (PERT) estimate?",
+    "options": ["5 days", "7 days", "6 days", "14 days"],
+    "answer": 2,
+    "why": "(O + 4M + P) / 6 = (2 + 20 + 14) / 6 = 36 / 6 = 6 days, above the most likely value because the downside is larger than the upside."
+  },
+  {
+    "q": "A service has an SLO of 99.9% availability per 30-day month. About how much downtime does that allow?",
+    "options": ["About 43 minutes", "About 4 minutes", "About 7 hours", "About 3 days"],
+    "answer": 0,
+    "why": "0.1% of 30 days (43,200 minutes) is about 43 minutes."
+  },
+  {
+    "q": "In a release train, a feature is not ready at branch cut. What normally happens?",
+    "options": ["The train waits until the feature is done", "The release is cancelled", "The feature is merged into the release branch anyway", "The feature stays behind a flag and rides the next train"],
+    "answer": 3,
+    "why": "The train leaves on schedule; scope flexes, not the date. Feature flags let unfinished code exist in main without being exposed."
+  },
+  {
+    "q": "A staged mobile rollout at 10% shows the crash rate doubling. What is the right move?",
+    "options": ["Speed up to 100% to gather more data", "Halt the rollout, turn off the related feature flag if possible, and fix", "Uninstall the app from users' phones", "Ignore it until the next release"],
+    "answer": 1,
+    "why": "Staged rollouts exist to catch problems on a small share of users. You cannot roll back an installed app version, so halting and using flags limits the damage."
+  },
+  {
+    "q": "Which explanation of technical debt is most likely to win leadership's support for repaying it?",
+    "options": ["The old checkout code causes about 30% of payment incidents and doubles the time of every checkout change on the roadmap", "The code is ugly and engineers dislike it", "Other companies have cleaner code", "We should rewrite everything in a new language"],
+    "answer": 0,
+    "why": "Debt framed in business cost, incidents and delivery speed on planned work, connects repayment to goals leadership already cares about."
+  },
+  {
+    "q": "Users report that a changed profile photo takes a minute to appear for others. What is the most likely technical reason?",
+    "options": ["DNS resolution is failing", "The database lost the data", "A cache is serving the old photo until it expires or is invalidated", "The API is rate limited"],
+    "answer": 2,
+    "why": "Caches trade freshness for speed. Stale data for a short period after an update is the classic symptom."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A mobile client times out waiting for a response and retries automatically. For which request is the retry safe without extra protection?",
+    "options": ["POST /orders", "PUT /users/7 with the full user object", "POST /payments", "PATCH /counter with {\"increment\": 1}"],
+    "answer": 1,
+    "why": "PUT replaces the resource with the same body, so repeating it has the same effect: it is idempotent. The POSTs and the increment PATCH could apply twice."
+  },
+  {
+    "q": "A logged-in user who is not an admin calls DELETE /admin/users/9. What status code fits best?",
+    "options": ["403 Forbidden", "401 Unauthorized", "400 Bad Request", "500 Internal Server Error"],
+    "answer": 0,
+    "why": "The server knows who the user is but they lack permission, which is 403. 401 is for missing or invalid authentication."
+  },
+  {
+    "q": "Which cookie attribute stops JavaScript running on the page from reading the session cookie?",
+    "options": ["Secure", "SameSite=Strict", "Max-Age", "HttpOnly"],
+    "answer": 3,
+    "why": "HttpOnly hides the cookie from document.cookie and other scripts, which limits what an XSS payload can steal. Secure only restricts it to HTTPS."
+  },
+  {
+    "q": "What problem does HTTP/2 still have that HTTP/3 removes?",
+    "options": ["Headers are sent uncompressed", "Only one request can be in flight per connection", "A single lost TCP packet stalls every stream on the connection", "It cannot use TLS"],
+    "answer": 2,
+    "why": "HTTP/2 multiplexes streams over one TCP byte stream, so loss blocks them all. HTTP/3 runs over QUIC, which delivers each stream independently."
+  },
+  {
+    "q": "In the TLS 1.3 handshake, what is the server certificate's private key used for?",
+    "options": ["Encrypting all application data", "Signing the handshake transcript in CertificateVerify to prove identity", "Encrypting the session key sent by the client", "Generating the client's key share"],
+    "answer": 1,
+    "why": "TLS 1.3 agrees on keys with ephemeral Diffie-Hellman. The certificate key only signs, proving the server owns the certificate."
+  },
+  {
+    "q": "An attacker records encrypted HTTPS traffic today and steals the server's private key next year. With TLS 1.3, can they decrypt the recording?",
+    "options": ["Yes, the private key decrypts all past sessions", "Only sessions that used AES-GCM", "Only if the certificate has expired", "No, because session keys came from ephemeral Diffie-Hellman values that were discarded"],
+    "answer": 3,
+    "why": "That is forward secrecy. TLS 1.3 removed static RSA key exchange, so the long-term key never protected the session keys."
+  },
+  {
+    "q": "Which check does a browser NOT need to perform before trusting a server certificate?",
+    "options": ["That the certificate was issued in the same country as the server", "That the chain leads to a root CA in its trust store", "That the hostname matches a Subject Alternative Name", "That the certificate is within its validity dates"],
+    "answer": 0,
+    "why": "Validation checks signatures up to a trusted root, validity dates and the hostname. The issuing CA's location is irrelevant."
+  },
+  {
+    "q": "Why should a server accept TLS 1.3 0-RTT early data only for safe, idempotent requests?",
+    "options": ["Early data is not encrypted", "Early data cannot carry headers", "An attacker can capture and replay early data", "0-RTT disables certificate checks"],
+    "answer": 2,
+    "why": "0-RTT data is encrypted but has no replay protection from the handshake, so a repeated POST could, for example, place an order twice."
+  }
+]

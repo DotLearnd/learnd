@@ -1,5 +1,6 @@
 // Server-side (build-time) rendering of LearnD articles.
-// Markdown becomes a list of segments: plain HTML, tabbed code groups and visualizers.
+// Markdown becomes a list of segments: plain HTML, tabbed code groups, visualizers
+// (DSA) and animated diagrams (```seq and ```flow blocks, used by subject modules).
 import fs from 'node:fs';
 import path from 'node:path';
 import { Marked, type Token, type Tokens } from 'marked';
@@ -8,19 +9,47 @@ import python from 'highlight.js/lib/languages/python';
 import cpp from 'highlight.js/lib/languages/cpp';
 import java from 'highlight.js/lib/languages/java';
 import javascript from 'highlight.js/lib/languages/javascript';
+import sql from 'highlight.js/lib/languages/sql';
+import bash from 'highlight.js/lib/languages/bash';
+import yaml from 'highlight.js/lib/languages/yaml';
+import json from 'highlight.js/lib/languages/json';
+import http from 'highlight.js/lib/languages/http';
+import typescript from 'highlight.js/lib/languages/typescript';
+import kotlin from 'highlight.js/lib/languages/kotlin';
+import swift from 'highlight.js/lib/languages/swift';
+import go from 'highlight.js/lib/languages/go';
+import dockerfile from 'highlight.js/lib/languages/dockerfile';
+import plaintext from 'highlight.js/lib/languages/plaintext';
 import type { ArticleMeta } from './dsa';
+import { parseSeq, parseFlow, type SeqDiagram, type FlowDiagram } from './diagram';
+import type { Q } from '@/components/Quiz';
 
 hljs.registerLanguage('python', python);
 hljs.registerLanguage('cpp', cpp);
 hljs.registerLanguage('java', java);
 hljs.registerLanguage('javascript', javascript);
+hljs.registerLanguage('sql', sql);
+hljs.registerLanguage('bash', bash);
+hljs.registerLanguage('yaml', yaml);
+hljs.registerLanguage('json', json);
+hljs.registerLanguage('http', http);
+hljs.registerLanguage('typescript', typescript);
+hljs.registerLanguage('kotlin', kotlin);
+hljs.registerLanguage('swift', swift);
+hljs.registerLanguage('go', go);
+hljs.registerLanguage('dockerfile', dockerfile);
+hljs.registerLanguage('plaintext', plaintext);
+hljs.registerAliases(['text', 'txt'], { languageName: 'plaintext' });
 
 export const CODE_LANGS = ['python', 'cpp', 'java', 'javascript'] as const;
 
 export type Segment =
   | { kind: 'html'; html: string }
   | { kind: 'code'; blocks: { lang: string; html: string; raw: string }[] }
-  | { kind: 'viz'; id: string };
+  | { kind: 'viz'; id: string }
+  | { kind: 'diagram'; diagram: SeqDiagram | FlowDiagram };
+
+export const DIAGRAM_LANGS = ['seq', 'flow'] as const;
 
 export interface Heading {
   id: string;
@@ -108,6 +137,18 @@ export function renderMarkdown(body: string): { segments: Segment[]; headings: H
         continue;
       }
     }
+    if (t.type === 'code' && (t.lang === 'seq' || t.lang === 'flow')) {
+      // An animated diagram. If it cannot be read, show its source so the page still works
+      // (scripts/check-modules.ts and the tests report the error).
+      try {
+        const diagram = t.lang === 'seq' ? parseSeq(t.text) : parseFlow(t.text);
+        flush();
+        segments.push({ kind: 'diagram', diagram });
+        continue;
+      } catch {
+        /* falls through to a plain code block */
+      }
+    }
     if (t.type === 'code' && (CODE_LANGS as readonly string[]).includes(t.lang || '')) {
       flush();
       const blocks: { lang: string; html: string; raw: string }[] = [];
@@ -142,4 +183,37 @@ export function loadQuiz(slug: string) {
   const file = path.join(process.cwd(), 'content/dsa/quizzes', `${slug}.json`);
   if (!fs.existsSync(file)) return [];
   return JSON.parse(fs.readFileSync(file, 'utf8')) as { q: string; options: string[]; answer: number; why: string }[];
+}
+
+// ---------- subject modules ----------
+
+const MODULE_DIR = path.join(process.cwd(), 'content/modules');
+
+export function stripFrontmatter(src: string) {
+  return src.replace(/^---\n[\s\S]*?\n---\n?/, '');
+}
+
+/** Renders content/modules/<module>/articles/<slug>.md. */
+export function loadModuleArticle(module: string, slug: string) {
+  const src = fs.readFileSync(path.join(MODULE_DIR, module, 'articles', `${slug}.md`), 'utf8');
+  return renderMarkdown(stripFrontmatter(src));
+}
+
+/** The raw Markdown body of a module article (used by tests and the checker). */
+export function moduleArticleSource(module: string, slug: string) {
+  return stripFrontmatter(fs.readFileSync(path.join(MODULE_DIR, module, 'articles', `${slug}.md`), 'utf8'));
+}
+
+/** content/modules/<module>/quizzes/<slug>.json; only well-formed questions are kept, so a half-written quiz never breaks a page. */
+export function loadModuleQuiz(module: string, slug: string): Q[] {
+  const file = path.join(MODULE_DIR, module, 'quizzes', `${slug}.json`);
+  if (!fs.existsSync(file)) return [];
+  let raw: unknown;
+  try { raw = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return []; }
+  if (!Array.isArray(raw)) return [];
+  return raw.filter(
+    (q): q is Q =>
+      q && typeof q.q === 'string' && Array.isArray(q.options) && q.options.length >= 2 &&
+      Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length,
+  ).map(q => ({ q: q.q, options: q.options.map(String), answer: q.answer, why: String(q.why || ''), ...(q.code ? { code: String(q.code) } : {}) }));
 }

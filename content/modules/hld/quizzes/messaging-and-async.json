@@ -1,0 +1,50 @@
+[
+  {
+    "q": "An OrderPlaced event must reach the email, inventory and analytics services, each getting every event. Which delivery style is this?",
+    "options": ["Point-to-point queue", "Publish/subscribe", "Request/response", "Round robin"],
+    "answer": 1,
+    "why": "In pub/sub each subscriber group receives its own copy of every message; a point-to-point queue would give each message to only one consumer."
+  },
+  {
+    "q": "A Kafka topic has 8 partitions and a consumer group has 10 consumers. What happens?",
+    "options": ["All 10 consumers share the partitions equally", "Kafka creates 2 extra partitions automatically", "Up to 8 consumers get partitions; 2 sit idle", "Each consumer reads every partition"],
+    "answer": 2,
+    "why": "Within a group, each partition is read by one consumer at a time, so parallelism is capped by the partition count."
+  },
+  {
+    "q": "Events for the same order must be processed in order. What should you do in Kafka?",
+    "options": ["Use the order ID as the message key", "Use one consumer group per order", "Set the retention to 1 day", "Use at-most-once delivery"],
+    "answer": 0,
+    "why": "Messages with the same key go to the same partition, and Kafka guarantees order only within a partition."
+  },
+  {
+    "q": "A consumer credits wallets. It crashed after crediting but before committing its offset, and the message was delivered again. Which fix is correct?",
+    "options": ["Commit the offset before crediting", "Switch to a queue broker", "Increase the number of partitions", "Record the message ID in the same transaction as the credit and skip IDs already recorded"],
+    "answer": 3,
+    "why": "At-least-once delivery means duplicates happen; an idempotent consumer with a processed-ID record in the same transaction makes the effect happen once."
+  },
+  {
+    "q": "One malformed message makes the consumer throw every time, and the partition stops moving. What is the standard pattern?",
+    "options": ["Retry forever until it succeeds", "Retry a few times, then move it to a dead-letter queue and continue", "Delete the whole topic", "Switch to at-most-once for all messages"],
+    "answer": 1,
+    "why": "A dead-letter queue removes poison messages from the main flow so other messages continue, while keeping them for inspection and replay."
+  },
+  {
+    "q": "A service saves an order and then publishes an event, but sometimes the publish fails after the save. Which pattern solves this?",
+    "options": ["Two-phase commit with the email service", "Sending the event before saving", "The outbox pattern: write the event to an outbox table in the same transaction, then relay it", "Caching the event in memory"],
+    "answer": 2,
+    "why": "Writing the outbox row atomically with the order means the event cannot be lost; a relay publishes it at least once afterwards."
+  },
+  {
+    "q": "Which is an example of backpressure?",
+    "options": ["A bounded queue that makes producers wait or fail when it is full", "Adding more producers", "Increasing message size", "Turning off consumer lag monitoring"],
+    "answer": 0,
+    "why": "Backpressure pushes the consumer's limits upstream, so producers slow down instead of building an unbounded backlog."
+  },
+  {
+    "q": "Which step should stay synchronous rather than go on a queue?",
+    "options": ["Sending a welcome email", "Updating search indexes after a product edit", "Recording analytics events", "Telling the user whether their payment was approved"],
+    "answer": 3,
+    "why": "The user needs the approval result to continue, so it belongs on the request path; the others can happen a few seconds later."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A user posts a comment, the page reloads, and the comment is missing; a second later it appears. Which setup most likely causes this?",
+    "options": ["Synchronous replication", "Reads served from an asynchronous follower that is lagging", "Hash sharding", "A CP system during a partition"],
+    "answer": 1,
+    "why": "The write reached the leader, but the read went to a follower that had not applied it yet: classic replication lag. Read-your-writes fixes it."
+  },
+  {
+    "q": "You shard an events table by event timestamp using ranges. What problem appears?",
+    "options": ["Range queries by time become impossible", "Keys spread too evenly", "All new writes land on the newest shard, creating a hotspot", "Joins become faster"],
+    "answer": 2,
+    "why": "Time keeps increasing, so every new event falls into the latest range; one shard takes all writes while others sit idle."
+  },
+  {
+    "q": "According to CAP, what must a distributed database choose between during a network partition?",
+    "options": ["Consistency and availability", "Latency and throughput", "Partition tolerance and consistency", "Durability and availability"],
+    "answer": 0,
+    "why": "Partitions cannot be ruled out, so during one the system either refuses some requests to stay consistent or keeps answering and risks stale data."
+  },
+  {
+    "q": "What does the 'ELC' part of PACELC add to CAP?",
+    "options": ["Even without failures, durability competes with speed", "Else, the system chooses between eventual and linearizable logs", "Every leader must be consistent", "Else (no partition), the system trades latency against consistency"],
+    "answer": 3,
+    "why": "In normal operation, waiting for replicas to agree costs latency; answering from one replica is fast but may be stale."
+  },
+  {
+    "q": "In a leaderless store with N = 3 replicas, which setting guarantees read and write quorums overlap?",
+    "options": ["W = 1, R = 1", "W = 2, R = 2", "W = 1, R = 2", "W = 0, R = 3"],
+    "answer": 1,
+    "why": "Overlap needs W + R > N; 2 + 2 = 4 > 3, so every read touches at least one replica that has the latest acknowledged write."
+  },
+  {
+    "q": "Which data needs linearizable (strong) consistency most?",
+    "options": ["The like count on a post", "A user's home feed", "Claiming a unique username at sign-up", "The number of views on a video"],
+    "answer": 2,
+    "why": "Two users must never both get the same username, so every node must agree on whether it is taken; counts and feeds tolerate brief staleness."
+  },
+  {
+    "q": "Why choose a chat app's messages table shard key as conversation ID?",
+    "options": ["It keeps a conversation's messages together, so reading a conversation hits one shard", "It makes cross-conversation search faster", "It guarantees perfectly equal shard sizes", "It removes the need for replication"],
+    "answer": 0,
+    "why": "The main query is 'recent messages in this conversation'; with conversation ID as the key, that query is served by a single shard."
+  },
+  {
+    "q": "What is the main extra problem that multi-leader replication introduces?",
+    "options": ["Reads become impossible in other regions", "Writes in different regions can conflict and must be resolved", "It cannot survive a region failure", "It requires synchronous replication everywhere"],
+    "answer": 1,
+    "why": "Two leaders can accept changes to the same record at the same time, so the system needs a conflict resolution rule."
+  }
+]

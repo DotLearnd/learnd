@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { useStore } from './Store';
 import { useTheme } from './Shell';
+import { ReminderSettings } from './ReminderSettings';
 import { ROLES, COMPANIES, MODULES } from '@/lib/catalog';
 import { LEVEL_LABEL, type Level } from '@/lib/dsa';
 import { emptyState, cleanHandle, type State } from '@/lib/progress';
@@ -90,6 +91,8 @@ export function Settings() {
         <div className="seg">{(['beginner', 'intermediate', 'advanced'] as Level[]).map(l => <button key={l} aria-pressed={p.level === l} onClick={() => setProfile({ level: l })}>{LEVEL_LABEL[l]}</button>)}</div>
         <p className="small muted" style={{ marginTop: 12 }}>Dates and daily hours are on the <Link href="/planner/">Planner</Link>. <Link href="/start/">Run the setup again</Link></p>
       </section>
+
+      <ReminderSettings />
 
       <section className="card section">
         <h3>Look</h3>

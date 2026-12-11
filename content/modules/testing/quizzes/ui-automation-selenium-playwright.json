@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A test clicks Log in and immediately checks for the welcome banner. It fails about one run in ten. What is the best fix in Selenium?",
+    "options": ["Add Thread.sleep(5000) before the check", "Use an explicit wait for the banner to become visible", "Increase the implicit wait to 60 seconds and also add an explicit wait", "Retry the whole test three times"],
+    "answer": 1,
+    "why": "An explicit wait on visibility finishes as soon as the banner appears and only fails if it never does. Sleeps are slow and still flaky, and mixing implicit and explicit waits is discouraged."
+  },
+  {
+    "q": "Which locator is most likely to survive a page redesign?",
+    "options": ["/html/body/div[3]/div[2]/form/button[1]", "div > div:nth-child(2) > button", "The button with role 'button' and accessible name 'Log in'", ".btn-primary-xl"],
+    "answer": 2,
+    "why": "Role and accessible name change only when users would notice. Positional XPath and styling classes change with layout and design tweaks."
+  },
+  {
+    "q": "In the page object model, where should the assertion 'error text equals Invalid email or password' usually live?",
+    "options": ["In the test, using a page object method that returns the error text", "Inside the page object's login method", "In the browser driver", "In a global configuration file"],
+    "answer": 0,
+    "why": "Page objects expose actions and data about the page; tests decide what is expected. This keeps page objects reusable across tests with different expectations."
+  },
+  {
+    "q": "What happens, at the protocol level, when a Selenium test calls click()?",
+    "options": ["The test process moves the operating system mouse directly", "JavaScript is injected to change the DOM", "The browser polls the test for commands", "The client library sends an HTTP request to the browser driver, which makes the browser perform the click"],
+    "answer": 3,
+    "why": "Selenium follows the W3C WebDriver protocol: each command is an HTTP request to a driver such as chromedriver, which controls the real browser."
+  },
+  {
+    "q": "You run UI tests on 8 parallel workers and tests start failing that pass alone. What is the most likely cause?",
+    "options": ["The browsers are too new", "Tests share data, such as the same user or cart, and interfere with each other", "Parallel runs always need XPath locators", "Headless mode cannot run in parallel"],
+    "answer": 1,
+    "why": "Tests that pass alone but fail together usually share state. Give each test its own data and a fresh browser session."
+  },
+  {
+    "q": "Which statement about Playwright's auto-waiting is accurate?",
+    "options": ["It removes the need for any assertions", "It only waits for the page load event", "Before an action it checks the element is attached, visible, stable, enabled and can receive events", "It sleeps a fixed 30 seconds before each step"],
+    "answer": 2,
+    "why": "Playwright runs actionability checks before acting and its web-first assertions retry until they pass or time out."
+  },
+  {
+    "q": "A checkout UI test spends 90 seconds creating a user and filling a cart through the UI before testing payment. What is the best improvement?",
+    "options": ["Create the user and cart through API calls, then open the browser at checkout", "Add more waits to the setup steps", "Merge all checkout tests into one long test", "Run the setup only on Fridays"],
+    "answer": 0,
+    "why": "Setting up state through the API is faster and removes many UI failure points, leaving the UI test to check the journey it is about."
+  }
+]

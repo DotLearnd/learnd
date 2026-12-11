@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A bad commit is already on the shared main branch. What is the safe way to undo it?",
+    "options": ["git reset --hard HEAD~1 and force-push", "git revert on that commit", "Delete the main branch and recreate it", "git commit --amend"],
+    "answer": 1,
+    "why": "Revert adds a new commit that undoes the change without rewriting shared history, so nobody else's copy breaks."
+  },
+  {
+    "q": "What does git rebase main do when run on your feature branch?",
+    "options": ["Creates a merge commit with two parents", "Deletes main's new commits", "Replays your branch's commits on top of main as new commits", "Pushes your branch to main"],
+    "answer": 2,
+    "why": "Rebase rewrites your commits onto the tip of main, giving new hashes and a linear history."
+  },
+  {
+    "q": "In Git, what is a branch?",
+    "options": ["A movable pointer to a commit", "A full copy of the repository", "A folder of changed files", "A list of pull requests"],
+    "answer": 0,
+    "why": "A branch is just a label pointing at a commit; committing moves it forward."
+  },
+  {
+    "q": "Why should a pipeline build the container image once and deploy the same image to staging and production?",
+    "options": ["Registries charge per build", "Production cannot run CI", "It makes Git history linear", "So the exact artefact that passed testing is what runs in production"],
+    "answer": 3,
+    "why": "Rebuilding per environment can pull different dependencies or settings; promoting one immutable artefact guarantees you ship what you tested."
+  },
+  {
+    "q": "You want to release a risky change to 5% of users first and watch error rates. Which strategy is this?",
+    "options": ["Recreate", "Canary", "Blue-green", "Git flow"],
+    "answer": 1,
+    "why": "A canary sends a small share of traffic to the new version and widens it only if metrics stay healthy."
+  },
+  {
+    "q": "Every change that passes the pipeline goes to production automatically with no human approval. What is this called?",
+    "options": ["Continuous deployment", "Continuous integration only", "Continuous delivery", "Blue-green deployment"],
+    "answer": 0,
+    "why": "Continuous delivery keeps changes deployable with a human release decision; continuous deployment removes that step."
+  },
+  {
+    "q": "You accidentally ran git reset --hard and lost two local commits. How can you recover them?",
+    "options": ["They are gone forever", "git revert HEAD", "git clean -fd", "Find their hashes with git reflog and create a branch there"],
+    "answer": 3,
+    "why": "The reflog records where HEAD has been, so the lost commits can be found and restored until they are garbage-collected."
+  },
+  {
+    "q": "During a rolling deploy, old and new app versions run together. How should a column rename be handled?",
+    "options": ["Rename the column in the same deploy", "Use expand-and-contract: add the new column, support both, migrate, then remove the old one later", "Stop all traffic during the deploy", "Rename it in production by hand first"],
+    "answer": 1,
+    "why": "Backward-compatible steps let both versions work against the schema throughout the rollout."
+  }
+]

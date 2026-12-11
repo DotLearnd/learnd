@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Your app runs on two VMs in the same availability zone behind a load balancer. What failure does this NOT protect against?",
+    "options": ["One VM crashing", "A bad deploy on one VM", "An outage of that whole availability zone", "A VM running out of disk"],
+    "answer": 2,
+    "why": "Both VMs share one AZ, so an AZ-level failure takes both down; spreading across at least two AZs is the standard fix."
+  },
+  {
+    "q": "Which statement about security groups is correct?",
+    "options": ["They are stateful and contain only allow rules", "They are stateless and need explicit return rules", "They apply to whole subnets and support deny rules", "They encrypt traffic between instances"],
+    "answer": 0,
+    "why": "Security groups track connections so return traffic is allowed automatically, and they only support allow rules; network ACLs are the stateless, subnet-level ones."
+  },
+  {
+    "q": "App servers in a private subnet need to download OS updates from the internet without being reachable from it. What do you add?",
+    "options": ["An internet gateway route in the private subnet", "Public IPs on the app servers", "A second VPC", "A NAT gateway in a public subnet and a route to it"],
+    "answer": 3,
+    "why": "NAT allows outbound connections and their replies while preventing inbound connections from being initiated."
+  },
+  {
+    "q": "A CI pipeline needs to upload files to one S3 bucket. What is the best way to grant access?",
+    "options": ["Embed the root account's access keys in the pipeline", "Let it assume an IAM role whose policy allows only the needed S3 actions on that bucket", "Make the bucket public", "Create an admin user for the pipeline"],
+    "answer": 1,
+    "why": "A role gives short-lived credentials and least privilege limits damage if the pipeline is compromised."
+  },
+  {
+    "q": "Under the shared responsibility model, who patches the operating system of an EC2 virtual machine?",
+    "options": ["The customer", "AWS", "Nobody; VMs are patched automatically", "The hardware vendor"],
+    "answer": 0,
+    "why": "With IaaS the customer manages the guest OS; for managed services like RDS, the provider handles OS patching."
+  },
+  {
+    "q": "Which storage type is best for user-uploaded images served to millions of users?",
+    "options": ["A block volume attached to one VM", "The VM's root disk", "A local tmpfs mount", "Object storage such as S3, ideally behind a CDN"],
+    "answer": 3,
+    "why": "Object storage scales virtually without limit, is highly durable and is accessed over HTTP, and a CDN caches it near users."
+  },
+  {
+    "q": "Nightly batch jobs can tolerate interruption and simply retry. Which pricing model usually cuts their compute cost the most?",
+    "options": ["On-demand instances", "Dedicated hosts", "Spot or preemptible instances", "A three-year reservation for peak capacity"],
+    "answer": 2,
+    "why": "Spot capacity is heavily discounted spare capacity that can be reclaimed, which suits interruptible, retryable work."
+  },
+  {
+    "q": "An IAM policy allows s3:* on a bucket, and another attached policy explicitly denies s3:DeleteObject. Can the user delete objects?",
+    "options": ["Yes, because allow is evaluated first", "Yes, because s3:* is broader", "Only from the console", "No, because an explicit deny always overrides an allow"],
+    "answer": 3,
+    "why": "In AWS policy evaluation, an explicit deny wins over any allow."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "q": "An element has width: 200px, padding: 10px and border: 5px with the default box-sizing. What is its rendered width?",
+    "options": ["200px", "215px", "230px", "220px"],
+    "answer": 2,
+    "why": "With content-box, padding and border are added outside the width: 200 + 10*2 + 5*2 = 230px."
+  },
+  {
+    "q": "Which selector has the highest specificity?",
+    "options": ["#nav a", ".menu .item a", "ul li a:hover", "body div ul li a"],
+    "answer": 0,
+    "why": "#nav a scores (1,0,1). One id outranks any number of classes or elements."
+  },
+  {
+    "q": "Two adjacent paragraphs have margin-bottom: 20px and margin-top: 30px in normal block flow. How big is the gap?",
+    "options": ["50px", "30px", "20px", "0px"],
+    "answer": 1,
+    "why": "Vertical margins between blocks collapse to the larger of the two, so the gap is 30px."
+  },
+  {
+    "q": "A flex item with flex: 1 contains a long unbroken URL and overflows its container. What is the usual fix?",
+    "options": ["Set flex: none", "Add position: absolute", "Use justify-content: center", "Add min-width: 0 to the item"],
+    "answer": 3,
+    "why": "Flex items default to min-width: auto, which stops them shrinking below their content. min-width: 0 lets the item shrink."
+  },
+  {
+    "q": "In a flex container with flex-direction: column, which property centres items horizontally?",
+    "options": ["justify-content: center", "align-items: center", "text-align: center", "place-content: start"],
+    "answer": 1,
+    "why": "In a column the main axis is vertical, so the horizontal direction is the cross axis, controlled by align-items."
+  },
+  {
+    "q": "position: absolute places an element relative to what?",
+    "options": ["Its nearest ancestor whose position is not static", "Always the viewport", "Its own normal position", "The document's body element only"],
+    "answer": 0,
+    "why": "Absolute positioning uses the nearest positioned ancestor; if there is none, it uses the initial containing block."
+  },
+  {
+    "q": "What does grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) produce?",
+    "options": ["Exactly 200 columns", "One column 200px wide", "As many columns as fit, each at least 200px, sharing leftover space", "A fixed three-column layout"],
+    "answer": 2,
+    "why": "auto-fill creates as many tracks as fit, and minmax gives each a 200px minimum while 1fr shares the remaining space."
+  },
+  {
+    "q": "A modal with position: fixed appears misplaced because an ancestor is animated with transform. Why?",
+    "options": ["fixed is not supported inside animations", "transform makes the element static", "z-index stops working", "A transformed ancestor becomes the containing block for fixed descendants"],
+    "answer": 3,
+    "why": "transform, filter and perspective on an ancestor make it the containing block, so fixed is no longer relative to the viewport."
+  }
+]

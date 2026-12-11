@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Two threads each run counter += 1 once on counter = 5 without a lock. Which final values are possible?",
+    "options": ["Only 7", "6 or 7", "Only 6", "5, 6 or 7"],
+    "answer": 1,
+    "why": "If the load-add-store steps interleave, both read 5 and store 6; otherwise the result is 7."
+  },
+  {
+    "q": "Which is the key difference between a mutex and a binary semaphore?",
+    "options": ["A mutex can count above 1", "A semaphore can only be used by one thread", "A mutex has an owner that must unlock it; a semaphore can be signalled by any thread", "There is no difference"],
+    "answer": 2,
+    "why": "Ownership lets mutexes support error checks and priority inheritance; semaphores suit signalling between threads."
+  },
+  {
+    "q": "Why do you wait on a condition variable in a while loop rather than an if?",
+    "options": ["The condition may no longer hold when the thread reacquires the lock, and spurious wakeups are allowed", "while loops are faster than if statements", "wait() returns immediately the first time", "The compiler requires it"],
+    "answer": 0,
+    "why": "Another thread can change the state before the woken thread runs, so it must re-check the condition."
+  },
+  {
+    "q": "In semaphore producer-consumer, the producer calls wait(mutex) before wait(empty) when the buffer is full. What happens?",
+    "options": ["It works but is slower", "Items are overwritten", "The consumer gets duplicate items", "Deadlock: the producer sleeps holding the mutex, so the consumer can never remove an item"],
+    "answer": 3,
+    "why": "Always wait on the counting semaphore before taking the mutex, so you never sleep while holding the lock."
+  },
+  {
+    "q": "A service may open at most 10 database connections at once. Which primitive models this directly?",
+    "options": ["A spinlock", "A counting semaphore initialised to 10", "A read-write lock", "A binary semaphore"],
+    "answer": 1,
+    "why": "Each acquire takes one of 10 permits; the 11th caller blocks until someone releases."
+  },
+  {
+    "q": "All five dining philosophers pick up their left fork at once. Which change guarantees no deadlock?",
+    "options": ["Everyone always picks the lower-numbered fork first", "Everyone picks up the left fork faster", "Add a sleep before eating", "Let philosophers eat twice as long"],
+    "answer": 0,
+    "why": "A global ordering on forks breaks circular wait, so the cycle of each philosopher holding one fork cannot form."
+  },
+  {
+    "q": "With a readers-preference read-write lock and a constant stream of readers, what can happen?",
+    "options": ["Readers starve", "Data corruption", "Writers starve", "Deadlock between readers"],
+    "answer": 2,
+    "why": "While any reader holds the lock new readers keep entering, so a waiting writer may never get exclusive access."
+  },
+  {
+    "q": "When is a spinlock a better choice than a sleeping mutex?",
+    "options": ["Long critical sections on a single-core machine", "Critical sections that do disk I/O", "Whenever many threads compete", "Very short critical sections with threads on different cores"],
+    "answer": 3,
+    "why": "Spinning briefly costs less than a sleep and wake-up when the holder will release within nanoseconds on another core."
+  }
+]

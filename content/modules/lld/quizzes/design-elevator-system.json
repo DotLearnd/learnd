@@ -1,0 +1,44 @@
+[
+  {
+    "q": "An elevator always goes to the nearest pending stop. Requests keep arriving on floors 4 to 6 while someone waits on floor 18. What is the risk?",
+    "options": ["Starvation: floor 18 may wait indefinitely", "Deadlock between elevators", "Doors opening while moving", "Nothing, nearest-first is optimal"],
+    "answer": 0,
+    "why": "Shortest-seek-first keeps picking nearby floors, so a far request can be postponed again and again. LOOK's sweeps bound the wait."
+  },
+  {
+    "q": "A car at floor 5 is moving up with stops at 8 and 12. A car call for floor 3 arrives. Under LOOK, when is floor 3 served?",
+    "options": ["Immediately, the car reverses", "After 8 and 12, on the downward sweep", "Never, LOOK ignores requests behind the car", "Before 8, because it is closer"],
+    "answer": 1,
+    "why": "Floor 3 is below the car, so it joins the down set. The car finishes the upward sweep, then reverses and serves it."
+  },
+  {
+    "q": "How does LOOK differ from SCAN?",
+    "options": ["LOOK serves requests in arrival order", "SCAN never reverses direction", "LOOK reverses when no stops remain ahead; SCAN travels to the end of the shaft first", "They are identical"],
+    "answer": 2,
+    "why": "SCAN sweeps to the last floor before turning; LOOK turns as soon as there is nothing further ahead, saving empty travel."
+  },
+  {
+    "q": "Which two decisions should live in separate classes in an elevator design?",
+    "options": ["Door opening and door closing", "Up button and down button", "Floor display and car display", "Which elevator takes a hall call (dispatching) and the order one elevator serves its stops (scheduling)"],
+    "answer": 3,
+    "why": "Dispatching is a building-level choice that may change by time of day; scheduling is per car. Separating them keeps each replaceable."
+  },
+  {
+    "q": "The building wants elevators 1-2 to serve floors 0-10 and 3-4 to serve floors 11-20 during peak hours. With a DispatchStrategy interface, what changes?",
+    "options": ["Add a ZoneDispatchStrategy and switch to it during peak hours", "Edit Elevator.step()", "Add a new Direction value", "Split the controller into four controllers"],
+    "answer": 0,
+    "why": "Zoning is a different rule for choosing a car, so it is a new strategy implementation; elevator movement is untouched."
+  },
+  {
+    "q": "An elevator is in DOORS_OPEN. Which action should the state model forbid?",
+    "options": ["Accepting a new car call", "Moving to another floor", "Updating the floor display", "Closing the doors after a timeout"],
+    "answer": 1,
+    "why": "Movement is only allowed with doors closed. Accepting calls and updating displays are fine in this state."
+  },
+  {
+    "q": "A hall call arrives at floor 10 going down. Car A is idle at floor 2; car B is at floor 14 moving down with a stop at 6. Using the 'nearest on the way' cost rule, which car is chosen?",
+    "options": ["Car A, because idle cars always win", "Neither, the call waits", "Car B, cost 4, because floor 10 is on its way down", "Car A, cost 8"],
+    "answer": 2,
+    "why": "Car B is moving down and floor 10 is below it, so its cost is just the distance, 4. Car A's cost is 8. The lower cost wins."
+  }
+]

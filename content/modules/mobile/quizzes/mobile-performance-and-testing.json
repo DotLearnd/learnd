@@ -1,0 +1,50 @@
+[
+  {
+    "q": "On a 120 Hz display, roughly how much time does the app have to produce each frame?",
+    "options": ["16.7 ms", "8.3 ms", "33 ms", "1 ms"],
+    "answer": 1,
+    "why": "1000 ms divided by 120 frames is about 8.3 ms. At 60 Hz the budget is about 16.7 ms."
+  },
+  {
+    "q": "An Android list stutters while scrolling. Profiling shows JSON parsing inside the adapter's bind method. What is the right fix?",
+    "options": ["Raise the thread priority of the main thread", "Increase the heap size", "Parse once in the ViewModel or data layer, off the main thread, and bind precomputed values", "Add more RecyclerView pools"],
+    "answer": 2,
+    "why": "Binding runs on the main thread for each item scrolled into view. Heavy work there misses frame deadlines; precompute it elsewhere."
+  },
+  {
+    "q": "Which of these is a classic Android memory leak?",
+    "options": ["A singleton that stores an Activity context", "Using viewModelScope for a network call", "Reading from Room on Dispatchers.IO", "Using the application context in a repository"],
+    "answer": 0,
+    "why": "The singleton lives for the whole process, so it keeps the destroyed Activity and its view tree reachable forever."
+  },
+  {
+    "q": "A dismissed iOS screen's deinit never prints. What is the most likely cause?",
+    "options": ["ARC is disabled in debug builds", "Structs cannot be deallocated", "The app is suspended", "A retain cycle, such as a stored closure capturing self strongly"],
+    "answer": 3,
+    "why": "If deinit never runs, something still holds a strong reference. Closures, strong delegates and timers are the usual cycles."
+  },
+  {
+    "q": "A 4000 x 3000 photo shown as a small thumbnail causes memory warnings. Why?",
+    "options": ["Thumbnails are always stored twice", "Decoded at full size it takes about 48 MB regardless of display size; it should be downsampled", "The GPU cannot draw JPEGs", "Images leak by default"],
+    "answer": 1,
+    "why": "Decoded bitmaps cost width x height x bytes per pixel. Decoding at the displayed size cuts memory dramatically."
+  },
+  {
+    "q": "Which change most directly reduces Android download size for each user?",
+    "options": ["Publishing an Android App Bundle so Play delivers device-specific APKs", "Turning off ProGuard", "Adding more PNG images", "Using debug builds"],
+    "answer": 0,
+    "why": "With an App Bundle, each device downloads only the code and resources for its density, ABI and language. R8 shrinking also helps."
+  },
+  {
+    "q": "Why are fakes often preferred over mocks for your own interfaces in unit tests?",
+    "options": ["Fakes run on a real device", "Mocks cannot be used in Kotlin", "Fakes test behaviour and survive refactoring, while call-verification mocks break when implementation details change", "Fakes are required by JUnit"],
+    "answer": 2,
+    "why": "A working in-memory implementation lets tests assert on outcomes, not on which internal methods were called."
+  },
+  {
+    "q": "Where should you measure frame rate and startup time to get trustworthy numbers?",
+    "options": ["A debug build on the emulator", "A release build on a real mid-range device", "A debug build on the newest flagship", "The IDE preview"],
+    "answer": 1,
+    "why": "Debug builds are much slower and flagships hide problems; release builds on typical hardware reflect what users experience."
+  }
+]

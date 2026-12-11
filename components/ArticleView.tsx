@@ -1,29 +1,64 @@
 'use client';
+// One article page for every subject: DSA articles (from app/learn/dsa/[slug]) and
+// subject module articles (from app/learn/[module]/[slug]) share this view.
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { Segment, Heading } from '@/lib/markdown';
-import { keyFor, LEVEL_LABEL, POINTS, type ArticleMeta, type PathItem } from '@/lib/dsa';
+import { keyFor, LEVEL_LABEL, POINTS, type ArticleMeta, type PathItem, type Level } from '@/lib/dsa';
+import { moduleKey } from '@/lib/modules';
 import { CodeTabs } from './CodeTabs';
 import { Visualizer } from './Visualizer';
+import { Diagram } from './Diagram';
 import { Quiz, type Q } from './Quiz';
 import { ProblemRow } from './ProblemRow';
 import { useStore } from './Store';
+import { Comments } from './Comments';
 
-export function ArticleView(props: {
-  meta: ArticleMeta;
+interface Shared {
   segments: Segment[];
   headings: Heading[];
   quiz: Q[];
+}
+
+/** A DSA article (the original props, unchanged). */
+interface DsaProps extends Shared {
+  meta: ArticleMeta;
   step: { n: number; title: string } | null;
   prev: { slug: string; title: string } | null;
   next: { slug: string; title: string } | null;
   problems: PathItem[];
-}) {
-  const { meta, segments, headings, quiz, step, prev, next, problems } = props;
+  module?: undefined;
+}
+
+/** A subject module article. */
+interface ModuleProps extends Shared {
+  module: { id: string; name: string };
+  meta: { slug: string; title: string; summary: string; level: Level; minutes: number };
+  section: string | null;
+  prev: { slug: string; title: string } | null;
+  next: { slug: string; title: string } | null;
+  problems?: PathItem[];
+}
+
+type Crumb = { href: string; label: string };
+
+export function ArticleView(props: DsaProps | ModuleProps) {
+  const { meta, segments, headings, quiz } = props;
+  const isModule = props.module !== undefined;
+  const base = isModule ? `/learn/${props.module.id}/` : '/learn/dsa/';
+  const crumbs: Crumb[] = isModule
+    ? [{ href: '/learn/', label: 'Learn' }, { href: base, label: props.module.name }, ...(props.section ? [{ href: base + '#section-' + slugish(props.section), label: props.section }] : [])]
+    : [{ href: '/learn/dsa/', label: 'DSA path' }, ...(props.step ? [{ href: `/learn/dsa/#step-${props.step.n}`, label: `Step ${props.step.n}: ${props.step.title}` }] : [])];
+  const readKey = isModule ? moduleKey.article(props.module.id, meta.slug) : keyFor.article(meta.slug);
+  const quizKey = isModule ? moduleKey.quiz(props.module.id, meta.slug) : keyFor.quiz(meta.slug);
+  const problems = props.problems || [];
+  const vizCount = segments.filter(s => s.kind === 'viz').length;
+  const diagramCount = segments.filter(s => s.kind === 'diagram').length;
+  const prev = props.prev ? { href: base + props.prev.slug + '/', title: props.prev.title } : null;
+  const next = props.next ? { href: base + props.next.slug + '/', title: props.next.title } : null;
   const { isDone, markDone, toggle, state } = useStore();
-  const readKey = keyFor.article(meta.slug);
   const read = isDone(readKey);
-  const quizEntry = state.done[keyFor.quiz(meta.slug)];
+  const quizEntry = state.done[quizKey];
   const [active, setActive] = useState('');
 
   // Highlight the section being read in the table of contents.
@@ -49,16 +84,16 @@ export function ArticleView(props: {
     <div className="page">
       <div className="article-layout">
         <article>
-          <nav className="small muted" style={{ marginBottom: 14 }}>
-            <Link href="/learn/dsa/">DSA path</Link>
-            {step && <> <span className="faint">/</span> <Link href={`/learn/dsa/#step-${step.n}`}>Step {step.n}: {step.title}</Link></>}
+          <nav className="small muted" style={{ marginBottom: 14 }} aria-label="Breadcrumb">
+            {crumbs.map((c, k) => <span key={c.href + k}>{k > 0 && <> <span className="faint">/</span> </>}<Link href={c.href}>{c.label}</Link></span>)}
           </nav>
           <h1>{meta.title}</h1>
           <p className="muted" style={{ fontSize: '1.08rem' }}>{meta.summary}</p>
           <div className="row wrap" style={{ marginBottom: 26 }}>
             <span className="badge gold">{LEVEL_LABEL[meta.level]}</span>
             <span className="badge">{meta.minutes} min read</span>
-            {meta.viz.length > 0 && <span className="badge blue">{meta.viz.length} visualizer{meta.viz.length > 1 ? 's' : ''}</span>}
+            {vizCount > 0 && <span className="badge blue">{vizCount} visualizer{vizCount > 1 ? 's' : ''}</span>}
+            {diagramCount > 0 && <span className="badge blue">{diagramCount} animated diagram{diagramCount > 1 ? 's' : ''}</span>}
             {quiz.length > 0 && <span className="badge">{quiz.length}-question quiz</span>}
             {read && <span className="badge green">Read</span>}
           </div>
@@ -66,6 +101,7 @@ export function ArticleView(props: {
             {segments.map((s, k) =>
               s.kind === 'html' ? <div key={k} dangerouslySetInnerHTML={{ __html: s.html }} /> :
               s.kind === 'code' ? <CodeTabs key={k} blocks={s.blocks} /> :
+              s.kind === 'diagram' ? <Diagram key={k} diagram={s.diagram} /> :
               <Visualizer key={k} id={s.id} />,
             )}
           </div>
@@ -89,7 +125,7 @@ export function ArticleView(props: {
                 title={`${quiz.length} questions`}
                 onFinish={(score, of) => {
                   const prevBest = quizEntry?.score ?? 0;
-                  markDone(keyFor.quiz(meta.slug), { score, of }, Math.max(0, score - prevBest) * POINTS.quizCorrect || undefined);
+                  markDone(quizKey, { score, of }, Math.max(0, score - prevBest) * POINTS.quizCorrect || undefined);
                   if (!read && score >= Math.ceil(of * 0.6)) markDone(readKey, {}, POINTS.article);
                 }}
               />
@@ -106,9 +142,11 @@ export function ArticleView(props: {
           )}
 
           <div className="row between wrap" style={{ marginTop: 34 }}>
-            {prev ? <Link className="btn" href={`/learn/dsa/${prev.slug}/`}>← {prev.title}</Link> : <span />}
-            {next && <Link className="btn primary" href={`/learn/dsa/${next.slug}/`}>Next: {next.title} →</Link>}
+            {prev ? <Link className="btn" href={prev.href}>← {prev.title}</Link> : <span />}
+            {next ? <Link className="btn primary" href={next.href}>Next: {next.title} →</Link> : isModule ? <Link className="btn" href={base}>Back to {props.module.name}</Link> : null}
           </div>
+
+          <section className="section" id="discussion"><Comments target={`article:${readKey.slice(2)}`} title="Discussion" /></section>
         </article>
         <aside className="toc" aria-label="On this page">
           <div className="small faint" style={{ marginBottom: 8, fontWeight: 650 }}>On this page</div>
@@ -120,4 +158,8 @@ export function ArticleView(props: {
       </div>
     </div>
   );
+}
+
+function slugish(s: string) {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }

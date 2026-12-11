@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A click listener is on a <ul> and the user clicks an icon inside a button inside an <li>. In the ul's listener, what is event.currentTarget?",
+    "options": ["The icon", "The button", "The li", "The ul"],
+    "answer": 3,
+    "why": "currentTarget is the element whose listener is running, which is the ul; target would be the icon where the click started."
+  },
+  {
+    "q": "In delegation code, why call event.target.closest('button') instead of using event.target directly?",
+    "options": ["closest is faster than target", "The click may land on a child of the button, such as an icon, and closest walks up to the button", "target is null during bubbling", "closest stops propagation"],
+    "answer": 1,
+    "why": "event.target is the innermost element clicked. closest finds the nearest matching ancestor, so clicks on nested content still resolve to the button."
+  },
+  {
+    "q": "What does event.preventDefault() do on a link click?",
+    "options": ["Stops the browser from following the link, while the event keeps bubbling", "Stops the event from bubbling", "Removes the listener", "Stops other listeners on the same element"],
+    "answer": 0,
+    "why": "preventDefault cancels the default action only; propagation is controlled separately by stopPropagation."
+  },
+  {
+    "q": "Which script loading choice keeps document order and runs after the HTML is parsed?",
+    "options": ["A plain script tag in the head", "async", "defer", "Putting the script inside a CSS file"],
+    "answer": 2,
+    "why": "defer downloads in parallel and runs scripts in order once parsing finishes, before DOMContentLoaded."
+  },
+  {
+    "q": "Which change can usually skip layout and paint and only trigger compositing?",
+    "options": ["Changing width", "Changing transform", "Changing font-size", "Inserting a new element"],
+    "answer": 1,
+    "why": "transform (and opacity) on an element with its own layer can be handled by the compositor; geometry changes need layout."
+  },
+  {
+    "q": "A loop sets each box's width using container.offsetWidth read inside the loop. Why is it slow?",
+    "options": ["offsetWidth is an async call", "Style writes are queued forever", "Each read after a write forces a synchronous layout, so layout runs on every iteration", "Loops cannot change styles"],
+    "answer": 2,
+    "why": "Reading a layout value after a write makes the browser compute layout immediately. Read once before the loop, then write."
+  },
+  {
+    "q": "Why do many teams keep session tokens in HttpOnly cookies instead of localStorage?",
+    "options": ["Cookies are larger", "localStorage is cleared on every reload", "Cookies are never sent to the server", "JavaScript cannot read HttpOnly cookies, so an XSS bug cannot steal the token"],
+    "answer": 3,
+    "why": "HttpOnly hides the cookie from scripts. localStorage is readable by any script on the page, including injected ones."
+  },
+  {
+    "q": "A search box should send one request after the user stops typing for 300 ms. Which technique fits?",
+    "options": ["Debounce", "Throttle", "Event capturing", "requestAnimationFrame"],
+    "answer": 0,
+    "why": "Debounce delays the call until events stop for the wait time. Throttle would send requests at a steady rate while typing continues."
+  }
+]

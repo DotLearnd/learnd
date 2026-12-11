@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A click handler calls setCount(count + 1) three times. count was 5. What is count after the re-render?",
+    "options": ["8", "6", "5", "It throws an error"],
+    "answer": 1,
+    "why": "Each call uses the same snapshot of count (5), so all three ask for 6. The updater form setCount(c => c + 1) would give 8."
+  },
+  {
+    "q": "A todo list uses the array index as key. A new todo is added at the top and text typed in the old first row's input now appears beside the new todo. Why?",
+    "options": ["React does not support inputs in lists", "The new todo has no id", "Index keys shift on insert, so React keeps the input's state with the wrong item", "State updates were not batched"],
+    "answer": 2,
+    "why": "React matches items by key. With index keys every item's key changes on insert, so state stays at the old index rather than following the item."
+  },
+  {
+    "q": "An effect depends on an options object created during render and calls setState. What happens?",
+    "options": ["The effect runs once", "React warns and skips the effect", "Nothing, objects are compared by value", "An infinite loop: a new object every render re-triggers the effect, which triggers another render"],
+    "answer": 3,
+    "why": "Dependencies are compared with Object.is. A fresh object each render always differs, so the effect re-runs, sets state, re-renders, and repeats."
+  },
+  {
+    "q": "A component wrapped in memo still re-renders every time its parent does. What is the most likely cause?",
+    "options": ["The parent passes a new inline function or object prop each render", "memo only works on class components", "The child uses useState", "Keys are missing"],
+    "answer": 0,
+    "why": "memo compares props shallowly. A new function or object reference fails the comparison; stabilise it with useCallback or useMemo."
+  },
+  {
+    "q": "In development, an effect runs, cleans up and runs again on mount. Why?",
+    "options": ["A bug in the dependency array", "Strict Mode deliberately remounts components to expose missing cleanups", "The component has two keys", "Effects always run twice in production too"],
+    "answer": 1,
+    "why": "Strict Mode in development mounts, unmounts and remounts components so effects without proper cleanup show their bugs early. Production builds do not do this."
+  },
+  {
+    "q": "fullName is always firstName + ' ' + lastName. What is the best way to provide it?",
+    "options": ["A useEffect that sets fullName state", "useContext", "Compute it directly during render", "Store it in a ref"],
+    "answer": 2,
+    "why": "Derived values should be calculated during render. An effect adds an extra render and briefly shows a stale value."
+  },
+  {
+    "q": "Why must hooks not be called inside an if statement?",
+    "options": ["React identifies hooks by their call order, which a condition can change between renders", "Hooks are slower inside conditions", "JavaScript does not allow function calls in if blocks", "Conditions disable batching"],
+    "answer": 0,
+    "why": "React stores hook state in a list matched by call order. Skipping a call on one render shifts every later hook onto the wrong state."
+  },
+  {
+    "q": "Two search requests are in flight and the older one returns last, showing wrong results. What fixes it in a useEffect?",
+    "options": ["Adding a key to the input", "Calling the fetch twice", "Removing the dependency array", "Ignoring or aborting the old request in the effect's cleanup"],
+    "answer": 3,
+    "why": "The cleanup runs before the effect re-runs for the new query, so setting an ignore flag or calling abort() stops the stale response from updating state."
+  }
+]

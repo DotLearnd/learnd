@@ -1,0 +1,50 @@
+[
+  {
+    "q": "An API stores user passwords as Base64 strings. What is wrong?",
+    "options": ["Base64 is encoding, so anyone can decode the passwords instantly", "Base64 is too slow for logins", "Base64 hashes collide too often", "Nothing, Base64 is a form of encryption"],
+    "answer": 0,
+    "why": "Encoding changes the format and needs no key, so it protects nothing. Passwords need a slow, salted password hash."
+  },
+  {
+    "q": "You need to encrypt millions of database rows quickly so that tampering is also detected. Which choice fits?",
+    "options": ["RSA encryption of each row", "SHA-256 of each row", "AES in ECB mode", "AES-GCM with a unique nonce per row"],
+    "answer": 3,
+    "why": "AES-GCM is fast symmetric authenticated encryption. RSA is slow and size-limited, a hash is not reversible, and ECB leaks patterns and has no integrity."
+  },
+  {
+    "q": "What happens if the same nonce is reused with the same key in AES-GCM?",
+    "options": ["Decryption becomes slower", "Nothing, nonces are public anyway", "Confidentiality and integrity break: the XOR of plaintexts leaks and tags can be forged", "The ciphertext doubles in size"],
+    "answer": 2,
+    "why": "Nonces need not be secret, but they must be unique per key. Reuse undermines both secrecy and authentication in GCM."
+  },
+  {
+    "q": "A user downloads a release from an untrusted mirror. What lets them confirm it is exactly what the publisher released?",
+    "options": ["Checking that the download used HTTPS to the mirror", "Verifying the publisher's digital signature with the publisher's public key", "Checking the file size", "Decoding the file from Base64"],
+    "answer": 1,
+    "why": "A signature made with the publisher's private key verifies only if the file is unchanged. HTTPS to the mirror only protects the connection to the mirror."
+  },
+  {
+    "q": "What does plain, unauthenticated Diffie-Hellman fail to protect against?",
+    "options": ["A passive eavesdropper reading the shared secret", "An active man in the middle who runs a separate exchange with each side", "Brute force of the shared secret", "Replay of old TLS records"],
+    "answer": 1,
+    "why": "An eavesdropper cannot compute the secret, but nothing proves who you exchanged with. TLS adds a signature from the server's certificate key."
+  },
+  {
+    "q": "Why does TLS use both asymmetric and symmetric cryptography?",
+    "options": ["Asymmetric for key agreement and authentication, symmetric for fast bulk encryption", "Symmetric for certificates, asymmetric for data", "Browsers do not support symmetric ciphers", "To double the key length"],
+    "answer": 0,
+    "why": "Public key operations solve key distribution and identity but are slow; the session data is then encrypted with fast AEAD ciphers."
+  },
+  {
+    "q": "A webhook receiver checks a signature with: if computed_hmac == received_hmac. What should change?",
+    "options": ["Switch to MD5 for speed", "Compare with a constant-time function such as hmac.compare_digest", "Store the HMAC in Base64", "Remove the secret key so anyone can verify"],
+    "answer": 1,
+    "why": "A normal comparison can return early on the first mismatch, leaking timing information. Constant-time comparison removes that signal."
+  },
+  {
+    "q": "Which is the correct way to generate a password reset token in Python?",
+    "options": ["random.randint(100000, 999999)", "hashlib.md5(email).hexdigest()", "str(time.time())", "secrets.token_urlsafe(32)"],
+    "answer": 3,
+    "why": "secrets uses a cryptographically secure generator. random is predictable, and hashes of known values or timestamps can be guessed."
+  }
+]

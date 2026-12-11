@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A model flags 200 transactions; 50 are fraud. There were 100 frauds in total. What are precision and recall?",
+    "options": ["Precision 50%, recall 25%", "Precision 25%, recall 50%", "Precision 25%, recall 25%", "Precision 50%, recall 50%"],
+    "answer": 1,
+    "why": "Precision = 50 / 200 = 25% of flags were right. Recall = 50 / 100 = 50% of all fraud was caught."
+  },
+  {
+    "q": "A model has precision 0.9 and recall 0.1. Approximately what is its F1 score?",
+    "options": ["0.18", "0.50", "0.90", "0.10"],
+    "answer": 0,
+    "why": "F1 = 2 * 0.9 * 0.1 / (0.9 + 0.1) = 0.18. The harmonic mean is dragged towards the smaller value."
+  },
+  {
+    "q": "What does a ROC-AUC of 0.5 indicate?",
+    "options": ["The model is perfect", "The model predicts 50% of rows as positive", "The model ranks positives above negatives no better than chance", "Precision equals recall"],
+    "answer": 2,
+    "why": "AUC is the probability a random positive scores above a random negative; 0.5 is what random guessing gives."
+  },
+  {
+    "q": "Only 0.5% of examples are positive and you care about catching them. Which picture is most informative?",
+    "options": ["Accuracy at threshold 0.5", "The ROC curve alone", "R squared", "The precision-recall curve"],
+    "answer": 3,
+    "why": "With heavy imbalance, false positive rate stays tiny even when false alarms swamp true positives; precision exposes that directly."
+  },
+  {
+    "q": "You lower a classifier's decision threshold from 0.5 to 0.3. What usually happens?",
+    "options": ["Recall rises and precision falls", "Precision rises and recall falls", "Both rise", "Nothing, because the model is unchanged"],
+    "answer": 0,
+    "why": "A lower threshold flags more examples, catching more true positives but also more false positives."
+  },
+  {
+    "q": "Delivery-time errors are mostly small but occasionally very large, and big misses are especially costly. Which metric reflects that best?",
+    "options": ["MAE", "MAPE", "RMSE", "Accuracy"],
+    "answer": 2,
+    "why": "RMSE squares errors before averaging, so large misses weigh much more than in MAE."
+  },
+  {
+    "q": "When should you apply oversampling such as SMOTE?",
+    "options": ["To the whole dataset before splitting", "To the training set only", "To the test set only", "To the validation and test sets"],
+    "answer": 1,
+    "why": "Resampling evaluation data would distort the real class distribution and give misleading scores; only the training set is resampled."
+  },
+  {
+    "q": "A missed fraud costs Rs 5,000 and a false alarm costs Rs 50. Threshold A gives 20 FN and 70 FP; threshold B gives 10 FN and 400 FP. Which is cheaper?",
+    "options": ["A, because it has far fewer false positives", "They cost the same", "It cannot be decided without accuracy", "B, at Rs 70,000 versus Rs 1,03,500"],
+    "answer": 3,
+    "why": "A costs 20*5000 + 70*50 = 1,03,500; B costs 10*5000 + 400*50 = 70,000. Expensive false negatives dominate."
+  }
+]

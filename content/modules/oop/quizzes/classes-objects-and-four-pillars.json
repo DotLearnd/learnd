@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A BankAccount class has a private balance and a public setBalance(long) that accepts any value. Which pillar is effectively broken?",
+    "options": ["Inheritance", "Encapsulation", "Polymorphism", "None, a setter keeps the field private"],
+    "answer": 1,
+    "why": "Encapsulation exists so the class can protect its invariants. A setter that accepts anything lets callers put the object in an invalid state, just as a public field would."
+  },
+  {
+    "q": "In Java, Shape s = new Circle(2); s.area(); Circle overrides area(). Which area() runs, and when is that decided?",
+    "options": ["Shape's, decided at compile time", "Shape's, decided at run time", "Circle's, decided at compile time", "Circle's, decided at run time"],
+    "answer": 3,
+    "why": "Overridden instance methods use dynamic dispatch: the actual object type (Circle) decides at run time, regardless of the variable's declared type."
+  },
+  {
+    "q": "In Python you write def area(self, r) and then def area(self, w, h) in the same class. What happens?",
+    "options": ["The second definition replaces the first, so area(r) now fails", "Python picks the right one by argument count", "It is a syntax error", "Python calls both and returns a tuple"],
+    "answer": 0,
+    "why": "Python has no method overloading. The class body simply rebinds the name area to the last function defined."
+  },
+  {
+    "q": "In C++, Base* p = new Derived(); p->show(); show() is defined in both but is NOT marked virtual in Base. Which runs?",
+    "options": ["Derived::show, because the object is a Derived", "Base::show, because without virtual the call is bound by the pointer type", "It does not compile", "It depends on the compiler"],
+    "answer": 1,
+    "why": "Only virtual functions are dispatched dynamically in C++. A non-virtual call is bound at compile time using the static type, Base."
+  },
+  {
+    "q": "Which statement about method overloading is correct for Java?",
+    "options": ["Two methods may differ only in return type", "Overloading requires inheritance", "Overloads must differ in their parameter lists", "Overloading is resolved at run time"],
+    "answer": 2,
+    "why": "Overloads are distinguished by the number or types of parameters. Return type alone is not enough, no inheritance is needed, and the choice is made at compile time."
+  },
+  {
+    "q": "B and C both inherit from A, and D inherits from B and C. Which language feature exists specifically to keep a single shared copy of A inside D?",
+    "options": ["Java interfaces", "Python's @staticmethod", "JavaScript private fields", "C++ virtual inheritance"],
+    "answer": 3,
+    "why": "This is the diamond problem. C++ virtual inheritance makes B and C share one A subobject; Python resolves the same shape with its method resolution order."
+  },
+  {
+    "q": "Which best describes abstraction as distinct from encapsulation?",
+    "options": ["Exposing only what an object does and hiding how it does it", "Making every field private", "Reusing a parent class's code", "Having many methods with the same name"],
+    "answer": 0,
+    "why": "Abstraction simplifies the interface to the operations a caller needs. Hiding fields is encapsulation, reuse is inheritance, and same-named methods are overloading."
+  }
+]

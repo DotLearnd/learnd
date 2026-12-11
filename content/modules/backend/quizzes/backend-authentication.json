@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Which is the best way to store user passwords in a new system?",
+    "options": ["AES encryption with a key in an environment variable", "SHA-256 with a single global salt", "Argon2id with a unique random salt per user", "Plain text in an access-restricted table"],
+    "answer": 2,
+    "why": "Argon2id is slow and memory-hard by design, and per-user salts defeat precomputed tables; encryption is reversible and fast hashes are cheap to brute force."
+  },
+  {
+    "q": "An admin bans a user. With 24-hour JWT access tokens and no deny-list, when does the user lose API access?",
+    "options": ["Immediately", "Only when their current token expires, up to 24 hours later", "On their next login attempt only", "Never"],
+    "answer": 1,
+    "why": "A signed JWT stays valid until its exp claim unless servers check a revocation list, which is why access tokens are kept short-lived."
+  },
+  {
+    "q": "What does the HttpOnly cookie flag protect against?",
+    "options": ["JavaScript reading the session cookie, for example through an XSS bug", "The cookie being sent over plain HTTP", "Cross-site request forgery entirely", "The cookie expiring too early"],
+    "answer": 0,
+    "why": "HttpOnly hides the cookie from scripts; Secure handles HTTPS-only sending, and SameSite addresses cross-site requests."
+  },
+  {
+    "q": "With refresh token rotation, an old refresh token is presented a second time. What should the server do?",
+    "options": ["Issue new tokens as usual", "Ignore it and return 200", "Extend its expiry", "Treat it as theft: revoke that token family and require a new login"],
+    "answer": 3,
+    "why": "Each refresh token is single-use under rotation; a reused one means someone else copied it, so the safe response is to revoke the chain."
+  },
+  {
+    "q": "In the OAuth authorization code flow, what is the 'state' parameter for?",
+    "options": ["Storing the user's password", "Protecting the login callback against CSRF by matching a random value", "Selecting the user's country", "Encrypting the ID token"],
+    "answer": 1,
+    "why": "The app sends a random state and checks it on return, so an attacker cannot inject their own authorization response into the victim's session."
+  },
+  {
+    "q": "Why is a fast hash like SHA-256 acceptable for storing API keys but not passwords?",
+    "options": ["API keys are long and random, so guessing them is infeasible even with fast hashing", "API keys are never leaked", "SHA-256 is slower for API keys", "API keys are stored encrypted elsewhere"],
+    "answer": 0,
+    "why": "Brute force works on passwords because people choose guessable ones; a 32-byte random key has far too many possibilities to guess."
+  },
+  {
+    "q": "A token bucket has capacity 10 and refills at 1 token per second. A client has been idle for a minute, then sends 15 requests instantly. How many are allowed?",
+    "options": ["1", "15", "10", "60"],
+    "answer": 2,
+    "why": "The bucket refills only up to its capacity of 10, so a burst of 10 passes and the remaining 5 are rejected until tokens refill."
+  },
+  {
+    "q": "Attackers try leaked passwords against one account from thousands of different IPs. Which defence targets this best?",
+    "options": ["Per-IP rate limiting only", "Longer session cookies", "Switching from sessions to JWTs", "Per-account limits on failed logins, plus two-factor authentication"],
+    "answer": 3,
+    "why": "Spreading attempts across IPs defeats per-IP limits; limiting by account and requiring a second factor protects the targeted account."
+  }
+]

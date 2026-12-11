@@ -1,0 +1,44 @@
+[
+  {
+    "q": "The dept column has some NULLs. What does SELECT COUNT(*) FROM employees WHERE dept <> 'Sales' leave out?",
+    "options": ["Only Sales rows", "Sales rows and rows where dept is NULL", "Only rows where dept is NULL", "Nothing; it counts every row"],
+    "answer": 1,
+    "why": "NULL <> 'Sales' is UNKNOWN, and WHERE keeps only TRUE rows, so NULL-dept rows are dropped along with Sales rows."
+  },
+  {
+    "q": "Why does SELECT salary * 12 AS ctc FROM employees WHERE ctc > 1000000 fail in most databases?",
+    "options": ["WHERE is evaluated before SELECT, so the alias does not exist yet", "Aliases cannot contain numbers", "Multiplication is not allowed in SELECT", "WHERE cannot compare integers"],
+    "answer": 0,
+    "why": "Logical order is FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. The alias is only visible from SELECT onward, e.g. in ORDER BY."
+  },
+  {
+    "q": "A table has 7 rows; salary is NULL in one of them. What do COUNT(*) and COUNT(salary) return?",
+    "options": ["7 and 7", "6 and 6", "6 and 7", "7 and 6"],
+    "answer": 3,
+    "why": "COUNT(*) counts rows; COUNT(column) skips NULL values."
+  },
+  {
+    "q": "What does WHERE dept = 'Sales' OR dept = 'HR' AND salary > 80000 mean?",
+    "options": ["(Sales OR HR) AND salary > 80000", "Sales OR (HR AND salary > 80000)", "It is a syntax error", "Sales AND HR AND salary > 80000"],
+    "answer": 1,
+    "why": "AND binds tighter than OR. Add brackets whenever you mix them."
+  },
+  {
+    "q": "Which is the correct way to find employees with no department?",
+    "options": ["WHERE dept = NULL", "WHERE dept = ''", "WHERE dept IS NULL", "WHERE NOT dept"],
+    "answer": 2,
+    "why": "Comparisons with NULL give UNKNOWN. IS NULL is the only test that returns TRUE for missing values."
+  },
+  {
+    "q": "A listing API uses LIMIT 20 OFFSET 200000 and is slow. What is the usual fix?",
+    "options": ["Add DISTINCT", "Increase the LIMIT", "Remove ORDER BY", "Keyset pagination: WHERE id > :last_id ORDER BY id LIMIT 20"],
+    "answer": 3,
+    "why": "OFFSET still produces and discards every skipped row. Seeking from the last key lets an index jump straight to the next page."
+  },
+  {
+    "q": "What does COALESCE(dept, 'Unassigned') return when dept is NULL?",
+    "options": ["'Unassigned'", "NULL", "An error", "An empty string"],
+    "answer": 0,
+    "why": "COALESCE returns its first non-NULL argument."
+  }
+]

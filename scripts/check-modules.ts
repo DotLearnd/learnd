@@ -53,7 +53,7 @@ function checkBody(where: string, body: string) {
   closeRun();
   for (const m of body.matchAll(/\]\((http[^)\s]*)\)/g)) if (!m[1].startsWith('https://')) bad(where, `link should use https: ${m[1]}`);
   if (/^:::viz/m.test(body)) bad(where, ':::viz is only for DSA articles');
-  if (/^#\s/m.test(body)) bad(where, 'use ## and ### headings; the title is shown already');
+  if (/^#\s/m.test(body.replace(/^```[\s\S]*?^```\s*$/gm, ''))) bad(where, 'use ## and ### headings; the title is shown already');
 }
 
 function checkModule(id: string) {
@@ -116,10 +116,12 @@ function checkCompany(file: string) {
 }
 
 const only = process.argv.slice(2);
-const mods = fs.existsSync(MOD) ? fs.readdirSync(MOD).filter(d => fs.statSync(path.join(MOD, d)).isDirectory()) : [];
+// Folders and files whose names start with "_" (or ".") are scratch space and are never checked.
+const hidden = (name: string) => name.startsWith('_') || name.startsWith('.');
+const mods = fs.existsSync(MOD) ? fs.readdirSync(MOD).filter(d => !hidden(d) && fs.statSync(path.join(MOD, d)).isDirectory()) : [];
 for (const id of mods) if (!only.length || only.includes(id)) checkModule(id);
 if (!only.length || only.includes('companies')) {
-  const comps = fs.existsSync(COMP) ? fs.readdirSync(COMP).filter(f => f.endsWith('.md')) : [];
+  const comps = fs.existsSync(COMP) ? fs.readdirSync(COMP).filter(f => f.endsWith('.md') && !hidden(f)) : [];
   for (const f of comps) checkCompany(f);
 }
 if (problems.length) {

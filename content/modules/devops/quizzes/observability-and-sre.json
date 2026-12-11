@@ -1,0 +1,50 @@
+[
+  {
+    "q": "A service has a 99.9% availability SLO over 30 days. Roughly how much downtime does its error budget allow?",
+    "options": ["4.3 minutes", "7.2 hours", "43 minutes", "3.6 days"],
+    "answer": 2,
+    "why": "30 days * 24 hours * 60 minutes * 0.001 = 43.2 minutes."
+  },
+  {
+    "q": "Which of these is the best SLI for an online checkout?",
+    "options": ["Proportion of checkout requests that succeed within 1 second", "Average CPU usage of checkout servers", "Number of deploys per week", "Size of the checkout database"],
+    "answer": 0,
+    "why": "Good SLIs measure what users experience as a ratio of good events to total; CPU and deploy counts are not user experience."
+  },
+  {
+    "q": "The SLO is 99.9% and the current error rate is 1%. What is the burn rate?",
+    "options": ["0.1", "1", "100", "10"],
+    "answer": 3,
+    "why": "Burn rate = error rate / budget fraction = 0.01 / 0.001 = 10, so a 30-day budget would be gone in 3 days."
+  },
+  {
+    "q": "Which alert is most appropriate to page an on-call engineer at 3 a.m.?",
+    "options": ["CPU on one node above 80%", "Checkout error budget burning 14x faster than sustainable over 1 hour and 5 minutes", "Disk on a dev server at 70%", "A new version of a library was released"],
+    "answer": 1,
+    "why": "Pages should be urgent, actionable and tied to user-visible symptoms; multi-window burn-rate alerts do exactly that."
+  },
+  {
+    "q": "Average latency is 120 ms but users complain the app is slow. What should you check?",
+    "options": ["Tail percentiles such as p95 and p99", "Only the median", "The number of servers", "The average again over a longer window"],
+    "answer": 0,
+    "why": "Averages hide the slow tail; p99 can be seconds even when the mean looks fine."
+  },
+  {
+    "q": "During a major incident, what is the incident commander's main job?",
+    "options": ["Write the root-cause fix personally", "Find out who caused the outage", "Coordinate the response, assign roles and make decisions", "Wait until the postmortem to act"],
+    "answer": 2,
+    "why": "The commander keeps the response organised and communicating while others work on mitigation."
+  },
+  {
+    "q": "What makes a postmortem 'blameless'?",
+    "options": ["Nobody writes it down", "It focuses on the system and process conditions that allowed the failure rather than punishing individuals", "Only managers can read it", "It skips action items"],
+    "answer": 1,
+    "why": "Blamelessness encourages honest reporting so the organisation can fix the conditions that let a mistake cause harm."
+  },
+  {
+    "q": "Which describes chaos engineering correctly?",
+    "options": ["Randomly deleting production data to see what happens", "Running load tests only before major releases", "Disabling monitoring to reduce noise", "Controlled experiments that inject failures to test a hypothesis about resilience, starting with a small blast radius"],
+    "answer": 3,
+    "why": "Chaos engineering is scientific: define steady state, hypothesise, inject a realistic fault in a controlled way, and learn."
+  }
+]

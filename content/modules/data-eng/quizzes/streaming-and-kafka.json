@@ -1,0 +1,50 @@
+[
+  {
+    "q": "All events for a given bank account must be processed in order. How should the producer send them?",
+    "options": ["Without a key, so Kafka balances them", "Keyed by account_id, so they land in one partition", "To a topic with a single consumer group", "With acks=0 for speed"],
+    "answer": 1,
+    "why": "Kafka orders events only within a partition. Using account_id as the key sends every event for that account to the same partition."
+  },
+  {
+    "q": "A topic has 6 partitions. You start 8 consumers in the same group. What happens?",
+    "options": ["Each partition is split between consumers", "Kafka creates 2 new partitions automatically", "6 consumers get one partition each and 2 stay idle", "All 8 consumers read every partition"],
+    "answer": 2,
+    "why": "Within a group each partition has exactly one consumer, so partitions cap the group's parallelism."
+  },
+  {
+    "q": "A consumer writes results to a database and then commits the offset. It crashes between the two steps. What is the effect?",
+    "options": ["The events are reprocessed, causing possible duplicates", "The events are lost", "Kafka rolls back the database write", "Nothing; offsets are committed automatically before processing"],
+    "answer": 0,
+    "why": "This is at-least-once: the offset was not committed, so the next owner rereads and rewrites. Idempotent writes make the duplicate harmless."
+  },
+  {
+    "q": "Which setting combination lets an acknowledged write survive the loss of one broker?",
+    "options": ["acks=0 with replication factor 1", "acks=1 with replication factor 1", "acks=all with replication factor 1", "acks=all, replication factor 3, min.insync.replicas=2"],
+    "answer": 3,
+    "why": "acks=all waits for the in-sync replicas, and min.insync.replicas=2 ensures at least two copies exist before the producer is told the write succeeded."
+  },
+  {
+    "q": "In a stream, what does a watermark of 12:05 tell the processor?",
+    "options": ["The wall clock reads 12:05", "Events with event time before 12:05 are no longer expected, so windows ending before then can be finalised", "Every event after 12:05 will be dropped", "Kafka retention starts at 12:05"],
+    "answer": 1,
+    "why": "A watermark is an event-time threshold for completeness. Windows that end before it are emitted and their state freed; later events are treated as late."
+  },
+  {
+    "q": "You want to group each user's clicks into visits that end after 30 minutes of inactivity. Which window type fits?",
+    "options": ["Tumbling window of 30 minutes", "Sliding window of 30 minutes every minute", "Global window", "Session window with a 30-minute gap"],
+    "answer": 3,
+    "why": "Session windows are defined per key by gaps in activity, so their length varies with the user's behaviour."
+  },
+  {
+    "q": "What does Kafka's exactly-once support guarantee out of the box?",
+    "options": ["Atomic writes to output topics together with committed input offsets, within Kafka", "That any external database receives each event once", "That consumers never rebalance", "That events are ordered across all partitions"],
+    "answer": 0,
+    "why": "Idempotent producers and transactions make read-process-write within Kafka exactly-once. External sinks need idempotent or transactional writes on their side."
+  },
+  {
+    "q": "Why does Kafka keep events after a consumer has read them?",
+    "options": ["Because consumers never commit offsets", "Because Kafka has no retention settings", "It is a durable log: many independent groups can read, and a consumer can replay from an earlier offset", "To keep exactly one copy per consumer"],
+    "answer": 2,
+    "why": "Retention is time or size based, not read based. That lets several services read the same topic independently and lets you replay after a bug."
+  }
+]

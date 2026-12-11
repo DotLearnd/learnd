@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Which URL design best follows REST conventions for cancelling order 981?",
+    "options": ["GET /cancelOrder?id=981", "POST /orders/981/cancel or PATCH /orders/981 with status cancelled", "DELETE /cancel/orders/981/now", "GET /orders/981/cancel"],
+    "answer": 1,
+    "why": "State changes must not use GET; modelling the change as a field update or a sub-resource action on the order resource is the accepted style."
+  },
+  {
+    "q": "A client's PUT request times out and it does not know whether the update happened. What should it do?",
+    "options": ["Retry the same PUT; PUT is idempotent", "Never retry; the data may be corrupted", "Switch to POST", "Send a DELETE first"],
+    "answer": 0,
+    "why": "PUT replaces the resource with the same representation, so repeating it leaves the same final state."
+  },
+  {
+    "q": "A user is logged in but tries to delete another user's post. Which status code fits?",
+    "options": ["401 Unauthorized", "404 Not Found", "403 Forbidden", "500 Internal Server Error"],
+    "answer": 2,
+    "why": "The caller is authenticated but not permitted; 401 is for missing or invalid credentials. Some APIs return 404 to hide existence, but 403 is the direct answer."
+  },
+  {
+    "q": "What does an idempotency key on POST /payments achieve?",
+    "options": ["It encrypts the payment", "It makes the payment faster", "It replaces authentication", "A retry with the same key returns the original result instead of charging again"],
+    "answer": 3,
+    "why": "The server stores the result under the key, so duplicates of the same logical request are answered without repeating the side effect."
+  },
+  {
+    "q": "Why is cursor pagination preferred for a large, fast-changing list?",
+    "options": ["It lets users jump to any page number", "It continues from the last item seen using an index, so inserts do not cause duplicates and deep pages stay fast", "It returns all rows at once", "It needs no index"],
+    "answer": 1,
+    "why": "Offsets shift when rows are added or removed and force the database to skip rows; a keyset cursor avoids both problems."
+  },
+  {
+    "q": "Which change requires a new API version?",
+    "options": ["Renaming the field 'total' to 'amount'", "Adding an optional 'notes' field to responses", "Adding a new endpoint", "Adding a new optional query filter"],
+    "answer": 0,
+    "why": "Renaming a field breaks clients that read the old name; additive, optional changes are backward compatible."
+  },
+  {
+    "q": "Your API returns HTTP 200 with {\"error\": \"not found\"} in the body. What is the main problem?",
+    "options": ["JSON cannot contain errors", "It is too slow", "Clients, proxies and monitoring cannot tell failure from success by the status code", "It breaks TLS"],
+    "answer": 2,
+    "why": "Status codes are how clients, caches and dashboards classify responses; hiding errors behind 200 breaks retries, caching and alerting."
+  },
+  {
+    "q": "Which is a fair reason to pick gRPC over REST?",
+    "options": ["You need browsers to call the API directly with no extra layer", "You want the simplest HTTP caching", "You are building a public API for unknown third parties", "You need typed, efficient calls and streaming between internal services"],
+    "answer": 3,
+    "why": "gRPC's Protocol Buffers contracts, binary format and HTTP/2 streaming suit internal service-to-service calls."
+  }
+]

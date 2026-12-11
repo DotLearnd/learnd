@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Which story is best for \"Tell me about a time you failed\"?",
+    "options": ["A launch where you worked so hard you skipped sleep", "A real mistake you owned, its consequence, and the habit you changed afterwards", "A project that failed because a teammate was lazy", "Saying you have not really failed yet"],
+    "answer": 1,
+    "why": "Interviewers check honesty, ownership and learning. Disguised successes and blame-shifting stories fail all three."
+  },
+  {
+    "q": "In a \"disagreed with your manager\" story, the manager decides against you. What should the rest of your story show?",
+    "options": ["That you escalated to their boss", "That you were proved right when it went wrong", "That you committed fully and helped the decision succeed", "That you did your own version quietly"],
+    "answer": 2,
+    "why": "Disagreeing well includes committing once the decision is made, and helping it work, for example by adding safeguards."
+  },
+  {
+    "q": "Why is \"I worked 18 hours a day and finished everything\" a weak answer to a tight-deadline question?",
+    "options": ["It shows heroics instead of prioritisation, communication and judgment", "Interviewers dislike hard workers", "It is too short", "Deadlines are never tight in real jobs"],
+    "answer": 0,
+    "why": "Interviewers want to see how you cut scope, involved stakeholders and planned. Endless overtime suggests poor planning and does not scale."
+  },
+  {
+    "q": "Which story fits \"Tell me about a time you led without authority\"?",
+    "options": ["Assigning tasks as the official team lead", "Following your manager's instructions closely", "Doing all the work yourself without telling anyone", "Persuading club officers with survey data to change a format, and recruiting volunteers to run it"],
+    "answer": 3,
+    "why": "Leading without authority means influencing people you cannot command, using evidence, persuasion and your own effort."
+  },
+  {
+    "q": "A teammate suggests hiding a broken feature in a client demo. What does a strong ethical-dilemma answer show?",
+    "options": ["That you went along to avoid conflict", "That you raised the concern privately, offered an honest alternative and involved the right person", "That you reported the teammate to HR immediately without talking to them", "That you refused to attend the demo"],
+    "answer": 1,
+    "why": "Interviewers look for integrity exercised sensibly: raising concerns early, with an alternative, through the right channel."
+  },
+  {
+    "q": "In a conflict story, what is often the most mature insight to show?",
+    "options": ["That the other person was wrong", "That you avoided the person until the project ended", "That a process gap, such as an unagreed data contract, was behind the people problem", "That your manager took your side"],
+    "answer": 2,
+    "why": "Strong answers look past blame to the cause, and fix the process so the conflict does not recur."
+  },
+  {
+    "q": "What separates a strong answer to a hard question from an adequate one?",
+    "options": ["A clear reflection showing a habit or process you changed, with evidence", "Using the company's values words", "A longer situation section", "Mentioning as many teammates as possible"],
+    "answer": 0,
+    "why": "Most candidates describe what happened. Showing what you changed afterwards, and proof that it worked, is what stands out."
+  }
+]

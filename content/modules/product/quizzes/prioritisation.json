@@ -1,0 +1,44 @@
+[
+  {
+    "q": "An idea reaches 20,000 users a quarter, has impact 2, confidence 50% and needs 4 person-months. What is its RICE score?",
+    "options": ["5,000", "20,000", "40,000", "2,500"],
+    "answer": 0,
+    "why": "20,000 x 2 x 0.5 / 4 = 5,000."
+  },
+  {
+    "q": "A launch must go live before a fixed exam date and the team cannot finish everything. Which tool fits best?",
+    "options": ["Kano survey", "MoSCoW, to decide what is must-have for this release", "A five-year timeline roadmap", "Net Promoter Score"],
+    "answer": 1,
+    "why": "MoSCoW is built for a fixed deadline with flexible scope: it separates what the release cannot ship without from what can wait."
+  },
+  {
+    "q": "A payment app that clearly confirms whether money was sent is, in Kano terms, what kind of feature?",
+    "options": ["Excitement (delighter)", "Reverse", "Indifferent", "Basic (must-be)"],
+    "answer": 3,
+    "why": "Users expect it. Having it earns no praise, but missing it causes strong dissatisfaction, which is the definition of a basic feature."
+  },
+  {
+    "q": "In an impact-effort matrix, where does a high-impact, low-effort idea sit, and what do you do with it?",
+    "options": ["Money pit: avoid it", "Big bet: plan carefully over several quarters", "Quick win: do it soon", "Fill-in: only when convenient"],
+    "answer": 2,
+    "why": "High impact for little effort is the best return available, so quick wins are usually scheduled first."
+  },
+  {
+    "q": "A stakeholder's request does not make this quarter's cut. Which response is best?",
+    "options": ["Restate their underlying problem, explain the trade-off against the shared goal, and offer a workaround or a date to revisit", "Say yes to keep them happy and hope it fits", "Ignore the request", "Tell them the scoring tool decided"],
+    "answer": 0,
+    "why": "A good no shows understanding, explains the trade-off openly, and offers a path forward. Saying yes to everything turns the roadmap into fiction."
+  },
+  {
+    "q": "Why do many teams prefer a Now / Next / Later roadmap to a dated timeline?",
+    "options": ["It has no priorities", "It shows confidence honestly, with commitment now and direction later, instead of implying certain dates far ahead", "It is only for engineers", "It removes the need for goals"],
+    "answer": 1,
+    "why": "Plans become less certain further out. Now / Next / Later reflects that, so slips do not look like broken promises."
+  },
+  {
+    "q": "Which statement about delighters in the Kano model is true?",
+    "options": ["They always stay delighters", "They matter more than fixing broken basics", "Users are angry when they are missing", "Over time they tend to become expected basics"],
+    "answer": 3,
+    "why": "Once users get used to a delighter, such as OTP autofill, it becomes expected, and its absence starts to annoy."
+  }
+]

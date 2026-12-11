@@ -1,0 +1,50 @@
+[
+  {
+    "q": "The length of a rectangle is increased by 20% and its breadth is decreased by 10%. What is the change in its area?",
+    "options": ["10% increase", "8% increase", "2% decrease", "12% increase"],
+    "answer": 1,
+    "why": "Using a + b + ab/100: 20 - 10 + (20 × -10)/100 = 8, so the area rises by 8%. Equivalently 1.2 × 0.9 = 1.08."
+  },
+  {
+    "q": "A shopkeeper marks an item 25% above cost price and allows a 12% discount. What is the profit percent?",
+    "options": ["8%", "13%", "10%", "12%"],
+    "answer": 2,
+    "why": "Multiply the multipliers: 1.25 × 0.88 = 1.10, so the profit is 10% of cost price."
+  },
+  {
+    "q": "What is the compound interest on ₹15,000 at 8% a year for 2 years, compounded annually?",
+    "options": ["₹2,400", "₹2,520", "₹2,448", "₹2,496"],
+    "answer": 3,
+    "why": "Amount = 15000 × 1.08² = 15000 × 1.1664 = 17,496, so CI = ₹2,496. (₹2,400 is the simple interest.)"
+  },
+  {
+    "q": "The difference between compound and simple interest on a sum for 2 years at 5% a year is ₹25. What is the sum?",
+    "options": ["₹10,000", "₹5,000", "₹12,500", "₹8,000"],
+    "answer": 0,
+    "why": "For 2 years, CI - SI = P × (R/100)², so P = 25 / 0.0025 = ₹10,000."
+  },
+  {
+    "q": "A sum at simple interest amounts to ₹7,200 in 2 years and ₹8,400 in 5 years. What is the rate of interest?",
+    "options": ["6%", "5.5%", "6.25%", "7.5%"],
+    "answer": 2,
+    "why": "Interest for 3 years is 8400 - 7200 = 1200, so ₹400 a year. Principal = 7200 - 800 = 6400. Rate = 400/6400 × 100 = 6.25%."
+  },
+  {
+    "q": "Selling an article for ₹720 causes a 20% loss. At what price should it be sold to gain 25%?",
+    "options": ["₹1,080", "₹1,100", "₹1,150", "₹1,125"],
+    "answer": 3,
+    "why": "CP = 720 / 0.8 = 900. For a 25% gain, SP = 900 × 1.25 = ₹1,125."
+  },
+  {
+    "q": "The price of rice falls by 20%. How much more rice can a person now buy for the same money?",
+    "options": ["20%", "25%", "16.67%", "24%"],
+    "answer": 1,
+    "why": "The same money buys 1/0.8 = 1.25 times as much, which is 25% more. In general the gain is r/(100 - r) × 100 = 20/80 × 100."
+  },
+  {
+    "q": "Two successive discounts of 30% and 20% are equal to a single discount of:",
+    "options": ["50%", "46%", "44%", "40%"],
+    "answer": 2,
+    "why": "0.7 × 0.8 = 0.56, so the buyer pays 56% of the marked price and the single discount is 44%."
+  }
+]

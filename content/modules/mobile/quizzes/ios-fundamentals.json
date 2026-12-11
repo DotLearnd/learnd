@@ -1,0 +1,50 @@
+[
+  {
+    "q": "var a = PointS(x: 0) where PointS is a struct; var b = a; b.x = 10. What is a.x?",
+    "options": ["10", "0", "nil", "It does not compile"],
+    "answer": 1,
+    "why": "Structs are value types, so b is an independent copy. Changing b leaves a unchanged."
+  },
+  {
+    "q": "The same code with a class instead of a struct prints which value for a.x?",
+    "options": ["0", "nil", "10", "It crashes"],
+    "answer": 2,
+    "why": "Classes are reference types: a and b refer to the same object, so the change is visible through both."
+  },
+  {
+    "q": "Why is copying a large Swift array usually cheap?",
+    "options": ["Arrays are classes", "Swift never copies arrays", "The compiler deletes the copy", "Copy-on-write shares storage until one copy is modified"],
+    "answer": 3,
+    "why": "Collections share their buffer after assignment and duplicate it only when a mutation would make the copies differ."
+  },
+  {
+    "q": "Where should you save unsaved user data so it is not lost if the system later kills the app?",
+    "options": ["sceneDidEnterBackground", "viewDidLoad", "deinit of the root view controller", "When the app becomes suspended"],
+    "answer": 0,
+    "why": "Once in the background the app can be suspended and then terminated without further callbacks, so save on entering the background."
+  },
+  {
+    "q": "A list screen should refresh each time the user pops back to it from a detail screen. Which callback fits?",
+    "options": ["viewDidLoad", "loadView", "viewWillAppear", "init"],
+    "answer": 2,
+    "why": "viewDidLoad runs only once per view load; viewWillAppear runs every time the view is about to be shown."
+  },
+  {
+    "q": "A view controller's deinit never runs after it is dismissed. It stores a service whose onUpdate closure calls self.render. What is the fix?",
+    "options": ["Make the service a struct", "Capture [weak self] in the closure", "Call deinit manually", "Mark render as private"],
+    "answer": 1,
+    "why": "The controller owns the service, the service owns the closure, and the closure strongly owns the controller: a cycle. A weak capture breaks it."
+  },
+  {
+    "q": "When should you use unowned rather than weak?",
+    "options": ["When the referenced object is guaranteed to outlive the reference", "Whenever the reference may become nil", "For all delegate properties", "When the type is a struct"],
+    "answer": 0,
+    "why": "unowned is non-optional and crashes if accessed after the object is freed, so it is only safe when the object always outlives the reference."
+  },
+  {
+    "q": "In SwiftUI, a child view needs to read and change a value owned by its parent's @State. What should the child declare?",
+    "options": ["Its own @State", "A let constant", "@Environment", "@Binding"],
+    "answer": 3,
+    "why": "@Binding is a two-way reference to state owned elsewhere; the parent passes it with $value."
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "q": "In students(roll_no, email, name), both roll_no and email are unique. Which of these is a super key but NOT a candidate key?",
+    "options": ["{roll_no}", "{email}", "{roll_no, name}", "{name}"],
+    "answer": 2,
+    "why": "{roll_no, name} is unique because roll_no already is, but it is not minimal: drop name and it is still unique. Candidate keys must be minimal."
+  },
+  {
+    "q": "How should an M:N relationship between students and courses, with a grade per enrolment, be stored?",
+    "options": ["A grade column in students", "A course_id column in students", "A junction table enrolments(roll_no, course_id, grade)", "A comma-separated list of course ids in students"],
+    "answer": 2,
+    "why": "M:N needs its own table holding both foreign keys; attributes of the relationship itself, like grade, live there too."
+  },
+  {
+    "q": "Which statement about a primary key is true?",
+    "options": ["Its columns can never be NULL", "A table can have several primary keys", "It must be a single column", "It must be a natural, meaningful value"],
+    "answer": 0,
+    "why": "Entity integrity forbids NULL in primary key columns. There is at most one primary key, it may be composite, and surrogate keys are common."
+  },
+  {
+    "q": "For a 1:N relationship (one customer, many orders), where does the foreign key go?",
+    "options": ["In customers, pointing at orders", "In orders, pointing at customers", "In a separate junction table always", "In both tables"],
+    "answer": 1,
+    "why": "Each order belongs to one customer, so each order row stores one customer_id. The many side carries the foreign key."
+  },
+  {
+    "q": "You delete an order and want its order_items rows removed automatically. Which foreign key action do you put on order_items.order_id?",
+    "options": ["ON DELETE SET NULL", "ON DELETE RESTRICT", "No action is needed", "ON DELETE CASCADE"],
+    "answer": 3,
+    "why": "CASCADE deletes child rows when the parent is deleted. RESTRICT (or the default NO ACTION) would make the delete fail instead."
+  },
+  {
+    "q": "An order line is identified only by its order_id together with its line_no. In ER terms, the order line is a…",
+    "options": ["Weak entity", "Derived attribute", "Multi-valued attribute", "Strong entity"],
+    "answer": 0,
+    "why": "A weak entity depends on an owner for identity; its key is the owner's key plus its own partial key."
+  },
+  {
+    "q": "A query without ORDER BY returned rows in insertion order yesterday but not today. Why?",
+    "options": ["The table is corrupted", "Relations are sets, so the engine may return rows in any order its plan produces", "Insertion order is only kept for primary keys", "The database sorts by the last updated column"],
+    "answer": 1,
+    "why": "Row order is not part of the relational model. Only ORDER BY guarantees an order."
+  }
+]

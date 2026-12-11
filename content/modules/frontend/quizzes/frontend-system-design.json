@@ -1,0 +1,50 @@
+[
+  {
+    "q": "What should you spend the first several minutes of a frontend system design round on?",
+    "options": ["Choosing a state management library", "Writing the API client", "Clarifying functional and non-functional requirements and scope", "Drawing the database schema"],
+    "answer": 2,
+    "why": "Requirements drive every later decision. Measurable goals such as latency or device targets let you justify trade-offs."
+  },
+  {
+    "q": "A typeahead sometimes shows results for 'iph' after the user has typed 'iphone'. What is the most robust fix?",
+    "options": ["Increase the debounce delay", "Abort the previous request and ignore responses whose query does not match the current one", "Cache results in localStorage", "Disable the input while loading"],
+    "answer": 1,
+    "why": "The bug is a race between out-of-order responses. Cancelling stale requests and checking the query prevents an old response from winning."
+  },
+  {
+    "q": "Why does a typeahead cache use an LRU policy with a size limit?",
+    "options": ["To keep memory bounded while keeping recently used queries fast", "Because Map cannot hold more than 100 keys", "To make the server rank results", "To avoid debouncing"],
+    "answer": 0,
+    "why": "An unbounded cache grows forever in a long session. LRU evicts the least recently used queries and keeps the useful ones."
+  },
+  {
+    "q": "Which ARIA attribute on the input tells screen readers which suggestion is highlighted while focus stays in the input?",
+    "options": ["aria-live", "aria-hidden", "aria-label", "aria-activedescendant"],
+    "answer": 3,
+    "why": "aria-activedescendant points to the id of the active option, so assistive technology announces it without moving DOM focus."
+  },
+  {
+    "q": "Why is cursor pagination preferred over page numbers for a live social feed?",
+    "options": ["Cursors are shorter strings", "Page numbers cannot be cached", "New items shift offset pages, causing duplicates or gaps, while a cursor anchors to the last item seen", "Cursors let users jump to any page"],
+    "answer": 2,
+    "why": "Inserting posts at the top moves every offset. A cursor asks for items after a specific one, so it stays correct as the feed changes."
+  },
+  {
+    "q": "A feed with 3,000 loaded posts scrolls badly. What technique addresses the root cause?",
+    "options": ["Virtualising the list so only items near the viewport are in the DOM", "Debouncing the scroll event", "Moving the CSS into a separate file", "Using offset pagination"],
+    "answer": 0,
+    "why": "A huge DOM costs memory and slows layout. Virtualisation keeps the number of rendered items small regardless of list length."
+  },
+  {
+    "q": "Why store feed posts and users normalised by id?",
+    "options": ["JSON cannot nest objects", "An update to one user or post happens in one place and every view stays consistent", "It makes the API faster", "It removes the need for pagination"],
+    "answer": 1,
+    "why": "Normalisation stores each entity once. Changing an avatar or like count updates one record instead of many nested copies."
+  },
+  {
+    "q": "New posts arrive while the user is reading the middle of the feed. What is the best behaviour?",
+    "options": ["Insert them at the top immediately", "Reload the whole page", "Replace the current posts", "Show a 'New posts' button and merge them when the user asks"],
+    "answer": 3,
+    "why": "Inserting content above the reading position causes layout shift and lost place. Letting the user choose keeps their position stable."
+  }
+]

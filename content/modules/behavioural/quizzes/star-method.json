@@ -1,0 +1,44 @@
+[
+  {
+    "q": "In a two-and-a-half-minute STAR answer, which part should take the most time?",
+    "options": ["Situation", "Task", "Action", "Result"],
+    "answer": 2,
+    "why": "The Action shows your decisions and reasoning, which is what the interviewer is assessing, so it should take more than half the answer."
+  },
+  {
+    "q": "Which of these is the best \"Task\" statement?",
+    "options": ["Our team had a deadline.", "I owned the payment retry logic and had to cut failed payments before the release.", "The company was growing fast and had many problems.", "We all worked very hard on it."],
+    "answer": 1,
+    "why": "A good Task line states your specific responsibility and the goal. The others are vague or about the team."
+  },
+  {
+    "q": "A candidate says \"we decided to use caching\" throughout the Action. What is the main problem?",
+    "options": ["The interviewer cannot tell what the candidate personally did", "Caching is a weak technical choice", "The answer is too short", "Mentioning teammates is not allowed"],
+    "answer": 0,
+    "why": "Interviewers hire individuals. \"We\" hides your own contribution, so they will probe until they hear what you did."
+  },
+  {
+    "q": "You improved a process but have no exact metric. What is the best way to state the result?",
+    "options": ["Make up a reasonable-sounding percentage", "Say \"it went really well\"", "Skip the result and go to the reflection", "Give a before-and-after comparison or evidence of adoption, and call estimates estimates"],
+    "answer": 3,
+    "why": "A concrete comparison or evidence of adoption is honest and checkable. Invented numbers collapse under follow-up questions."
+  },
+  {
+    "q": "What does the extra R in STAR+R usually add?",
+    "options": ["A list of references", "A reflection on what you learned or would do differently", "A second result", "A recap of the situation"],
+    "answer": 1,
+    "why": "The reflection shows self-awareness and gives the interviewer a natural follow-up."
+  },
+  {
+    "q": "The interviewer asks \"Tell me about a time you handled conflict\" and you answer \"I would first listen to both sides…\". What went wrong?",
+    "options": ["Nothing, this is a strong answer", "The answer is too long", "You gave a hypothetical instead of a real past example", "You should have started with the result"],
+    "answer": 2,
+    "why": "Behavioural questions ask for past behaviour. A hypothetical answer says what you think you would do, not what you have done."
+  },
+  {
+    "q": "Which is the best way to prepare a STAR story?",
+    "options": ["Memorise it word for word", "Write five bullet points, say it aloud, time it and practise with \"why?\" interruptions", "Prepare only the result", "Write a full page and read it during the interview"],
+    "answer": 1,
+    "why": "Bullet points keep the answer natural, timing keeps it within two to three minutes, and practising with interruptions prepares you for follow-up questions."
+  }
+]

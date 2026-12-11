@@ -1,0 +1,50 @@
+[
+  {
+    "q": "In a market-sizing question, what is the interviewer mainly assessing?",
+    "options": ["Whether you memorised the exact figure", "Clear structure, stated assumptions, careful arithmetic and a sanity check", "How quickly you can name a number", "Whether you know the company's revenue"],
+    "answer": 1,
+    "why": "Nobody expects the exact number. A transparent structure and sensible assumptions that can be challenged one by one are what count."
+  },
+  {
+    "q": "1.6 million two-wheelers each get 2 paid services a year at Rs 900. What is the annual servicing spend?",
+    "options": ["Rs 14.4 crore", "Rs 2,880 crore", "Rs 28.8 crore", "Rs 288 crore"],
+    "answer": 3,
+    "why": "1.6 million x 2 x 900 = Rs 2.88 billion. One crore is 10 million, so that is Rs 288 crore."
+  },
+  {
+    "q": "Which layer describes the share of the market a new company can realistically win in the next few years?",
+    "options": ["SOM", "TAM", "SAM", "GMV"],
+    "answer": 0,
+    "why": "SOM, the serviceable obtainable market, applies a realistic share to the reachable SAM, after competition."
+  },
+  {
+    "q": "A marketplace processes Rs 50 crore of orders a year and takes a 15% commission. What is its revenue?",
+    "options": ["Rs 50 crore", "Rs 15 crore", "Rs 7.5 crore", "Rs 3.3 crore"],
+    "answer": 2,
+    "why": "Revenue is the take: 50 x 0.15 = Rs 7.5 crore. The Rs 50 crore is GMV, the value flowing through the platform."
+  },
+  {
+    "q": "For a doorstep servicing app, which is a substitute rather than a direct competitor?",
+    "options": ["Another doorstep servicing app in the same city", "Owners doing basic maintenance themselves or skipping services", "A servicing aggregator with the same model", "A clone app launched by a rival startup"],
+    "answer": 1,
+    "why": "Substitutes meet the same need in a different way, including doing it yourself or not doing it at all. They often matter more than direct rivals."
+  },
+  {
+    "q": "A subscription earns Rs 200 per month per user at 60% gross margin, with 5% monthly churn. Roughly what is the lifetime value?",
+    "options": ["Rs 2,400", "Rs 4,000", "Rs 600", "Rs 12,000"],
+    "answer": 0,
+    "why": "LTV is about monthly revenue x margin / churn = 200 x 0.6 / 0.05 = Rs 2,400."
+  },
+  {
+    "q": "Which go-to-market choice is usually strongest for a new two-sided local services marketplace?",
+    "options": ["Launch in 20 cities at once with heavy ads", "Start with demand and recruit mechanics later", "Pick a narrow beachhead area and segment, make sure supply is ready, fix operations, then expand", "Skip pricing decisions until after launch"],
+    "answer": 2,
+    "why": "A narrow beachhead lets you deliver a good first experience. Without supply ready, early customers have bad experiences and do not return."
+  },
+  {
+    "q": "A company launches at a low price to win share quickly, planning to raise it later. What is the strategy and its main risk?",
+    "options": ["Skimming; early adopters overpay", "Cost-plus; margins are too high", "Value-based; customers feel cheated", "Penetration pricing; raising prices later can be hard and drive users away"],
+    "answer": 3,
+    "why": "Penetration pricing trades margin for growth. Users anchored on a low price often resist later increases."
+  }
+]
