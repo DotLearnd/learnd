@@ -1,6 +1,10 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { ICopy, ICheck } from './icons';
+import { useRouter } from 'next/navigation';
+import { ICopy, ICheck, IPlay } from './icons';
+
+/** sessionStorage key the playground reads once (components/py/Workbench.tsx HANDOFF_KEY). */
+const HANDOFF_KEY = 'learnd:py-handoff';
 
 const LABEL: Record<string, string> = { python: 'Python', cpp: 'C++', java: 'Java', javascript: 'JavaScript' };
 const KEY = 'learnd:lang';
@@ -30,7 +34,14 @@ export function CodeTabs({ blocks }: { blocks: { lang: string; html: string; raw
   const langs = blocks.map(b => b.lang);
   const [lang, choose] = usePreferredLang(langs);
   const [copied, setCopied] = useState(false);
+  const router = useRouter();
   const cur = blocks.find(b => b.lang === lang) || blocks[0];
+  const tryIt = () => {
+    try {
+      sessionStorage.setItem(HANDOFF_KEY, cur.raw);
+    } catch {}
+    router.push('/code/playground/');
+  };
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(cur.raw);
@@ -44,6 +55,11 @@ export function CodeTabs({ blocks }: { blocks: { lang: string; html: string; raw
         {blocks.map(b => (
           <button key={b.lang} role="tab" aria-selected={b.lang === cur.lang} onClick={() => choose(b.lang)}>{LABEL[b.lang] || b.lang}</button>
         ))}
+        {cur.lang === 'python' && (
+          <button className="try-py" onClick={tryIt} title="Open this code in the Python playground">
+            <IPlay width={12} /> Try it in Python
+          </button>
+        )}
         <button className="copy" onClick={copy} aria-label="Copy code" title="Copy code">
           {copied ? <ICheck width={15} /> : <ICopy width={15} />}
         </button>

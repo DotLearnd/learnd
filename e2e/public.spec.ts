@@ -7,6 +7,7 @@ const NAV: { label: string; path: string; h1: RegExp }[] = [
   { label: 'Learn', path: '/learn/', h1: /^Learn$/ },
   { label: 'DSA path', path: '/learn/dsa/', h1: /Data structures and algorithms/ },
   { label: 'Practice', path: '/practice/', h1: /^Practice$/ },
+  { label: 'Python', path: '/code/', h1: /^Python$/ },
   { label: 'Companies', path: '/companies/', h1: /Company guides/ },
   { label: 'Mock interview', path: '/mock/', h1: /Mock interview/ },
   { label: 'Resume', path: '/resume/', h1: /Resume builder/ },
@@ -161,7 +162,7 @@ test.describe('Company guides', () => {
 
 test.describe('Console health', () => {
   test.use({ failOnHydration: true });
-  const PAGES = ['/', '/start/', '/learn/', '/learn/dsa/', '/learn/dsa/two-pointers/', '/learn/dbms/', '/learn/dbms/sql-basics/', '/practice/', '/planner/', '/progress/', '/search/', '/companies/', '/companies/amazon/', '/leaderboard/', '/settings/', '/signin/', '/mock/', '/resume/', '/admin/', '/u/?h=nobody-e2e'];
+  const PAGES = ['/', '/start/', '/learn/', '/learn/dsa/', '/learn/dsa/two-pointers/', '/learn/dbms/', '/learn/dbms/sql-basics/', '/practice/', '/planner/', '/progress/', '/search/', '/companies/', '/companies/amazon/', '/leaderboard/', '/settings/', '/signin/', '/mock/', '/resume/', '/admin/', '/u/?h=nobody-e2e', '/code/', '/code/playground/', '/code/pair-sum/'];
   for (const p of PAGES) {
     test(`CON-01 ${p} loads without uncaught or hydration errors`, async ({ page }) => {
       const res = await go(page, p);

@@ -22,11 +22,11 @@ Tests that are expected to fail today because of a known bug are marked **(bug)*
 |---|---|---|---|---|
 | PUB-01 | Landing page | Open `/` as a new visitor | Pitch heading, "Get started" and second call to action, no console errors. Also on a phone. | yes (public) |
 | PUB-02 | Landing visualizer | On `/`, press Next / Previous on the demo | Step counter moves forward and back | yes (public) |
-| PUB-03 | Sidebar links | Click each sidebar link (Home, Search, Learn, DSA path, Practice, Companies, Mock interview, Resume, Planner, Progress, Leaderboard, Settings) | Each opens its page with a heading, the link is marked current | yes (public, 12 tests) |
+| PUB-03 | Sidebar links | Click each sidebar link (Home, Search, Learn, DSA path, Practice, Python, Companies, Mock interview, Resume, Planner, Progress, Leaderboard, Settings) | Each opens its page with a heading, the link is marked current | yes (public, 13 tests) |
 | PUB-04 | 404 | Open `/no-such-page-e2e/` | HTTP 404, "Page not found" and "Go home" link that works | yes (public) |
 | PUB-05 | Theme | Press the theme button, reload | Light theme applied and kept after reload | yes (public) |
 | PUB-06 | Sign-in link | As a visitor, look at the sidebar foot | "Sign in to sync" links to `/signin/` | yes (public) |
-| CON-01 | Console health | Open 20 main pages | HTTP 200, page renders, no uncaught errors and no React hydration errors (third-party noise ignored) | yes (public, 20 tests) |
+| CON-01 | Console health | Open 23 main pages (including `/code/`, the playground and an exercise) | HTTP 200, page renders, no uncaught errors and no React hydration errors (third-party noise ignored) | yes (public, 23 tests) |
 | CON-02 | Dashboard health | Open `/` after setup | Dashboard renders without errors | yes (public) |
 
 ## Onboarding (setup wizard)
@@ -78,6 +78,22 @@ Tests that are expected to fail today because of a known bug are marked **(bug)*
 | PRAC-02 | Filters | Difficulty Hard, nonsense search | List narrows; "No problems match" | yes (learn) |
 | PRAC-03 | Discuss (visitor) | Press Discuss on Two Sum | Panel "Discuss: Two Sum" opens, sign-in prompt, list loads | yes (learn) |
 | PRAC-04 | LeetCode link | Problem link | Opens leetcode.com in a new tab | yes (learn) |
+
+## Python in the browser
+
+These load Pyodide (about 10 MB) from cdn.jsdelivr.net on the first run, so they need internet and allow up to 90 s for it.
+
+| ID | Flow | Steps | Expected | Auto |
+|---|---|---|---|---|
+| PY-01 | Solve an exercise | `/code/`, open "Pair with target sum", type a correct solution, Check answer, reload | "All N tests passed", no failing rows, "Solved! +10 points.", `py:pair-sum` saved; code kept after reload | yes (python) |
+| PY-02 | Wrong answer | "Best sum of k in a row": a wrong function, Check answer | "x of y visible tests passed"; failing rows show Expected and Got | yes (python) |
+| PY-03 | Friendly error | Playground: `print(totl)` on line 2, Run | "NameError on line 2", the message, a Hint; line 2 marked in the gutter | yes (python) |
+| PY-04 | Stop | Playground: `while True: pass`, Run, Stop | "You stopped the program.", Run enabled again | yes (python) |
+| PY-05 | Time limit | Playground: an endless loop, Run | "Time limit reached" after 10 s; the next run works (Python loads again) | yes (python) |
+| PY-06 | Step through | Playground: 3 lines, Debug, Next, Last; Variables | "Line 1/2: about to run", locals `a int 2`, current line highlighted, "Finished" with output 6; Variables lists `b` | yes (python) |
+| PY-07 | input() | Playground: Input box "Ada", `input()` program, Run | Output "Hi Ada" | yes (python) |
+| PY-08 | Try it in Python | Two pointers article (Python tab), "Try it in Python" | Playground opens with the article's code and a note | yes (python) |
+| PY-09 | Offline / CDN blocked | Run with no internet | "Python could not be loaded" with a connection hint | **no**: the suite runs online; the message is covered by unit tests of the runner (tests/py-worker.test.ts) |
 
 ## Planner and progress
 

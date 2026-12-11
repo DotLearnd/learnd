@@ -13,6 +13,7 @@ import { Quiz, type Q } from './Quiz';
 import { ProblemRow } from './ProblemRow';
 import { useStore } from './Store';
 import { Comments } from './Comments';
+import { PY_EXERCISES, pyKey } from '@/lib/py-exercises';
 
 interface Shared {
   segments: Segment[];
@@ -137,6 +138,20 @@ export function ArticleView(props: DsaProps | ModuleProps) {
               <div className="section-head"><h2>Practice these</h2><span className="small muted">Solve on LeetCode, then tick them off</span></div>
               <div className="card" style={{ padding: '6px 14px' }}>
                 {problems.map(p => <ProblemRow key={p.key} item={p} />)}
+              </div>
+            </section>
+          )}
+
+          {!isModule && PY_EXERCISES.some(e => e.article === meta.slug) && (
+            <section className="section">
+              <div className="section-head"><h2>Write it in Python</h2><span className="small muted">Runs in your browser, with tests</span></div>
+              <div className="card" style={{ padding: '6px 14px' }}>
+                {PY_EXERCISES.filter(e => e.article === meta.slug).map(e => (
+                  <div key={e.id} className={`item-row ${isDone(pyKey(e.id)) ? 'done' : ''}`}>
+                    <Link href={`/code/${e.id}/`} className="name" style={{ flex: 1 }}>{e.title}</Link>
+                    <span className={`badge ${e.difficulty === 'Easy' ? 'green' : 'gold'}`}>{e.difficulty}</span>
+                  </div>
+                ))}
               </div>
             </section>
           )}

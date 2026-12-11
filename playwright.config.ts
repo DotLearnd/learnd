@@ -29,6 +29,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     contextOptions: { reducedMotion: 'reduce' },
   },
+  // python.spec.ts (PY-*) runs in the desktop project; it downloads Pyodide from cdn.jsdelivr.net.
   projects: [
     {
       name: 'desktop',
