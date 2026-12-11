@@ -38,6 +38,18 @@ jobs:
       - run: npm ci
       - name: Check AI providers accept browser calls (CORS)
         run: node scripts/probe-cors.mjs "${E2E_BASE_URL%/}" || true
+      - name: Check the Supabase project (public endpoints only)
+        run: |
+          U="$NEXT_PUBLIC_SUPABASE_URL"; K="$NEXT_PUBLIC_SUPABASE_ANON_KEY"
+          echo "auth settings:"; curl -s "$U/auth/v1/settings" -H "apikey: $K" | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{const j=JSON.parse(d);console.log("  mailer_autoconfirm="+j.mailer_autoconfirm, "email="+j.external?.email, "google="+j.external?.google, "github="+j.external?.github)}catch{console.log("  "+d.slice(0,300))}})'
+          for t in profiles progress activity comments experiences reports; do
+            body=$(curl -s -w ' HTTP=%{http_code}' "$U/rest/v1/$t?select=*&limit=1" -H "apikey: $K")
+            echo "TABLE $t: ${body:0:300}"
+          done
+          for f in handle_taken delete_my_account; do
+            body=$(curl -s -w ' HTTP=%{http_code}' -X POST "$U/rest/v1/rpc/$f" -H "apikey: $K" -H 'Content-Type: application/json' -d '{}')
+            echo "RPC $f: ${body:0:300}"
+          done
       - name: Wait for the new deploy to be live
         run: |
           for i in $(seq 1 30); do
@@ -65,6 +77,9 @@ jobs:
             console.log(out.join("\n"));
             console.log("STATS", JSON.stringify(r.stats));
           ' || echo "no results.json"
+          for f in $(find e2e-results/artifacts -name error-context.md 2>/dev/null | grep -v retry | head -8); do
+            echo "=== $f"; head -c 3000 "$f"; echo
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

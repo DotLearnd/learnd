@@ -93,7 +93,7 @@ export const PROVIDERS: ProviderInfo[] = [
     ],
     defaultModel: 'meta/llama-3.3-70b-instruct',
     browser: 'blocked',
-    note: 'NVIDIA’s API is reported to send no CORS headers, so browsers refuse its replies to a web page.',
+    note: 'Checked Dec 11, 2026: NVIDIA’s API sends no CORS headers, so browsers refuse its replies to a web page. OpenRouter serves the same open models (Llama, DeepSeek, Qwen) and works here.',
   },
   {
     id: 'opencode',
@@ -110,8 +110,8 @@ export const PROVIDERS: ProviderInfo[] = [
       { id: 'grok-code', label: 'Grok Code Fast' },
     ],
     defaultModel: 'qwen3-coder',
-    browser: 'unknown',
-    note: 'Not yet checked from a browser. Zen serves only some models on its chat-completions endpoint; if one fails, try another or type an id from the Zen docs.',
+    browser: 'blocked',
+    note: 'Checked Dec 11, 2026: OpenCode Zen does not answer the check browsers make before a call (no CORS), so it only works from apps on your computer. OpenRouter serves Qwen3 Coder, Kimi K2 and GLM and works here.',
   },
   {
     id: 'openrouter',

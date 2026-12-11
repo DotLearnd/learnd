@@ -337,7 +337,7 @@ pre.code.single { border: 1px solid var(--border); border-radius: 12px; margin: 
 .s-wall { background: var(--border-2); border-color: var(--border-2); }
 .s-path { background: var(--green); border-color: var(--green); color: #07140c; }
 .ptr { position: absolute; bottom: 0; width: 46px; display: flex; flex-direction: column; align-items: center; font-size: 0.72rem; font-weight: 700; transition: transform 0.35s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
-.ptr::before { content: '▲'; font-size: 0.62rem; line-height: 1; }
+.ptr::before { content: '▲'; content: '▲' / ''; font-size: 0.62rem; line-height: 1; }
 .ptr.tone-gold { color: var(--gold-ink); }
 .ptr.tone-blue { color: var(--blue); }
 .ptr.tone-green { color: var(--green); }

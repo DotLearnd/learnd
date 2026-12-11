@@ -84,7 +84,7 @@ Tests that are expected to fail today because of a known bug are marked **(bug)*
 | ID | Flow | Steps | Expected | Auto |
 |---|---|---|---|---|
 | PLAN-01 | Planner | Open `/planner/`, change date and hours | Today block with items; days left and load update | yes (plan) |
-| PLAN-02 | Tick in plan | Tick a problem in today's list | Points toast, saved | yes (plan) |
+| PLAN-02 | Tick in plan | Tick the first problem in the plan | Points toast, saved | yes (plan) |
 | PLAN-03 | Behind schedule | Plan started 10 days ago with nothing done | "You're a little behind."; "Reset my pace from today" clears it | yes (plan) |
 | PLAN-04 | Behind on dashboard | Same, open `/` | Dashboard shows the notice | yes (plan) |
 | PLAN-05 | No date | No interview date | "No date set", next 14 days shown | yes (plan) |

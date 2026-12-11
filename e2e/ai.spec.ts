@@ -239,8 +239,12 @@ test.describe('Resume builder', () => {
     });
     await go(page, '/resume/');
     await page.getByLabel('Full name').fill('Print Tester');
-    await page.getByRole('button', { name: 'Preview', exact: true }).click();
-    await expect(page.locator('.rb-layout')).toHaveClass(/view-preview/);
+    // Wide screens show the editor and the preview side by side, with no Edit/Preview switch.
+    const previewBtn = page.getByRole('button', { name: 'Preview', exact: true });
+    if (await previewBtn.isVisible()) {
+      await previewBtn.click();
+      await expect(page.locator('.rb-layout')).toHaveClass(/view-preview/);
+    }
     await expect(page.getByRole('article', { name: 'Resume preview' })).toBeVisible();
     await page.getByRole('button', { name: /Print \/ Save as PDF/ }).click();
     expect(await page.evaluate(() => (window as any).__printed), 'Print button did not open the print dialog').toBe(1);

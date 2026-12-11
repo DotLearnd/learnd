@@ -129,8 +129,9 @@ test.describe('Dashboard and planner', () => {
   test('PLAN-02 ticking a problem in the plan marks it done and gives points', async ({ page }) => {
     await seed(page, onboardedState());
     await go(page, '/planner/');
-    const box = page.locator('.day.today input[type=checkbox]').first();
-    await expect(box, "Today's plan has no problem to tick").toBeVisible();
+    // The first days of a beginner plan can be reading only, so take the first problem anywhere in the plan.
+    const box = page.locator('.day input[type=checkbox]').first();
+    await expect(box, 'The plan has no problem to tick').toBeVisible();
     await box.check();
     await expect(page.getByText(/\+\d+ points/).first(), 'No points toast after ticking a plan item').toBeVisible();
     const s = await readState(page);
