@@ -2,17 +2,28 @@
 // Everything here is stored in this browser only (no account).
 import type { Page } from '@playwright/test';
 import { test, expect, go, at, seed, onboardedState, readState, setRange, day, acceptDialogs } from './helpers';
-import { PLACEMENT } from '../lib/placement';
+import { PLACEMENT, QUIZ_LENGTH } from '../lib/placement';
 
-/** Answers the placement quiz: `correct` questions right (the first ones), the rest wrong. */
-async function takePlacement(page: Page, correct: number) {
-  for (let i = 0; i < PLACEMENT.length; i++) {
-    const q = PLACEMENT[i];
-    await expect(page.getByText(`Question ${i + 1} of ${PLACEMENT.length}`), `Placement quiz did not reach question ${i + 1}`).toBeVisible();
-    const pick = i < correct ? q.answer : (q.answer + 1) % q.options.length;
-    await page.locator('.quiz button.option').nth(pick).click();
-    await expect(page.locator('.quiz .explain')).toContainText(i < correct ? 'Correct.' : 'Not quite.');
-    await page.getByRole('button', { name: i + 1 >= PLACEMENT.length ? 'See my score' : 'Next question' }).click();
+/**
+ * Answers the adaptive placement quiz: the first `correct` questions right, the rest wrong.
+ * The questions come in an order that depends on the answers, so each one is looked up by the
+ * id the quiz puts on its box (data-qid). `keyboard` answers with the 1-4 keys and Enter.
+ */
+async function takePlacement(page: Page, correct: number, { keyboard = false } = {}) {
+  const quiz = page.locator('.quiz.placement');
+  for (let i = 0; i < QUIZ_LENGTH; i++) {
+    await expect(page.getByText(`Question ${i + 1} of ${QUIZ_LENGTH}`, { exact: true }), `Placement quiz did not reach question ${i + 1}`).toBeVisible();
+    const id = await quiz.getAttribute('data-qid');
+    const q = PLACEMENT.find(x => x.id === id);
+    expect(q, `Unknown placement question id ${id}`).toBeTruthy();
+    const pick = i < correct ? q!.answer : (q!.answer + 1) % q!.options.length;
+    if (keyboard) await page.keyboard.press(String(pick + 1));
+    else await quiz.locator('button.option').nth(pick).click();
+    await expect(quiz.locator('.pq-feedback')).toContainText(i < correct ? 'Correct.' : 'Not quite.');
+    await expect(quiz.locator('button.option.right'), 'The right option should be highlighted after answering').toHaveCount(1);
+    const last = i + 1 >= QUIZ_LENGTH;
+    if (keyboard) await page.keyboard.press('Enter');
+    else await page.getByRole('button', { name: last ? 'See my result' : 'Next question' }).click();
   }
 }
 
@@ -41,9 +52,11 @@ async function wizardToPlacement(page: Page, name = 'E2E Tester') {
 test.describe('Setup wizard', () => {
   test('ONB-01 full setup with a perfect placement score puts the learner at Advanced and shows the plan on the dashboard', async ({ page }) => {
     await wizardToPlacement(page);
-    await takePlacement(page, PLACEMENT.length);
-    await expect(page.getByRole('heading', { name: `You scored ${PLACEMENT.length} of ${PLACEMENT.length}` })).toBeVisible();
+    await takePlacement(page, QUIZ_LENGTH);
+    await expect(page.getByRole('heading', { name: `You got ${QUIZ_LENGTH} of ${QUIZ_LENGTH} right` })).toBeVisible();
+    await expect(page.getByText('Score 100 out of 100')).toBeVisible();
     await expect(page.getByText(/That puts you at\s*Advanced/), 'Perfect score should place the learner at Advanced').toBeVisible();
+    await expect(page.getByText('Going well'), 'A perfect run should list strengths').toBeVisible();
     await expect(page.getByText(/Your path starts at step 10/)).toBeVisible();
     await page.getByRole('button', { name: 'See my plan' }).click();
     await expect(page.getByRole('heading', { name: /Your plan is ready, E2E/ })).toBeVisible();
@@ -58,9 +71,9 @@ test.describe('Setup wizard', () => {
     await expect(page.locator('.card', { hasText: 'You are here' })).toContainText('Step 10 of');
     await expect(page.locator('.stat-pill[title="Points"]'), 'Placement quiz should give 20 points').toContainText('20');
     const s = await readState(page);
-    expect(s.profile).toMatchObject({ name: 'E2E Tester', roles: ['sde'], companies: ['amazon'], level: 'advanced', placementScore: PLACEMENT.length, dailyHours: 3, interviewDate: day(45), onboarded: true });
+    expect(s.profile).toMatchObject({ name: 'E2E Tester', roles: ['sde'], companies: ['amazon'], level: 'advanced', placementScore: 100, dailyHours: 3, interviewDate: day(45), onboarded: true });
     expect(s.profile.handle, 'A public handle should be made up during setup').toMatch(/^[a-z0-9-]{3,24}$/);
-    expect(s.done.placement).toMatchObject({ score: PLACEMENT.length, of: PLACEMENT.length });
+    expect(s.done.placement).toMatchObject({ score: 100, of: 100 });
   });
 
   test('ONB-02 a weak placement score starts at Beginner, a middling one at Intermediate', async ({ page }) => {
@@ -68,9 +81,12 @@ test.describe('Setup wizard', () => {
     await takePlacement(page, 2);
     await expect(page.getByText(/That puts you at\s*Beginner/)).toBeVisible();
     await expect(page.getByText(/Your path starts at step 1:/)).toBeVisible();
+    await expect(page.getByText('Worth a closer look'), 'A weak run should list topics to work on').toBeVisible();
     await page.getByRole('button', { name: 'Retake quiz' }).click();
-    await takePlacement(page, 7);
-    await expect(page.getByText(/That puts you at\s*Intermediate/), 'Score 7 of 12 should be Intermediate').toBeVisible();
+    // The retake is answered from the keyboard (1-4, then Enter).
+    await takePlacement(page, 7, { keyboard: true });
+    await expect(page.getByRole('heading', { name: `You got 7 of ${QUIZ_LENGTH} right` })).toBeVisible();
+    await expect(page.getByText(/That puts you at\s*Intermediate/), 'The first 7 right (one medium, then six hard) should be Intermediate').toBeVisible();
     await expect(page.getByText(/Your path starts at step 4/)).toBeVisible();
     // The learner can override the level.
     await page.getByRole('button', { name: 'Advanced', exact: true }).click();
@@ -86,6 +102,39 @@ test.describe('Setup wizard', () => {
     const s = await readState(page);
     expect(s.profile.level).toBe('beginner');
     expect(s.done.placement, 'Skipping must not record a placement score').toBeUndefined();
+  });
+
+  test('ONB-06 the placement quiz adapts to answers and explains each one', async ({ page }) => {
+    await wizardToPlacement(page);
+    const quiz = page.locator('.quiz.placement');
+    await expect(page.getByText(`Question 1 of ${QUIZ_LENGTH}`, { exact: true })).toBeVisible();
+    await expect(quiz.locator('.pq-tier'), 'The quiz should start on a medium question').toHaveText('Core');
+    // A wrong answer: feedback names the right option and highlights it, and the next question is easier.
+    const firstId = await quiz.getAttribute('data-qid');
+    const first = PLACEMENT.find(x => x.id === firstId)!;
+    const wrong = (first.answer + 1) % first.options.length;
+    await quiz.locator('button.option').nth(wrong).click();
+    await expect(quiz.locator('button.option').nth(wrong)).toHaveAttribute('aria-pressed', 'true');
+    await expect(quiz.locator('button.option').nth(first.answer)).toHaveClass(/\bright\b/);
+    await expect(quiz.locator('.pq-feedback')).toContainText('Not quite.');
+    await expect(quiz.locator('.pq-feedback')).toContainText(first.why);
+    await page.getByRole('button', { name: 'Next question' }).click();
+    await expect(page.getByText(`Question 2 of ${QUIZ_LENGTH}`, { exact: true })).toBeVisible();
+    await expect(quiz.locator('.pq-tier'), 'A wrong answer should lead to an easier question').toHaveText('Warm-up');
+    // "Not sure" counts as wrong and shows the answer.
+    await page.getByRole('button', { name: 'Not sure, show me' }).click();
+    await expect(quiz.locator('.pq-feedback')).toContainText('No problem.');
+    await expect(quiz.locator('button.option.right')).toHaveCount(1);
+    await page.getByRole('button', { name: 'Next question' }).click();
+    // A right answer leads to a harder question.
+    await expect(page.getByText(`Question 3 of ${QUIZ_LENGTH}`, { exact: true })).toBeVisible();
+    await expect(quiz.locator('.pq-tier')).toHaveText('Warm-up');
+    const thirdId = await quiz.getAttribute('data-qid');
+    const third = PLACEMENT.find(x => x.id === thirdId)!;
+    await quiz.locator('button.option').nth(third.answer).click();
+    await expect(quiz.locator('.pq-feedback')).toContainText('Correct.');
+    await page.getByRole('button', { name: 'Next question' }).click();
+    await expect(quiz.locator('.pq-tier'), 'A right answer should lead to a harder question').toHaveText('Core');
   });
 
   test('ONB-04 Back keeps what was entered', async ({ page }) => {

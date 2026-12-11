@@ -3,13 +3,20 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from './Store';
 import { ROLES, COMPANIES, COMPANY_GROUPS, MODULES, type Company } from '@/lib/catalog';
-import { PLACEMENT, levelFromScore } from '@/lib/placement';
+import { QUIZ_LENGTH, TOPIC_LABEL, TOPIC_NOTE, type PlacementResult } from '@/lib/placement';
 import { LEVEL_LABEL, START_STEP, STEPS, type Level } from '@/lib/dsa';
 import { buildPlan, formatMinutes } from '@/lib/planner';
 import { addDays, dayKey, makeHandle, type State } from '@/lib/progress';
-import { Quiz } from './Quiz';
+import { PlacementQuiz } from './PlacementQuiz';
 
 const STAGES = ['About you', 'Goal', 'Timeline', 'Placement', 'Your plan'];
+
+/** What each starting level means for the plan. */
+const LEVEL_MEANING: Record<Level, string> = {
+  beginner: 'Your plan starts with the foundations: running time, maths and recursion, then sorting, hashing and arrays. Nothing is skipped, so every later step has something solid to stand on.',
+  intermediate: 'You skip the warm-up. Your plan opens on medium array problems, binary search and strings, and steps 1 to 3 stay open if you want a refresher.',
+  advanced: 'You jump ahead to stacks, sliding windows, heaps, trees, graphs and dynamic programming, where most interview rounds are decided. Steps 1 to 9 stay open for review.',
+};
 
 function WizardInner() {
   const { state, setProfile, markDone, ready } = useStore();
@@ -24,6 +31,9 @@ function WizardInner() {
   const [hours, setHours] = useState(p.dailyHours || 2);
   const [score, setScore] = useState<number | null>(p.placementScore);
   const [level, setLevel] = useState<Level | null>(p.level);
+  /** The breakdown of a quiz taken just now (a saved score from an earlier run has none). */
+  const [result, setResult] = useState<PlacementResult | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   if (!ready) return <div className="page"><div className="skeleton" style={{ height: 300 }} /></div>;
 
@@ -42,7 +52,7 @@ function WizardInner() {
       planStart: { day: dayKey(), minutes: plan.totalMinutes },
       onboarded: true,
     });
-    if (score !== null && !state.done.placement) markDone('placement', { score, of: PLACEMENT.length }, 20);
+    if (score !== null && !state.done.placement) markDone('placement', { score, of: 100 }, 20);
     router.push('/');
   };
 
@@ -114,21 +124,48 @@ function WizardInner() {
         {stage === 3 && (
           <div className="wizard-pane" key="3">
             <h1>Quick placement quiz</h1>
-            <p className="muted">{PLACEMENT.length} questions, easy to hard. Your score decides where your path starts. Earlier steps stay open for review.</p>
+            <p className="muted">{QUIZ_LENGTH} questions that adapt as you go: get one right and the next is harder, miss one and it eases off. Expect code to read, a bug to spot, a picture to work out and a few real-world calls. Harder questions count for more, and &quot;Not sure&quot; is a fine answer.</p>
             {score === null ? (
               <>
-                <Quiz questions={PLACEMENT} title="Placement" doneLabel="Retake" onFinish={(s) => { setScore(s); setLevel(levelFromScore(s)); }} />
+                <PlacementQuiz key={attempt} onFinish={r => { setResult(r); setScore(r.percent); setLevel(r.level); }} />
                 <button className="btn ghost sm" onClick={() => { setScore(null); setLevel('beginner'); next(); }}>Skip and start from the beginning</button>
               </>
             ) : (
-              <div className="card">
-                <h2 style={{ marginBottom: 6 }}>You scored {score} of {PLACEMENT.length}</h2>
-                <p className="muted">That puts you at <strong className="gold">{LEVEL_LABEL[lvl]}</strong>. Your path starts at step {START_STEP[lvl]}: {STEPS.find(s => s.n === START_STEP[lvl])?.title}.</p>
+              <div className="card placement-result">
+                <div className="pr-head">
+                  {result && <div className="ring pr-ring" style={{ ['--pq-p' as string]: result.percent }} aria-hidden="true"><span>{result.percent}</span></div>}
+                  <div>
+                    <h2 style={{ marginBottom: 4 }}>{result ? `You got ${result.right} of ${result.asked} right` : 'Your saved placement'}</h2>
+                    {result && <p className="small muted">Score {result.percent} out of 100. Harder questions count for more.</p>}
+                  </div>
+                </div>
+                <p>That puts you at <strong className="gold">{LEVEL_LABEL[lvl]}</strong>. Your path starts at step {START_STEP[lvl]}: {STEPS.find(s => s.n === START_STEP[lvl])?.title}.</p>
+                <p className="muted small">{LEVEL_MEANING[lvl]}</p>
+                {result && (result.strengths.length > 0 || result.gaps.length > 0) && (
+                  <div className="grid two pr-topics">
+                    {result.strengths.length > 0 && (
+                      <div className="pr-col">
+                        <div className="group-title">Going well</div>
+                        <ul className="pr-list">
+                          {result.strengths.map((t, i) => <li key={t.topic} className="pr-item good" style={{ ['--i' as string]: i }}><strong>{TOPIC_LABEL[t.topic]}</strong> <span className="tiny faint">{t.right}/{t.total}</span><br /><span className="small muted">{TOPIC_NOTE[t.topic].strong}</span></li>)}
+                        </ul>
+                      </div>
+                    )}
+                    {result.gaps.length > 0 && (
+                      <div className="pr-col">
+                        <div className="group-title">Worth a closer look</div>
+                        <ul className="pr-list">
+                          {result.gaps.map((t, i) => <li key={t.topic} className="pr-item gap" style={{ ['--i' as string]: i + result.strengths.length }}><strong>{TOPIC_LABEL[t.topic]}</strong> <span className="tiny faint">{t.right}/{t.total}</span><br /><span className="small muted">{TOPIC_NOTE[t.topic].gap}</span></li>)}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
                 <div className="group-title">Want a different start?</div>
                 <div className="seg">
                   {(['beginner', 'intermediate', 'advanced'] as Level[]).map(l => <button key={l} aria-pressed={lvl === l} onClick={() => setLevel(l)}>{LEVEL_LABEL[l]}</button>)}
                 </div>
-                <div className="row" style={{ marginTop: 20 }}><button className="btn" onClick={() => { setScore(null); setLevel(null); }}>Retake quiz</button><button className="btn primary" onClick={next}>See my plan</button></div>
+                <div className="row" style={{ marginTop: 20 }}><button className="btn" onClick={() => { setScore(null); setLevel(null); setResult(null); setAttempt(a => a + 1); }}>Retake quiz</button><button className="btn primary" onClick={next}>See my plan</button></div>
               </div>
             )}
             {score === null && <div className="row" style={{ marginTop: 14 }}><button className="btn" onClick={back}>Back</button></div>}

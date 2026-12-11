@@ -386,6 +386,58 @@ pre.code.single { border: 1px solid var(--border); border-radius: 12px; margin: 
 .explain { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); margin: 10px 0 14px; animation: fade 0.25s ease; }
 .quiz pre.code { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 14px; }
 
+/* ---------- placement quiz (adaptive, one question at a time) ---------- */
+.placement { position: relative; overflow: hidden; }
+.pq-top { margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+.pq-meta { display: inline-flex; gap: 8px; align-items: center; }
+.pq-tier { gap: 7px; animation: pop 0.35s ease; }
+.pq-streak { animation: pop 0.35s ease; }
+.pq-pips { display: inline-flex; gap: 3px; }
+.pq-pips i { width: 6px; height: 10px; border-radius: 2px; background: var(--border-2); transition: background 0.3s; }
+.pq-pips i.on { background: var(--gold); }
+.pq-bar { margin-bottom: 18px; }
+.pq-card { animation: q-in 0.35s cubic-bezier(.2,.8,.2,1) both; }
+.pq-kind { display: inline-block; font-family: var(--mono, ui-monospace, monospace); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 6px; }
+.pq-kind::before { content: '> '; content: '> ' / ''; opacity: 0.6; }
+.placement .q { outline: none; }
+.placement .q:focus-visible { outline: 2px solid var(--gold-line); outline-offset: 4px; }
+.pq-code { font-size: 0.86rem; }
+.pq-mono { font-family: var(--mono, ui-monospace, monospace); font-size: 0.92em; }
+.pq-options { margin-top: 4px; }
+.pq-options .option:not(.right):not(.wrong) { animation: rise 0.3s ease both; animation-delay: calc(var(--i, 0) * 45ms); }
+.option.dim { opacity: 0.55; }
+.option[aria-pressed='true'] { border-width: 1.5px; }
+.pq-unsure { margin-top: 2px; }
+.pq-live:empty { display: none; }
+.pq-feedback { border-left: 3px solid var(--border-2); animation: slide-in 0.3s ease both; }
+.pq-feedback.is-right { border-left-color: var(--green); background: var(--green-soft); }
+.pq-feedback.is-right strong { color: var(--green); }
+.pq-feedback.is-wrong { border-left-color: var(--red); }
+.pq-feedback.is-wrong strong { color: var(--red); }
+.pq-next { margin-top: 4px; align-items: center; animation: fade 0.25s ease both; }
+.pq-help { margin: 14px 0 0; }
+.pq-visual { margin: 0 0 16px; overflow-x: auto; padding: 14px 14px 0; border: 1px dashed var(--border-2); border-radius: 12px; background: var(--bg-2); }
+.pq-visual .cells { padding-bottom: 12px; }
+.pq-pop { animation: pop 0.35s ease both; animation-delay: calc(var(--i, 0) * 60ms); }
+.pq-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-bottom: 14px; }
+.pq-stack .stack-box .cell { animation: pop 0.35s ease both; animation-delay: calc(var(--i, 0) * 60ms); }
+.pq-tree { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto 10px; overflow: visible; }
+.pq-tree line { stroke: var(--border-2); stroke-width: 2; animation: fade 0.4s ease both; }
+.pq-tree circle { fill: var(--surface); stroke: var(--gold-line); stroke-width: 2; }
+.pq-tree text { fill: var(--text); font-size: 13px; font-weight: 650; text-anchor: middle; dominant-baseline: central; }
+.pq-node { animation: fade 0.35s ease both; animation-delay: calc(var(--i, 0) * 70ms); }
+
+.placement-result { animation: rise 0.35s ease both; }
+.pr-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+@property --pq-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+.pr-ring { width: 76px; height: 76px; flex: none; background: conic-gradient(var(--gold) calc(var(--pq-p) * 1%), var(--surface-2) 0); animation: ring-fill 1s cubic-bezier(.2,.8,.2,1) both; }
+.pr-ring > span { width: 60px; height: 60px; font-size: 1.05rem; }
+.pr-topics { margin-top: 6px; }
+.pr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pr-item { padding: 10px 12px; border: 1px solid var(--border); border-left: 3px solid var(--border-2); border-radius: 10px; background: var(--bg-2); animation: rise 0.35s ease both; animation-delay: calc(150ms + var(--i, 0) * 80ms); }
+.pr-item.good { border-left-color: var(--green); }
+.pr-item.gap { border-left-color: var(--blue); }
+
 /* ---------- progress ---------- */
 .heatmap { display: flex; gap: 3px; overflow-x: auto; padding-bottom: 4px; }
 .heatmap .col { display: flex; flex-direction: column; gap: 3px; }
@@ -439,8 +491,12 @@ pre.code.single { border: 1px solid var(--border); border-radius: 12px; margin: 
 @keyframes slide-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @keyframes toast-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes q-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes ring-fill { from { --pq-p: 0; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  /* staggered entrances would still wait out their delays */
+  .placement *, .placement-result, .placement-result * { animation: none !important; }
 }
 
 /* ---------- responsive ---------- */

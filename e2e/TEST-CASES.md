@@ -33,11 +33,12 @@ Tests that are expected to fail today because of a known bug are marked **(bug)*
 
 | ID | Flow | Steps | Expected | Auto |
 |---|---|---|---|---|
-| ONB-01 | Full setup | `/start/`: name, role SDE, company Amazon, date in 45 days, 3 h/day, answer all placement questions right | "Advanced", 45 days left, dashboard greets by first name, "Step 10 of", +20 points, profile saved with a handle | yes (plan) |
-| ONB-02 | Placement levels | Score 3/12, then 7/12 | Beginner, then Intermediate | yes (plan) |
+| ONB-01 | Full setup | `/start/`: name, role SDE, company Amazon, date in 45 days, 3 h/day, answer all 12 adaptive placement questions right | "You got 12 of 12 right", "Score 100 out of 100", "Advanced" with strengths listed, 45 days left, dashboard greets by first name, "Step 10 of", +20 points, profile saved with a handle and placementScore 100 | yes (plan) |
+| ONB-02 | Placement levels | First 2 answers right and the rest wrong (mouse); retake with the first 7 right, answered with the 1-4 keys and Enter | Beginner with topics to work on, then "You got 7 of 12 right" and Intermediate; the level override still works | yes (plan) |
 | ONB-03 | Skip placement | Skip the quiz | Beginner, Step 1, no placement score saved | yes (plan) |
 | ONB-04 | Back button | Go forward, then Back | Name, company and date are kept | yes (plan) |
 | ONB-05 | Re-run setup **(bug)** | With a saved profile, open `/start/` directly | Fields show the saved profile | yes (plan); fails today: the wizard reads the profile before saved state loads |
+| ONB-06 | Adaptive placement | Answer the first (medium) question wrong, press "Not sure" on the next, answer the third right | Starts on "Core"; a wrong answer shows "Not quite.", the explanation and the right option highlighted, and the next question is "Warm-up"; "Not sure" shows the answer; a right answer leads back up to "Core" | yes (plan) |
 
 ## Accounts and sign-in
 
