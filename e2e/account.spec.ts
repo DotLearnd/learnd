@@ -163,9 +163,9 @@ test.describe('Accounts', () => {
     await uiSignIn(page, testUser('a'));
     await openSettings(page);
     const rem = page.locator('section', { has: page.getByRole('heading', { name: 'Reminders' }) });
-    await expect(rem.getByText('Phone notifications')).toBeVisible({ timeout: 15_000 });
-    await expect(rem.getByText('Email reminders')).toBeVisible();
-    await expect(rem.getByText('Weekly summary')).toBeVisible();
+    await expect(rem.getByText('Phone notifications', { exact: true })).toBeVisible({ timeout: 15_000 });
+    await expect(rem.getByText('Email reminders', { exact: true })).toBeVisible();
+    await expect(rem.getByText('Weekly summary', { exact: true })).toBeVisible();
     await expect(rem.getByLabel('Remind me at')).toBeVisible();
     const known = /On for this device|Get a notification on this phone|blocked for LearnD|cannot receive notifications|not set up on this copy|work on the live site/;
     await expect(rem.getByText(known), 'Phone notification status is stuck or unknown').toBeVisible({ timeout: 15_000 });
