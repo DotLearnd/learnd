@@ -111,7 +111,7 @@ test.describe('Learn roadmap and modules', () => {
     await seed(page, onboardedState());
     await go(page, '/learn/ai-agents/');
     await expect(page.getByRole('heading', { level: 1, name: 'AI agents and LLM engineering' })).toBeVisible();
-    await expect(page.getByText(/^Course · \d+ chapters · \d+ lessons · \d+ exercises · final test$/), 'Course summary line missing').toBeVisible();
+    await expect(page.getByText(/^Course · \d+ chapters · \d+ lessons · \d+ exercises · final test · about \d+ h$/), 'Course summary line missing').toBeVisible();
     await expect(page.locator('.chapter-no', { hasText: 'Chapter 1' })).toBeVisible();
     await expect(page.locator('.lesson-no', { hasText: 'Lesson 1' })).toBeVisible();
     const practice = page.locator('#practice');
