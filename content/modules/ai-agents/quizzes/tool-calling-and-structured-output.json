@@ -1,0 +1,44 @@
+[
+  {
+    "q": "When a model 'calls a function', who actually runs the function?",
+    "options": ["The model provider's servers run it automatically", "The model executes the code inside its own context", "Your application code, after reading the model's structured request", "The user's browser"],
+    "answer": 2,
+    "why": "The model only returns a request with a tool name and arguments. Your code decides whether to run it, runs it, and sends the result back."
+  },
+  {
+    "q": "A support agent should only show a signed-in customer their own orders. Where must that rule be enforced?",
+    "options": ["Inside the tool, using the signed-in user's identity from your session", "In the system prompt", "In the tool description", "By setting temperature to 0"],
+    "answer": 0,
+    "why": "Prompts can be ignored or overridden. Authorisation belongs in code, using identity the model cannot change."
+  },
+  {
+    "q": "The model calls two tools in one turn. How does your code tell it which result belongs to which call?",
+    "options": ["By sending results in alphabetical order", "By repeating the arguments in the result", "It can't; only one tool call per turn is allowed", "By attaching each result to the matching tool call id"],
+    "answer": 3,
+    "why": "Each tool request has an id, and each result references it, so parallel calls can be matched up."
+  },
+  {
+    "q": "A tool lookup fails because the order id doesn't exist. What should the tool return to the model?",
+    "options": ["Nothing; end the conversation", "A clear error message saying no order matched and to ask the user to check the id", "A made-up order so the model can continue", "The raw stack trace only"],
+    "answer": 1,
+    "why": "Helpful error text lets the model recover, for example by asking the user, instead of looping or guessing."
+  },
+  {
+    "q": "Which approach gives the most reliable structured JSON output?",
+    "options": ["Asking politely in the prompt", "Raising max_tokens", "Structured-output mode or a forced tool call, plus schema validation in code with one retry", "Using a higher temperature for variety"],
+    "answer": 2,
+    "why": "Constrained generation makes valid shapes likely, and validation in code catches what slips through."
+  },
+  {
+    "q": "Your agent has search, search_docs, search_kb and find_article tools and often picks the wrong one. What is the best fix?",
+    "options": ["Merge overlapping tools or describe clearly when to use each", "Add more tools", "Remove all descriptions", "Increase the step limit"],
+    "answer": 0,
+    "why": "The model chooses tools from their names and descriptions. Overlap causes confusion; fewer, clearer tools work better."
+  },
+  {
+    "q": "A user asks the model what 17.5% of 4,380 is. What is the most reliable design?",
+    "options": ["Trust the model's mental arithmetic", "Ask the model to double check itself", "Use a longer prompt", "Give it a calculator or code tool for exact computation"],
+    "answer": 3,
+    "why": "Models predict text and can slip on exact arithmetic. Tools are the right choice for exact computation, fresh data and actions."
+  }
+]

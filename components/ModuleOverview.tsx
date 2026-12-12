@@ -1,7 +1,8 @@
 'use client';
-// The overview page of one subject module: sections in reading order with each
-// article's level, time, quiz and read/quiz ticks, progress bars, a "Start here" link
-// suited to the reader's level, offline saving and the roles that use the module.
+// A subject module shown as a course: chapters (its sections) with numbered lessons and
+// their read/quiz ticks, the course's Python practice, its final test and completion
+// badge, a "Start here" link suited to the reader's level, offline saving and the roles
+// that use it.
 import Link from 'next/link';
 import { ExtraContent } from './ExtraContent';
 import { useState } from 'react';
@@ -11,7 +12,9 @@ import { moduleInfo, rolesUsing } from '@/lib/catalog';
 import { LEVEL_LABEL } from '@/lib/dsa';
 import type { DoneEntry } from '@/lib/progress';
 import { saveAllOffline } from './ServiceWorker';
-import { IBook, ICheck } from './icons';
+import { IBook, ICheck, ICode } from './icons';
+import { courseExercises, courseStatus, passMark } from '@/lib/course';
+import { pyKey } from '@/lib/py-exercises';
 
 function slugish(s: string) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -34,6 +37,8 @@ export function ModuleOverview({ id }: { id: string }) {
   const roles = rolesUsing(id);
   const minutes = all.reduce((a, b) => a + b.minutes, 0);
   const finished = total.total > 0 && total.read === total.total;
+  const course = courseStatus(done, id);
+  const exercises = courseExercises(id);
 
   const download = async () => {
     setOffline('Saving…');
@@ -52,7 +57,7 @@ export function ModuleOverview({ id }: { id: string }) {
       </nav>
       <div className="mod-head">
         <div>
-          <div className="small gold" style={{ fontWeight: 650 }}>Module · Live</div>
+          <div className="small gold" style={{ fontWeight: 650 }}>Course · {content.sections.length} chapters · {all.length} lessons{exercises.length ? ` · ${exercises.length} exercises` : ''}{course.testLength ? ' · final test' : ''} · about {Math.max(1, Math.round(minutes / 60))} h</div>
           <h1 style={{ marginBottom: 6 }}>{info.name}</h1>
           {info.blurb && <p className="muted" style={{ margin: 0, maxWidth: '62ch' }}>{info.blurb}</p>}
         </div>
@@ -60,7 +65,22 @@ export function ModuleOverview({ id }: { id: string }) {
       </div>
       {offline && <p className="small muted" role="status">{offline}</p>}
 
+      {ready && course.complete && (
+        <div className="card course-done" role="status" style={{ marginBottom: 16 }}>
+          <span className="course-badge" aria-hidden="true">✓</span>
+          <span style={{ flex: 1, minWidth: 0 }}>
+            <strong style={{ display: 'block' }}>Course complete</strong>
+            <span className="small muted">Every lesson read and the final test passed with {course.best} of {course.testLength}. Your {info.short} course badge is on your Progress page.</span>
+          </span>
+        </div>
+      )}
+
       <div className="grid four" style={{ marginBottom: 18 }}>
+        <div className="card kpi">
+          <span className="label">Course progress</span>
+          <span className="big-number">{course.percent}%</span>
+          <div className="bar" role="progressbar" aria-valuenow={course.percent} aria-valuemin={0} aria-valuemax={100} aria-label="Course progress"><span style={{ width: `${course.percent}%` }} /></div>
+        </div>
         <div className="card kpi">
           <span className="label">Articles read</span>
           <span className="big-number">{total.read}<span className="faint" style={{ fontSize: '1rem' }}> / {total.total}</span></span>
@@ -71,8 +91,7 @@ export function ModuleOverview({ id }: { id: string }) {
           <span className="big-number">{total.quizzes}<span className="faint" style={{ fontSize: '1rem' }}> / {total.quizTotal}</span></span>
           <div className="bar"><span style={{ width: `${pct(total.quizzes, total.quizTotal)}%` }} /></div>
         </div>
-        <div className="card kpi"><span className="label">Sections</span><span className="big-number">{content.sections.length}</span><span className="small muted">in reading order</span></div>
-        <div className="card kpi"><span className="label">Reading time</span><span className="big-number">{Math.max(1, Math.round(minutes / 60))} h</span><span className="small muted">about {minutes} min</span></div>
+        <div className="card kpi"><span className="label">Final test</span><span className="big-number">{course.best === null ? <span className="muted" style={{ fontSize: '1.1rem' }}>Not taken</span> : `${course.best}/${course.testLength}`}</span><span className="small muted">{course.passed ? 'Passed' : course.testLength ? `Pass mark ${passMark(course.testLength)} of ${course.testLength}` : 'No test yet'}</span></div>
       </div>
 
       {start && (
@@ -88,22 +107,24 @@ export function ModuleOverview({ id }: { id: string }) {
 
       {content.sections.map((s, k) => {
         const sp = moduleProgress(done, id, s.articles);
+        const first = content.sections.slice(0, k).reduce((n, x) => n + x.articles.length, 0);
         return (
           <section key={s.title + k} className="mod-section" id={`section-${slugish(s.title)}`} style={{ scrollMarginTop: 80 }}>
             <div className="mod-section-head">
-              <h2>{s.title}</h2>
+              <h2><span className="chapter-no">Chapter {k + 1}</span> {s.title}</h2>
               <span className="small muted">{sp.read}/{sp.total} read</span>
               <div className="bar" role="progressbar" aria-valuenow={pct(sp.read, sp.total)} aria-valuemin={0} aria-valuemax={100} aria-label={`${s.title} progress`}><span style={{ width: `${pct(sp.read, sp.total)}%` }} /></div>
             </div>
             {s.blurb && <p className="small muted" style={{ marginTop: 0 }}>{s.blurb}</p>}
             <div className="stack" style={{ gap: 8 }}>
-              {s.articles.map(a => {
+              {s.articles.map((a, j) => {
                 const read = !!done[moduleKey.article(id, a.slug)];
                 const q = done[moduleKey.quiz(id, a.slug)];
                 return (
                   <Link key={a.slug} href={`/learn/${id}/${a.slug}/`} className={`article-card mod-article ${read ? 'read' : ''}`}>
                     <span className="ic">{read ? <ICheck width={18} /> : <IBook width={18} />}</span>
                     <span style={{ flex: 1, minWidth: 0 }}>
+                      <span className="tiny faint lesson-no">Lesson {first + j + 1}</span>
                       <strong style={{ display: 'block' }}>{a.title}</strong>
                       {a.summary && <span className="small muted" style={{ display: 'block' }}>{a.summary}</span>}
                       <span className="meta">
@@ -125,11 +146,53 @@ export function ModuleOverview({ id }: { id: string }) {
         );
       })}
 
+      {exercises.length > 0 && (
+        <section className="mod-section" id="practice" style={{ scrollMarginTop: 80 }}>
+          <div className="mod-section-head">
+            <h2><span className="chapter-no">Practice</span> Python exercises</h2>
+            <span className="small muted">{course.solved}/{course.exercises} solved</span>
+            <div className="bar" role="progressbar" aria-valuenow={pct(course.solved, course.exercises)} aria-valuemin={0} aria-valuemax={100} aria-label="Practice progress"><span style={{ width: `${pct(course.solved, course.exercises)}%` }} /></div>
+          </div>
+          <p className="small muted" style={{ marginTop: 0 }}>Write and run the code in your browser. Check answer runs the tests.</p>
+          <div className="stack" style={{ gap: 8 }}>
+            {exercises.map(e => {
+              const ok = !!done[pyKey(e.id)];
+              return (
+                <Link key={e.id} href={`/code/${e.id}/`} className={`article-card mod-article ${ok ? 'read' : ''}`}>
+                  <span className="ic">{ok ? <ICheck width={18} /> : <ICode width={18} />}</span>
+                  <span style={{ flex: 1, minWidth: 0 }}>
+                    <strong style={{ display: 'block' }}>{e.title}</strong>
+                    <span className="meta"><span className={`badge ${e.difficulty === 'Easy' ? 'green' : 'gold'}`}>{e.difficulty}</span><span className="badge">{e.topic}</span></span>
+                  </span>
+                  <span className="ticks"><span className={`tick ${ok ? 'on' : ''}`}>{ok ? '✓ solved' : '· to do'}</span></span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {course.testLength > 0 && (
+        <section className="mod-section" id="final-test" style={{ scrollMarginTop: 80 }}>
+          <div className="card start-here final-card">
+            <div style={{ flex: 1, minWidth: 220 }}>
+              <div className="label">Final test</div>
+              <strong style={{ display: 'block', fontSize: '1.05rem' }}>{course.testLength} questions from every lesson</strong>
+              <span className="small muted">
+                Pass with {passMark(course.testLength)} or more and read every lesson to complete the course and earn its badge.
+                {course.best !== null ? ` Your best: ${course.best}/${course.testLength}${course.passed ? ', passed' : ''}.` : ''}
+              </span>
+            </div>
+            <Link className={`btn ${finished && !course.passed ? 'primary' : ''}`} href={`/learn/${id}/final-test/`}>{course.best === null ? 'Take the final test' : course.passed ? 'Take it again' : 'Try again'} →</Link>
+          </div>
+        </section>
+      )}
+
       <ExtraContent moduleId={id} />
 
       {roles.length > 0 && (
         <section className="section card">
-          <h3>Roles that use this module</h3>
+          <h3>Roles that use this course</h3>
           <div className="role-chips">
             {roles.map(r => <Link key={r.id} href={`/learn/?role=${r.id}`} className="link-chip">{r.name}</Link>)}
           </div>

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Fragment } from 'react';
 import { PY_EXERCISES, pyExercise, pyPoints } from '@/lib/py-exercises';
 import { articleBySlug } from '@/lib/dsa';
+import { moduleArticle } from '@/lib/modules';
 import { Workbench } from '@/components/py/Workbench';
 
 export const dynamicParams = false;
@@ -38,7 +39,8 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
   const i = PY_EXERCISES.indexOf(e);
   const prev = PY_EXERCISES[i - 1];
   const next = PY_EXERCISES[i + 1];
-  const article = articleBySlug(e.article);
+  const article = e.module ? null : articleBySlug(e.article);
+  const lesson = e.module ? moduleArticle(e.module, e.article) : undefined;
   return (
     <div className="page wide">
       <nav className="crumbs small"><Link href="/code/">Python</Link> <span className="faint">/</span> <span className="muted">{e.title}</span></nav>
@@ -48,6 +50,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
         <span className="badge">{e.topic}</span>
         <span className="muted">{pyPoints(e)} points</span>
         {article && <Link href={`/learn/dsa/${article.slug}/`} className="small">Learn the idea: {article.title}</Link>}
+        {lesson && <Link href={`/learn/${e.module}/${lesson.slug}/`} className="small">Learn the idea: {lesson.title}</Link>}
       </div>
       <div className="prose py-prompt">
         <Prompt text={e.prompt} />

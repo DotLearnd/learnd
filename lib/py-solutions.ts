@@ -135,4 +135,134 @@ def squeeze(s):
         i = j
     return "".join(parts)
 `,
+  'trim-history': `
+def trim_history(tokens, budget):
+    keep = [0]
+    total = tokens[0]
+    for i in range(len(tokens) - 1, 0, -1):
+        if total + tokens[i] > budget:
+            break
+        total += tokens[i]
+        keep.append(i)
+    return sorted(keep)
+`,
+  'check-tool-args': `
+def check_args(schema, required, args):
+    kinds = {"string": str, "integer": int, "boolean": bool}
+    problems = []
+    for name in required:
+        if name not in args:
+            problems.append("missing: " + name)
+    for name, value in args.items():
+        if name not in schema:
+            problems.append("unknown: " + name)
+            continue
+        want = schema[name]
+        ok = isinstance(value, kinds[want])
+        if want == "integer" and isinstance(value, bool):
+            ok = False
+        if not ok:
+            problems.append("wrong type: " + name)
+    return sorted(problems)
+`,
+  'company-key': `
+FREE_MAIL = {"gmail.com", "yahoo.com", "outlook.com", "hotmail.com"}
+
+
+def company_key(email):
+    text = email.strip().lower()
+    if "@" not in text:
+        return None
+    domain = text.split("@", 1)[1]
+    if domain.startswith("www."):
+        domain = domain[4:]
+    if not domain or domain in FREE_MAIL:
+        return None
+    return domain
+`,
+  'waterfall-enrich': `
+def waterfall(providers, fields):
+    found = {}
+    for field in fields:
+        for answer in providers:
+            value = answer.get(field)
+            if value is not None and value != "":
+                found[field] = value
+                break
+    return found
+`,
+  'mixed-dates': `
+from datetime import datetime
+
+
+def to_iso(texts):
+    out = []
+    for text in texts:
+        day = None
+        for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d %b %Y"):
+            try:
+                day = datetime.strptime(text.strip(), fmt).date().isoformat()
+                break
+            except ValueError:
+                pass
+        out.append(day)
+    return out
+`,
+  'conversion-lift': `
+def lift(a_users, a_conv, b_users, b_conv):
+    if a_users == 0 or b_users == 0:
+        return None
+    rate_a = a_conv / a_users
+    rate_b = b_conv / b_users
+    if rate_a == 0:
+        return None
+    return round((rate_b - rate_a) / rate_a * 100, 1)
+`,
+  'precision-recall': `
+def precision_recall(actual, predicted):
+    tp = sum(1 for a, p in zip(actual, predicted) if a == 1 and p == 1)
+    pred_pos = sum(predicted)
+    real_pos = sum(actual)
+    precision = tp / pred_pos if pred_pos else 0.0
+    recall = tp / real_pos if real_pos else 0.0
+    return [round(precision, 3), round(recall, 3)]
+`,
+  'latest-records': `
+def latest(records):
+    best = {}
+    for r in records:
+        old = best.get(r["id"])
+        if old is None or r["updated"] >= old["updated"]:
+            best[r["id"]] = r
+    return [best[k] for k in sorted(best)]
+`,
+  'sliding-rate-limit': `
+from collections import deque
+
+
+def allowed(times, limit, window):
+    recent = deque()
+    out = []
+    for t in times:
+        while recent and recent[0] <= t - window:
+            recent.popleft()
+        if len(recent) < limit:
+            recent.append(t)
+            out.append(True)
+        else:
+            out.append(False)
+    return out
+`,
+  'server-error-rate': `
+def error_rate(lines):
+    total = errors = 0
+    for line in lines:
+        parts = line.split()
+        if len(parts) != 4 or not parts[2].isdigit():
+            continue
+        total += 1
+        if 500 <= int(parts[2]) <= 599:
+            errors += 1
+    return round(errors / total * 100, 1) if total else 0.0
+`,
 };

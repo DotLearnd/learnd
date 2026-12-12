@@ -1,0 +1,38 @@
+[
+  {
+    "q": "A customer says, 'We need a dashboard of all shipments.' What is the best next step?",
+    "options": ["Start building the dashboard right away", "Ask what decision the dashboard would support and what happens today", "Tell them dashboards are outdated", "Send a price quote"],
+    "answer": 1,
+    "why": "Requests are often solutions. Asking why reveals the real need, which may be simpler, like a daily at-risk list."
+  },
+  {
+    "q": "Why ask about 'the last time it happened' instead of how the process works in general?",
+    "options": ["A real recent example reveals actual steps, systems and people, not the official version", "It is shorter", "It avoids talking to users", "Customers prefer general questions"],
+    "answer": 0,
+    "why": "Concrete stories expose what really happens, which often differs from documented processes."
+  },
+  {
+    "q": "Which is the best pilot success criterion?",
+    "options": ["The customer likes it", "We ship on time", "The code has tests", "Late shipments contacted before the due date rise from 10% to 60% in the pilot region"],
+    "answer": 3,
+    "why": "Good criteria are measurable, tied to the outcome and compared with a baseline."
+  },
+  {
+    "q": "What should you raise with IT in the very first meeting?",
+    "options": ["Their favourite programming language", "Office seating", "How to get data access and what approvals it needs", "The final UI colours"],
+    "answer": 2,
+    "why": "Access approvals can take weeks and often decide the real timeline."
+  },
+  {
+    "q": "Halfway through a pilot, the sponsor asks to add a second region. How do you respond?",
+    "options": ["Make the trade-off visible, such as the delay it causes, and let the sponsor decide, then update the plan", "Refuse all changes", "Quietly add it and work weekends", "Drop the first region"],
+    "answer": 0,
+    "why": "Showing the cost of a change and getting a recorded decision keeps scope honest without blocking the customer."
+  },
+  {
+    "q": "What makes a good first version?",
+    "options": ["Every feature the customer mentioned", "A full rebuild of their main system", "A polished interface before any data work", "The smallest slice that delivers value end to end for real users"],
+    "answer": 3,
+    "why": "A small end-to-end slice proves value quickly and generates feedback."
+  }
+]

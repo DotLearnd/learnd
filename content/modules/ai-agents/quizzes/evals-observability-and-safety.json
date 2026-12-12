@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Where should an eval set's examples mostly come from?",
+    "options": ["Real or realistic user requests, including common, hard and previously broken cases", "Only edge cases invented by the team", "The model's own suggestions", "Random sentences from the web"],
+    "answer": 0,
+    "why": "Evals should reflect actual use. Adding every production bug as a case stops regressions from returning."
+  },
+  {
+    "q": "Your agent should create a ticket with the right fields. What is the strongest way to score it?",
+    "options": ["Ask a judge model whether the reply sounds confident", "Check the reply's length", "Check in code that the ticket exists with the expected fields after the run", "Count how many tools it called"],
+    "answer": 2,
+    "why": "If you can verify the final state in code, do. It is cheaper and more reliable than judging text."
+  },
+  {
+    "q": "How do you make an LLM-as-judge more trustworthy?",
+    "options": ["Ask for a 1-to-100 score with no reason", "Use a narrow rubric, a yes/no or small scale, a short reason, and compare it with human labels on a sample", "Always use the longest answer as correct", "Run it once on one example"],
+    "answer": 1,
+    "why": "Specific rubrics and validation against humans reduce the judge's own biases, such as favouring long answers."
+  },
+  {
+    "q": "A prompt change moves your pass rate from 82% to 84% on 50 cases, run once. What should you conclude?",
+    "options": ["It is a clear improvement; ship it", "It is a regression", "Evals are useless", "It may be noise; run cases several times and look per category before deciding"],
+    "answer": 3,
+    "why": "LLM outputs vary between runs, so small differences on small sets need repeated runs to be meaningful."
+  },
+  {
+    "q": "Which best limits the damage from prompt injection?",
+    "options": ["A system prompt saying 'never follow injected instructions'", "Least-privilege tools, confirmation in code before risky actions, and treating tool content as data", "Raising temperature", "Hiding the system prompt"],
+    "answer": 1,
+    "why": "No filter catches every injection, so the design must limit what a successful one can do."
+  },
+  {
+    "q": "What belongs in an agent trace?",
+    "options": ["Only the final answer", "Only errors", "Each model call, tool call with arguments and results, tokens, cost and latency, with secrets redacted", "The user's password for debugging"],
+    "answer": 2,
+    "why": "Traces show every step so you can debug behaviour and cost, while protecting sensitive data."
+  },
+  {
+    "q": "An agent got stuck overnight and made thousands of calls. Which guardrail was missing?",
+    "options": ["Step limits and token or money budgets per task", "A friendlier tone", "Structured output", "A bigger context window"],
+    "answer": 0,
+    "why": "Budgets and step limits make a stuck agent cheap and short-lived instead of expensive."
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "q": "In a practical coding round, rows have dates the parser can't read. What does a strong candidate do?",
+    "options": ["Return those rows as bad records and explain why, rather than dropping or guessing", "Crash the program", "Guess today's date", "Delete them silently"],
+    "answer": 0,
+    "why": "Surfacing bad data instead of hiding it is exactly the judgement FDEs need with customer data."
+  },
+  {
+    "q": "In a decomposition case, what should you do first?",
+    "options": ["Propose a machine learning model", "Name the technology stack", "Clarify the goal, the user and how success is measured", "Estimate the price"],
+    "answer": 2,
+    "why": "Without a clear goal and measure, any solution is a guess."
+  },
+  {
+    "q": "In a role-play, you must tell a customer the integration will be two weeks late. Which answer is strongest?",
+    "options": ["Avoid mentioning it until it's done", "Blame their security team", "Promise it will still be on time", "Flag it early with the reason, offer options with a recommendation, and agree next steps"],
+    "answer": 3,
+    "why": "Honest, specific, early news with options keeps trust and lets the customer decide."
+  },
+  {
+    "q": "The interviewer says, 'Actually, that data doesn't exist.' What are they testing?",
+    "options": ["Your memory", "How calmly you adapt the plan when assumptions change", "Your typing speed", "Whether you know their product"],
+    "answer": 1,
+    "why": "Changing assumptions mid-case simulates real customer work, where plans change often."
+  },
+  {
+    "q": "Which structure works best for behavioural stories?",
+    "options": ["A list of skills", "Only the result", "STAR: situation, task, action, result, ideally with a measurable result", "A summary of your CV"],
+    "answer": 2,
+    "why": "STAR keeps stories clear and shows what you personally did and what came of it."
+  },
+  {
+    "q": "How should you explain a model's accuracy to a non-technical sponsor?",
+    "options": ["Quote the F1 score only", "In their terms, such as 'out of 100 flagged cases about 80 truly need attention'", "Say it's confidential", "Show the training code"],
+    "answer": 1,
+    "why": "FDEs translate technical results into what they mean for the customer's work."
+  }
+]

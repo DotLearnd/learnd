@@ -12,6 +12,7 @@ import { buildProgram, cleanTraceback, parseResult, summarizeTests, pyStr, HINTS
 import { PY_EXERCISES, pyKey, pyPoints, pointsForPyKey } from '../lib/py-exercises';
 import { PY_SOLUTIONS } from '../lib/py-solutions';
 import { ARTICLES, POINTS } from '../lib/dsa';
+import { moduleArticle } from '../lib/modules';
 import { emptyState, markDone, points, counts } from '../lib/progress';
 
 // ---------- friendly errors ----------
@@ -145,12 +146,13 @@ test('summarizeTests counts visible and hidden tests', () => {
 test('every exercise is well formed', () => {
   const ids = new Set<string>();
   const slugs = new Set(ARTICLES.map(a => a.slug));
-  assert.ok(PY_EXERCISES.length >= 8 && PY_EXERCISES.length <= 12, 'between 8 and 12 exercises');
+  assert.ok(PY_EXERCISES.length >= 8 && PY_EXERCISES.length <= 40, 'between 8 and 40 exercises');
   for (const e of PY_EXERCISES) {
     assert.match(e.id, /^[a-z0-9-]+$/, e.id);
     assert.ok(!ids.has(e.id), `duplicate id ${e.id}`);
     ids.add(e.id);
-    assert.ok(slugs.has(e.article), `${e.id}: unknown article ${e.article}`);
+    if (e.module) assert.ok(moduleArticle(e.module, e.article), `${e.id}: unknown article ${e.module}/${e.article}`);
+    else assert.ok(slugs.has(e.article), `${e.id}: unknown article ${e.article}`);
     assert.match(e.fn, /^[a-z_][a-z0-9_]*$/);
     assert.ok(new RegExp(`^def ${e.fn}\\(`, 'm').test(e.starter), `${e.id}: starter defines ${e.fn}`);
     assert.ok(e.tests.length >= 3 && e.tests.length <= 6, `${e.id}: 3 to 6 visible tests`);

@@ -76,6 +76,7 @@ function checkModule(id: string) {
   for (const slug of listed) {
     const where = `${id}/${slug}`;
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) bad(where, 'slug must be lower-case words joined by dashes');
+    if (slug === 'final-test') bad(where, 'final-test is the course final test page; pick another slug');
     const af = path.join(dir, 'articles', slug + '.md');
     if (!fs.existsSync(af)) { bad(where, 'article file missing'); continue; }
     const { data, body, ok } = frontmatter(fs.readFileSync(af, 'utf8'));

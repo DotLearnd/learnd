@@ -27,7 +27,7 @@ test.describe('Learn roadmap and modules', () => {
     await page.getByRole('button', { name: 'All subjects' }).click();
     const dbms = page.getByRole('link', { name: /Databases and SQL/ }).first();
     await expect(dbms, 'Databases and SQL card missing from Learn').toBeVisible();
-    await page.getByRole('button', { name: 'Software engineer (SDE)' }).click();
+    await page.getByRole('button', { name: 'Software engineer', exact: true }).click();
     await expect(page.getByRole('heading', { name: /Roadmap: Software engineer/ }), 'Picking a role did not show its roadmap').toBeVisible();
     await expect(page.getByRole('heading', { name: 'Subjects for this role' })).toBeVisible();
     await page.getByRole('link', { name: /Databases and SQL/ }).first().click();
@@ -105,6 +105,53 @@ test.describe('Learn roadmap and modules', () => {
     if (score >= Math.ceil(of * 0.6)) expect(s.done['a:dbms/sql-basics'], 'Passing the quiz should also mark the article as read').toBeTruthy();
     await page.reload();
     await expect(page.locator('#quiz').getByText(`Best score: ${score}/${of}`), 'Best score lost after reload').toBeVisible();
+  });
+
+  test('LRN-07 a subject is a course: chapters, numbered lessons, practice, and a final test that keeps the best score', async ({ page }) => {
+    await seed(page, onboardedState());
+    await go(page, '/learn/ai-agents/');
+    await expect(page.getByRole('heading', { level: 1, name: 'AI agents and LLM engineering' })).toBeVisible();
+    await expect(page.getByText(/^Course · \d+ chapters · \d+ lessons · \d+ exercises · final test$/), 'Course summary line missing').toBeVisible();
+    await expect(page.locator('.chapter-no', { hasText: 'Chapter 1' })).toBeVisible();
+    await expect(page.locator('.lesson-no', { hasText: 'Lesson 1' })).toBeVisible();
+    const practice = page.locator('#practice');
+    await expect(practice.getByRole('link', { name: /Fit a chat into the context budget/ }), 'Course practice exercise missing').toBeVisible();
+    await page.locator('#final-test').getByRole('link', { name: /Take the final test/ }).click();
+    await expect(page).toHaveURL(at('/learn/ai-agents/final-test/'));
+    await expect(page.getByRole('heading', { level: 1, name: /Final test: AI agents/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Start the final test' }).click();
+    const { score, of } = await answerQuiz(page, page.locator('.quiz'));
+    expect(of, 'The final test should ask 15 questions').toBe(15);
+    await expect(page.locator('.final-result')).toBeVisible();
+    const s = await readState(page);
+    expect(s.done['q:ai-agents/final-test'], 'Final test score not saved').toMatchObject({ score, of });
+    await page.reload();
+    await expect(page.getByText(`Best ${score}/${of}`, { exact: false }), 'Best final test score lost after reload').toBeVisible();
+  });
+
+  test('LRN-08 reading every lesson and passing the final test completes the course and earns its badge', async ({ page }) => {
+    const lessons = ['llm-calls-for-engineers', 'tool-calling-and-structured-output', 'agent-patterns', 'mcp-and-integrations', 'evals-observability-and-safety'];
+    const at0 = new Date().toISOString();
+    const done: Record<string, { at: string; score?: number; of?: number }> = { 'q:ai-agents/final-test': { at: at0, score: 15, of: 15 } };
+    for (const l of lessons) done[`a:ai-agents/${l}`] = { at: at0 };
+    await seed(page, onboardedState({ roles: ['ai-engineer'] }, done, { [at0.slice(0, 10)]: 6 }));
+    await go(page, '/learn/ai-agents/');
+    await expect(page.locator('.course-done'), 'Course complete banner missing').toContainText('Course complete');
+    await go(page, '/progress/');
+    const badge = page.locator('.badge-card', { hasText: 'AI agents course' });
+    await expect(badge, 'Course badge missing on the Progress page').toBeVisible();
+    await expect(badge).toHaveClass(/earned/);
+    await expect(page.locator('.badge-card', { hasText: 'Course graduate' })).toHaveClass(/earned/);
+  });
+
+  test('LRN-09 roles saved before the merge move to the new roles', async ({ page }) => {
+    await seed(page, onboardedState({ roles: ['backend', 'data-scientist', 'tpm'], extraModules: [] }));
+    await go(page, '/learn/');
+    await expect(page.getByRole('heading', { level: 1, name: 'Learn' })).toBeVisible();
+    await expect.poll(async () => (await readState(page)).profile.roles, { message: 'Old roles were not moved' }).toEqual(['sde', 'ml-engineer']);
+    const s = await readState(page);
+    for (const m of ['backend', 'product', 'hld', 'analytics']) expect(s.profile.extraModules, `${m} should stay in the plan as a subject`).toContain(m);
+    await expect(page.getByRole('button', { name: 'Software engineer', exact: true })).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('LRN-06 discussion under an article asks visitors to sign in', async ({ page }) => {

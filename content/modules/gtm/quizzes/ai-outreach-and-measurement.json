@@ -1,0 +1,44 @@
+[
+  {
+    "q": "What makes outreach work best?",
+    "options": ["The right account, the right person and a real signal of need now", "Sending as many emails as possible", "Long emails with many links", "Using the newest AI model"],
+    "answer": 0,
+    "why": "AI can polish a message, but relevance comes from targeting and timing."
+  },
+  {
+    "q": "An LLM writes a 'personal' email claiming the prospect spoke at a conference they never attended. What design prevents this?",
+    "options": ["Higher temperature", "Ground the prompt in collected facts, forbid guessing, and validate drafts in code", "Longer prompts about honesty", "Sending more emails to average out errors"],
+    "answer": 1,
+    "why": "Made-up personal details damage trust. Grounding and validation keep claims to known facts."
+  },
+  {
+    "q": "Which set of DNS records lets mailbox providers verify your email really comes from your domain?",
+    "options": ["A, AAAA and CNAME", "MX only", "SPF, DKIM and DMARC", "TXT records for verification of a website"],
+    "answer": 2,
+    "why": "SPF, DKIM and DMARC authenticate the sender, which providers now require for bulk mail."
+  },
+  {
+    "q": "A prospect replies 'not interested'. What should the sequence do?",
+    "options": ["Send the next follow-up anyway", "Switch to another channel", "Wait a week and try again", "Stop immediately and respect their answer"],
+    "answer": 3,
+    "why": "Sequences must stop on replies, meetings, unsubscribes and bounces; ignoring a no drives complaints."
+  },
+  {
+    "q": "Why are open rates a weak success metric today?",
+    "options": ["Many mail apps load images automatically, so 'opens' are recorded even when no one read the email", "Opens are always 100%", "They are illegal to track", "They only count replies"],
+    "answer": 0,
+    "why": "Automatic image loading inflates opens. Positive replies, meetings and pipeline are better measures."
+  },
+  {
+    "q": "How do you best prove outreach created pipeline that wouldn't have happened anyway?",
+    "options": ["Last-touch attribution", "Counting emails sent", "A randomised holdout group of target accounts that isn't contacted, compared on outcomes", "Asking the sales team"],
+    "answer": 2,
+    "why": "A holdout shows what happens without outreach, so the difference is the real effect."
+  },
+  {
+    "q": "You are testing two subject lines. Which practice is correct?",
+    "options": ["Stop as soon as one is ahead after a day", "Change the subject and the body together", "Send version A to a better list", "Randomly assign contacts, change one thing, and decide the metric and sample size in advance"],
+    "answer": 3,
+    "why": "Randomisation and fixed rules avoid fooling yourself with noise or biased groups."
+  }
+]

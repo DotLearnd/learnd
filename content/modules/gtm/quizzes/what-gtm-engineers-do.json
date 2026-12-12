@@ -1,0 +1,38 @@
+[
+  {
+    "q": "What is an ideal customer profile (ICP)?",
+    "options": ["A description of the kind of company that gets the most value from the product", "A single customer's contact card", "A sales rep's quota", "The product's pricing page"],
+    "answer": 0,
+    "why": "The ICP describes the companies to target, by traits like industry, size, tech stack and signs of need."
+  },
+  {
+    "q": "Which of these is an outbound activity?",
+    "options": ["A visitor fills in the demo form", "A user signs up for a free trial", "Sending a personalised first email to a company that hasn't contacted you", "A customer renews"],
+    "answer": 2,
+    "why": "Outbound means reaching out first; inbound is when people come to you."
+  },
+  {
+    "q": "Which is a strong buying signal?",
+    "options": ["The company's founding year", "The company just started hiring for a role your product supports", "The CEO's favourite colour", "The company has a website"],
+    "answer": 1,
+    "why": "Signals are moments that suggest need now, like relevant hiring, funding or usage spikes."
+  },
+  {
+    "q": "Reps spend hours researching each demo request. What would a GTM engineer build?",
+    "options": ["A longer form", "A weekly spreadsheet export", "A new sales team", "A webhook-triggered workflow that enriches, scores, routes and posts a research brief within minutes"],
+    "answer": 3,
+    "why": "Automating enrichment and routing cuts response time and saves rep effort."
+  },
+  {
+    "q": "How does a GTM engineer differ from sales operations?",
+    "options": ["GTM engineers write code and automation that create and route pipeline; sales ops focuses more on process and CRM administration", "They are the same role", "Sales ops writes all the code", "GTM engineers only design ads"],
+    "answer": 0,
+    "why": "The GTM engineer sits between sales, marketing, data and engineering, building systems in code."
+  },
+  {
+    "q": "Which skills matter most when GTM tools keep changing?",
+    "options": ["Knowing one tool's menus by heart", "APIs, SQL, data modelling and automation", "Graphic design", "Cold calling scripts only"],
+    "answer": 1,
+    "why": "Tools change fast; the engineering skills underneath carry across all of them."
+  }
+]

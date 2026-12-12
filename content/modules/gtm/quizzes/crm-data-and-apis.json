@@ -1,0 +1,38 @@
+[
+  {
+    "q": "Which is the best key for deduplicating companies?",
+    "options": ["The company name as typed", "The normalised website domain", "The sales rep's name", "The record's creation date"],
+    "answer": 1,
+    "why": "Names vary ('Acme', 'Acme Inc.'); a normalised domain like acme.com is far more stable."
+  },
+  {
+    "q": "A lead signs up with a gmail.com address. What should company matching do?",
+    "options": ["Merge them into a 'gmail.com' account", "Delete the lead", "Treat the company as unknown, since free-mail domains say nothing about the employer", "Guess the company from their name"],
+    "answer": 2,
+    "why": "Free-mail domains are shared by millions of people, so they can't identify a company."
+  },
+  {
+    "q": "An enrichment job keeps overwriting job titles that reps corrected by hand. What is the fix?",
+    "options": ["Define field ownership: automation only fills empty fields or writes to separate enrichment fields", "Run the job more often", "Stop reps editing", "Delete the job title field"],
+    "answer": 0,
+    "why": "Respecting human edits keeps reps' trust in the CRM."
+  },
+  {
+    "q": "Your webhook handler receives the same 'lead created' event twice. How should it behave?",
+    "options": ["Create two leads", "Reject both", "Crash so the CRM retries", "Process idempotently using the event id so the second delivery changes nothing"],
+    "answer": 3,
+    "why": "Webhooks are often delivered more than once; idempotent handling makes duplicates harmless."
+  },
+  {
+    "q": "You must update 50,000 contacts under a strict rate limit. What helps most?",
+    "options": ["One call per contact as fast as possible", "Batch endpoints, backoff on limits, and sending only changed records", "Updating them by hand", "Raising the limit in your own code"],
+    "answer": 1,
+    "why": "Batching cuts calls by up to 100x, and sending only changes shrinks the job further."
+  },
+  {
+    "q": "To find accounts with heavy product usage but no open deal, which SQL join pattern fits?",
+    "options": ["LEFT JOIN open opportunities and keep rows where the opportunity id IS NULL", "INNER JOIN opportunities", "CROSS JOIN accounts with usage", "UNION accounts and deals"],
+    "answer": 0,
+    "why": "A left join with an IS NULL filter returns accounts that have no matching open opportunity."
+  }
+]

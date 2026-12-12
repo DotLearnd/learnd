@@ -5,6 +5,7 @@ import { confetti } from './Motion';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { emptyState, markDone as markDoneFn, unmark, mergeStates, points as pointsOf, streaks, badges as badgesOf, type State, type Profile, type DoneEntry, type Badge } from '@/lib/progress';
 import { cloudEnabled, supabase, loadCloud, saveCloud, removeCloudItem } from '@/lib/supabase';
+import { migrateRoles } from '@/lib/catalog';
 
 const KEY = 'learnd:v1';
 
@@ -45,13 +46,20 @@ export function useStore() {
   return c;
 }
 
+/** Saved choices of roles that were merged move to the role that replaced them. */
+function withCurrentRoles(s: State): State {
+  const { roles, extraModules } = migrateRoles(s.profile.roles || [], s.profile.extraModules || []);
+  if (roles.join() === (s.profile.roles || []).join() && extraModules.join() === (s.profile.extraModules || []).join()) return s;
+  return { ...s, profile: { ...s.profile, roles, extraModules } };
+}
+
 function readLocal(): State {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return emptyState();
     const s = JSON.parse(raw) as State;
     const base = emptyState();
-    return { ...base, ...s, profile: { ...base.profile, ...s.profile } };
+    return withCurrentRoles({ ...base, ...s, profile: { ...base.profile, ...s.profile } });
   } catch {
     return emptyState();
   }
@@ -109,6 +117,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           let merged = remote ? mergeStates(local, remote) : local;
           if (remote?.profile.handle && !merged.profile.handle) merged = { ...merged, profile: { ...merged.profile, handle: remote.profile.handle } };
           if (!merged.profile.name && u.user_metadata?.full_name) merged = { ...merged, profile: { ...merged.profile, name: u.user_metadata.full_name } };
+          merged = withCurrentRoles(merged);
           return { ...merged, updatedAt: new Date().toISOString() };
         });
         setSync('saved');

@@ -3,6 +3,8 @@
 import { ARTICLES, ALL_ITEMS, PROBLEMS, STEPS, POINTS, pointsForItem, keyFor, type Level } from './dsa';
 import { MODULE_CONTENT, moduleArticles, moduleKey, parseModuleKey, hasContent } from './modules';
 import { pointsForPyKey } from './py-exercises';
+import { courseStatus } from './course';
+import { moduleInfo, modulesFor } from './catalog';
 
 export interface Profile {
   name: string;
@@ -234,6 +236,16 @@ export function badges(s: State, today = dayKey()): Badge[] {
   add('all-rounder', 'All-rounder', 'Read at least one article in 5 different subjects', '✺', touched.size >= 5);
   add('theory-buff', 'Theory buff', 'Pass 20 subject quizzes with 60% or more', '◈', passed >= 20);
   if (hasContent('hld')) add('system-thinker', 'System thinker', 'Read every system design article', '⌘', readAll('hld'));
+  // Courses: one badge for each course in the learner's plan or already completed.
+  const complete = MODULE_CONTENT.filter(m => courseStatus(s.done, m.id).complete).map(m => m.id);
+  add('course-1', 'Course graduate', 'Complete a course: read every lesson and pass its final test', '🎓', complete.length >= 1);
+  add('course-5', 'Five courses', 'Complete 5 courses', '✪', complete.length >= 5);
+  const plan = s.profile.onboarded ? modulesFor(s.profile.roles, s.profile.extraModules).map(m => m.id) : [];
+  for (const m of MODULE_CONTENT) {
+    if (!plan.includes(m.id) && !complete.includes(m.id)) continue;
+    const name = moduleInfo(m.id).short;
+    add(`course:${m.id}`, `${name} course`, `Read every ${name} lesson and pass its final test`, '✓', complete.includes(m.id));
+  }
   return list.map(b => ({ ...b, earned: earned[b.id] }));
 }
 

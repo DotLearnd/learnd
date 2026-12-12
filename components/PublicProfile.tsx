@@ -7,7 +7,7 @@ import { cloudEnabled, fetchPublicProfile } from '@/lib/supabase';
 import { myRank, profileVisibility } from '@/lib/community';
 import { badges as badgesOf, emptyState, streaks, points as pointsOf, counts, type State } from '@/lib/progress';
 import { ALL_ITEMS, LEVEL_LABEL, PROBLEMS } from '@/lib/dsa';
-import { ROLES, moduleInfo } from '@/lib/catalog';
+import { roleName, moduleInfo } from '@/lib/catalog';
 import { MODULE_CONTENT, moduleProgress } from '@/lib/modules';
 import { Heatmap, Badges } from './ProgressBits';
 import { IShare } from './icons';
@@ -99,7 +99,7 @@ export function PublicProfile() {
   const solved = data.stats ? data.stats.solved : c.problems;
   const all = badgesOf(s);
   const earned = all.filter(b => b.earned).length;
-  const roleNames = s.profile.roles.map(r => ROLES.find(x => x.id === r)?.name).filter(Boolean);
+  const roleNames = [...new Set(s.profile.roles.map(r => roleName(r)).filter(Boolean))];
   const dsaDone = ALL_ITEMS.filter(i => s.done[`p:${i.key}`]).length;
   const started = MODULE_CONTENT
     .map(m => ({ id: m.id, name: moduleInfo(m.id).name, p: moduleProgress(s.done, m.id) }))

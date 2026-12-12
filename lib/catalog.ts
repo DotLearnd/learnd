@@ -1,4 +1,4 @@
-// The LearnD catalogue: shared modules, and the 14 roles built from them.
+// The LearnD catalogue: shared modules, and the 9 roles built from them.
 // A module is written once and reused by every role that needs it, so a user can
 // combine any roles, companies and subjects freely.
 import { hasContent, fallbackName } from './modules';
@@ -51,6 +51,12 @@ const CATALOGUE: Omit<Module, 'status'>[] = [
     blurb: 'Test design, automation frameworks, API and performance testing.' },
   { id: 'product', name: 'Product and technical PM', short: 'Product', stage: 4,
     blurb: 'Product sense, prioritisation, metrics and working with engineering.' },
+  { id: 'ai-agents', name: 'AI agents and LLM engineering', short: 'AI agents', stage: 4,
+    blurb: 'LLM calls, tool calling, agent patterns, MCP integrations, evals and guardrails.' },
+  { id: 'fde', name: 'Forward deployed engineering', short: 'FDE', stage: 4,
+    blurb: 'Working inside customer systems: discovery, scoping, integrations, debugging and FDE interviews.' },
+  { id: 'gtm', name: 'GTM engineering', short: 'GTM', stage: 4,
+    blurb: 'CRM data and APIs, enrichment, lead scoring and routing, AI outreach and measurement.' },
   { id: 'aptitude', name: 'Aptitude and reasoning', short: 'Aptitude', stage: 2,
     blurb: 'Quant, logical reasoning and verbal sections of online assessments.' },
   { id: 'behavioural', name: 'Behavioural interviews', short: 'Behavioural', stage: 5,
@@ -67,25 +73,70 @@ export function isLive(id: string) {
 export interface Role {
   id: string;
   name: string;
+  blurb: string;
   modules: string[];
+  /** Optional focus subjects a learner can add to the role (for example backend for a software engineer). */
+  focuses?: { module: string; label: string }[];
 }
 
+// Nine roles, kept few on purpose: overlapping titles share one role and pick a focus instead.
 export const ROLES: Role[] = [
-  { id: 'sde', name: 'Software engineer (SDE)', modules: ['dsa', 'oop', 'dbms', 'os', 'cn', 'lld', 'hld', 'aptitude', 'behavioural'] },
-  { id: 'backend', name: 'Backend engineer', modules: ['dsa', 'backend', 'dbms', 'os', 'cn', 'lld', 'hld', 'behavioural'] },
-  { id: 'frontend', name: 'Frontend engineer', modules: ['dsa', 'frontend', 'cn', 'oop', 'behavioural'] },
-  { id: 'fullstack', name: 'Full stack engineer', modules: ['dsa', 'frontend', 'backend', 'dbms', 'cn', 'hld', 'behavioural'] },
-  { id: 'data-engineer', name: 'Data engineer', modules: ['dsa', 'dbms', 'data-eng', 'devops', 'hld', 'behavioural'] },
-  { id: 'data-analyst', name: 'Data analyst', modules: ['dbms', 'analytics', 'aptitude', 'behavioural'] },
-  { id: 'data-scientist', name: 'Data scientist', modules: ['dsa', 'dbms', 'analytics', 'ml', 'behavioural'] },
-  { id: 'ml-engineer', name: 'ML / AI engineer', modules: ['dsa', 'ml', 'backend', 'hld', 'dbms', 'behavioural'] },
-  { id: 'devops', name: 'DevOps / SRE', modules: ['devops', 'os', 'cn', 'hld', 'dsa', 'security', 'behavioural'] },
-  { id: 'cloud', name: 'Cloud engineer', modules: ['devops', 'cn', 'os', 'security', 'hld', 'behavioural'] },
-  { id: 'security', name: 'Security engineer', modules: ['security', 'cn', 'os', 'dsa', 'devops', 'behavioural'] },
-  { id: 'mobile', name: 'Mobile developer', modules: ['dsa', 'mobile', 'oop', 'cn', 'lld', 'behavioural'] },
-  { id: 'qa', name: 'QA / SDET', modules: ['testing', 'dsa', 'oop', 'dbms', 'cn', 'behavioural'] },
-  { id: 'tpm', name: 'Technical product manager', modules: ['product', 'hld', 'analytics', 'dbms', 'behavioural'] },
+  { id: 'sde', name: 'Software engineer', blurb: 'Product engineering roles: SDE, backend, frontend, full stack, mobile and SDET.',
+    modules: ['dsa', 'oop', 'dbms', 'os', 'cn', 'lld', 'hld', 'aptitude', 'behavioural'],
+    focuses: [
+      { module: 'backend', label: 'Backend' },
+      { module: 'frontend', label: 'Frontend' },
+      { module: 'mobile', label: 'Mobile' },
+      { module: 'testing', label: 'Testing and QA' },
+    ] },
+  { id: 'ai-engineer', name: 'AI engineer (agentic)', blurb: 'Building LLM features and agents: tools, RAG, MCP, evals and guardrails.',
+    modules: ['dsa', 'ai-agents', 'ml', 'backend', 'dbms', 'hld', 'behavioural'] },
+  { id: 'fde', name: 'Forward deployed engineer', blurb: 'Engineering at the customer: scoping, integrations and debugging other people\'s systems.',
+    modules: ['dsa', 'fde', 'backend', 'dbms', 'ai-agents', 'cn', 'hld', 'behavioural'] },
+  { id: 'gtm', name: 'GTM engineer', blurb: 'Code that finds and wins customers: CRM data, enrichment, scoring and AI outreach.',
+    modules: ['gtm', 'dbms', 'analytics', 'ai-agents', 'backend', 'behavioural'] },
+  { id: 'ml-engineer', name: 'ML engineer / data scientist', blurb: 'Models from data to production: statistics, classic ML, deep learning and ML systems.',
+    modules: ['dsa', 'ml', 'analytics', 'dbms', 'hld', 'behavioural'] },
+  { id: 'data-engineer', name: 'Data engineer', blurb: 'Pipelines, warehouses, Spark and streaming.',
+    modules: ['dsa', 'dbms', 'data-eng', 'devops', 'hld', 'behavioural'] },
+  { id: 'data-analyst', name: 'Data analyst', blurb: 'SQL, statistics, A/B tests and product metrics.',
+    modules: ['dbms', 'analytics', 'aptitude', 'behavioural'] },
+  { id: 'devops', name: 'Platform / DevOps / SRE', blurb: 'Linux, containers, Kubernetes, CI/CD, cloud and reliability.',
+    modules: ['devops', 'os', 'cn', 'security', 'hld', 'dsa', 'behavioural'] },
+  { id: 'security', name: 'Security engineer', blurb: 'Web and cloud security, threat modelling and secure design.',
+    modules: ['security', 'cn', 'os', 'dsa', 'devops', 'behavioural'] },
 ];
+
+// Roles from before the merge, and where a saved choice of one moves to.
+const OLD_ROLES: Record<string, { role?: string; extra?: string[] }> = {
+  backend: { role: 'sde', extra: ['backend'] },
+  frontend: { role: 'sde', extra: ['frontend'] },
+  fullstack: { role: 'sde', extra: ['frontend', 'backend'] },
+  mobile: { role: 'sde', extra: ['mobile'] },
+  qa: { role: 'sde', extra: ['testing'] },
+  'data-scientist': { role: 'ml-engineer' },
+  cloud: { role: 'devops' },
+  tpm: { extra: ['product', 'hld', 'analytics'] },
+};
+
+/** Moves role ids saved before the merge to the current roles, keeping their subjects as extras. */
+export function migrateRoles(roles: string[], extra: string[]): { roles: string[]; extraModules: string[] } {
+  const r: string[] = [];
+  const x = [...extra];
+  for (const id of roles) {
+    const old = OLD_ROLES[id];
+    const to = old ? old.role : id;
+    if (to && ROLES.some(role => role.id === to) && !r.includes(to)) r.push(to);
+    for (const m of old?.extra || []) if (!x.includes(m)) x.push(m);
+  }
+  return { roles: r, extraModules: x };
+}
+
+/** Role names for saved ids, old ones included. */
+export function roleName(id: string): string | undefined {
+  const to = OLD_ROLES[id]?.role ?? id;
+  return ROLES.find(r => r.id === to)?.name;
+}
 
 export interface Company { id: string; name: string; group: 'big-tech' | 'product-india' | 'services' }
 

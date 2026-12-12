@@ -49,13 +49,13 @@ export function LearnHome() {
       <div className="learn-split">
       <div className="learn-head">
       <h1 style={{ marginBottom: 4 }}>Learn</h1>
-      <p className="muted" style={{ margin: 0 }}>Every subject is written once and shared by the roles that need it. {live.length} of {MODULES.length} subjects are live. Pick a role to see its roadmap.</p>
+      <p className="muted" style={{ margin: 0 }}>Every subject is a course: chapters of short lessons, quizzes, practice and a final test. Courses are shared by the roles that need them. {live.length} of {MODULES.length} courses are live. Pick a role to see its roadmap.</p>
       </div>
       <SidePanel />
       <div className="learn-body">
       <div className="chip-select" style={{ margin: '16px 0 22px' }}>
         <button aria-pressed={chosen === null} onClick={() => setRole('')}>All subjects</button>
-        {ROLES.map(r => <button key={r.id} aria-pressed={chosen === r.id} onClick={() => setRole(r.id)}>{r.name}</button>)}
+        {ROLES.map(r => <button key={r.id} aria-pressed={chosen === r.id} onClick={() => setRole(r.id)} title={r.blurb}>{r.name}</button>)}
       </div>
 
       {chosen && <Roadmap roleId={chosen} />}
@@ -72,7 +72,7 @@ export function LearnHome() {
               {st && (
                 <>
                   <div className="row between" style={{ marginTop: 10 }}>
-                    <span className="count">{st.articles} article{st.articles === 1 ? '' : 's'}</span>
+                    <span className="count">{st.articles} lesson{st.articles === 1 ? '' : 's'}</span>
                     {ready && <span className="count">{st.done}/{st.total} {st.unit}</span>}
                   </div>
                   <div className="bar thin" style={{ marginTop: 6 }}><span style={{ width: `${ready && st.total ? (st.done / st.total) * 100 : 0}%` }} /></div>
@@ -179,7 +179,7 @@ function Roadmap({ roleId }: { roleId: string }) {
       <div className="section-head" style={{ marginBottom: 6, flexWrap: 'wrap' }}>
         <div>
           <h2 style={{ marginBottom: 2 }}>Roadmap: {role.name}</h2>
-          <span className="small muted">Fundamentals first, then the role&apos;s own subjects, then design and interview prep.</span>
+          <span className="small muted">{role.blurb} Fundamentals first, then the role&apos;s own subjects, then design and interview prep.</span>
         </div>
         {startHref && next && <Link href={startHref} className="btn primary sm">{started ? 'Continue' : 'Start'} {next.m.short} →</Link>}
       </div>
@@ -207,6 +207,14 @@ function Roadmap({ roleId }: { roleId: string }) {
             : <div key={m.id} className={cls}>{inner}</div>;
         })}
       </div>
+      {role.focuses && (
+        <div className="focus-pick" style={{ marginTop: 14 }}>
+          <div className="small" style={{ marginBottom: 6 }}><strong>Pick a focus</strong> <span className="muted">to add its course to your plan, in Settings or when you set up.</span></div>
+          <div className="role-chips">
+            {role.focuses.map(f => <Link key={f.module} href={`/learn/${f.module}/`} className="link-chip">{f.label}</Link>)}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

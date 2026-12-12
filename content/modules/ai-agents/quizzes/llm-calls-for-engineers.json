@@ -1,0 +1,44 @@
+[
+  {
+    "q": "Your chatbot gets slower and more expensive the longer a conversation runs. Why?",
+    "options": ["The model learns from each turn", "The model is stateless, so every turn resends the whole history and input tokens keep growing", "Providers charge more after the first hour", "Temperature rises over time"],
+    "answer": 1,
+    "why": "A chat model remembers nothing between calls. Your code resends all earlier turns, so each new call has more input tokens than the last."
+  },
+  {
+    "q": "You extract invoice fields into JSON and want the same output for the same input. Which setting fits best?",
+    "options": ["A high temperature", "A large max_tokens", "Temperature near 0", "Top-p of 1 and temperature 1.5"],
+    "answer": 2,
+    "why": "Low temperature makes the most likely token win almost every time, which gives focused, repeatable output. It does not guarantee correctness."
+  },
+  {
+    "q": "A reply stops mid-sentence and the stop reason says the length limit was reached. What happened?",
+    "options": ["The reply hit max_tokens", "The model hallucinated", "A rate limit was hit", "The system prompt was ignored"],
+    "answer": 0,
+    "why": "max_tokens caps how much the model may generate. When it is reached, output is cut off wherever it was."
+  },
+  {
+    "q": "At peak hours the API returns HTTP 429. What is the best first response in code?",
+    "options": ["Retry immediately in a tight loop", "Switch temperature to 0", "Send the whole request in smaller characters", "Retry with exponential backoff and jitter, and smooth bursts with a queue"],
+    "answer": 3,
+    "why": "429 means a rate limit. Backoff with random jitter avoids every client retrying at the same moment, and a queue spreads the load."
+  },
+  {
+    "q": "What does streaming change about a model call?",
+    "options": ["It makes the total generation much faster", "It sends tokens as they are generated, so users see text sooner", "It removes the context window limit", "It makes the output deterministic"],
+    "answer": 1,
+    "why": "Streaming does not speed up generation, but users see the answer appear right away instead of waiting for the whole reply."
+  },
+  {
+    "q": "Every call sends the same long system prompt and policy text, followed by a short question. Which saving fits this best?",
+    "options": ["Prompt caching of the repeated prefix", "Raising temperature", "Using a larger model", "Removing max_tokens"],
+    "answer": 0,
+    "why": "Many providers cache a repeated prompt prefix so later calls with the same start are cheaper and faster."
+  },
+  {
+    "q": "Why can a huge prompt give a worse answer than a short one with the right document?",
+    "options": ["Long prompts are always rejected", "Models ignore system prompts when prompts are long", "Key facts buried in the middle of a long context are used less reliably, and irrelevant text can pull the answer off course", "Tokens get more expensive per token"],
+    "answer": 2,
+    "why": "Context is a budget. Sending only what matters keeps cost down and makes it easier for the model to use the facts it needs."
+  }
+]

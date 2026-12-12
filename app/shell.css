@@ -121,3 +121,16 @@ html { scroll-padding-top: 72px; }
   .learn-body .chip-select button { flex: none; }
 }
 .try-py { white-space: nowrap; }
+
+/* Role focus picker (software engineer: backend, frontend, mobile, testing) */
+.focus-pick { margin: 12px 0 4px; padding: 10px 12px; border-left: 2px solid var(--gold-line); background: var(--gold-soft); border-radius: 0 var(--r) var(--r) 0; }
+
+/* Courses */
+.chapter-no { display: inline-block; margin-right: 8px; font-size: .72em; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--gold-ink); vertical-align: 2px; }
+.lesson-no { display: block; letter-spacing: .03em; }
+.course-done { display: flex; gap: 14px; align-items: center; border-color: var(--gold-line); background: var(--gold-soft); }
+.course-badge { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--gold); color: var(--on-gold); font-weight: 800; font-size: 1.2rem; }
+.final-card { border-color: var(--gold-line); }
+.final-result { border-left: 3px solid var(--border-2); }
+.final-result.pass { border-left-color: var(--gold); }
+.course-pill { display: inline-flex; align-items: center; gap: 6px; }

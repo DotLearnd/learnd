@@ -34,7 +34,7 @@ Tests that are expected to fail today because of a known bug are marked **(bug)*
 
 | ID | Flow | Steps | Expected | Auto |
 |---|---|---|---|---|
-| ONB-01 | Full setup | `/start/`: name, role SDE, company Amazon, date in 45 days, 3 h/day, answer all 12 adaptive placement questions right | "You got 12 of 12 right", "Score 100 out of 100", "Advanced" with strengths listed, 45 days left, dashboard greets by first name, "Step 10 of", +20 points, profile saved with a handle and placementScore 100 | yes (plan) |
+| ONB-01 | Full setup | `/start/`: name, role Software engineer with the Backend focus, company Amazon, date in 45 days, 3 h/day, answer all 12 adaptive placement questions right | "You got 12 of 12 right", "Score 100 out of 100", "Advanced" with strengths listed, 45 days left, dashboard greets by first name, "Step 10 of", +20 points, profile saved with a handle and placementScore 100, extra courses include backend | yes (plan) |
 | ONB-02 | Placement levels | First 2 answers right and the rest wrong (mouse); retake with the first 7 right, answered with the 1-4 keys and Enter | Beginner with topics to work on, then "You got 7 of 12 right" and Intermediate; the level override still works | yes (plan) |
 | ONB-03 | Skip placement | Skip the quiz | Beginner, Step 1, no placement score saved | yes (plan) |
 | ONB-04 | Back button | Go forward, then Back | Name, company and date are kept | yes (plan) |
@@ -61,12 +61,15 @@ Tests that are expected to fail today because of a known bug are marked **(bug)*
 
 | ID | Flow | Steps | Expected | Auto |
 |---|---|---|---|---|
-| LRN-01 | Roadmap | `/learn/`, pick a role | Live subjects listed; role roadmap shown | yes (learn) |
+| LRN-01 | Roadmap | `/learn/`, pick "Software engineer" (one of the 9 roles) | Live courses listed; role roadmap shown | yes (learn) |
 | LRN-02 | Module overview | `/learn/dbms/` | Progress, sections, "Start reading" link to the first article | yes (learn) |
 | LRN-03 | Animated diagram | DBMS article with a diagram: Next, Back, Reset, Play | Step counter "Step i of N" moves; Reset returns to start; Play advances | yes (learn) |
 | LRN-04 | Mark as read | "Mark as read" on a module article | +10 points, "Read" badge, counted on the overview; unmark works | yes (learn) |
 | LRN-05 | Module quiz | Answer every question | Score ring x/n, "Best score" saved and kept after reload; passing marks the article read | yes (learn) |
 | LRN-06 | Discussion (visitor) | Scroll to Discussion while signed out | "Sign in to join the discussion", no Post button, list loads | yes (learn) |
+| LRN-07 | Course and final test | `/learn/ai-agents/`: chapters, practice link, then the final test | Practice lists "Fit a chat into the context budget"; final test has 15 questions; score saved and "Best x/15" kept after reload | yes (learn) |
+| LRN-08 | Course complete | Every lesson read and final test 15/15 | "Course complete" banner; Progress shows "AI agents course" and "Course graduate" badges earned | yes (learn) |
+| LRN-09 | Old roles move over | Saved roles backend, data-scientist, tpm | Roles become Software engineer and ML engineer; backend, product, hld, analytics added as extra courses | yes (learn) |
 | DSA-01 | Code tabs | Switch language on a DSA article, reload | Every code block switches; choice remembered. Also on a phone | yes (learn) |
 | DSA-02 | Visualizer | Next, Prev, Start, scrubber, Play, speed, custom input, bad input | Steps move; custom input runs; bad input shows an error | yes (learn) |
 | DSA-03 | DSA path | `/learn/dsa/`, expand a step | Lists its articles and problems (Two Sum in step 3) | yes (learn) |

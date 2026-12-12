@@ -80,11 +80,19 @@ function WizardInner() {
         {stage === 1 && (
           <div className="wizard-pane" key="1">
             <h1>What are you preparing for?</h1>
-            <p className="muted">Pick one or more roles. Each role is built from shared subjects, so they combine without repeating anything.</p>
+            <p className="muted">Pick one or more roles. Each role is built from shared subjects, so they combine without repeating anything. A software engineer can also pick a focus such as backend or frontend.</p>
             <div className="group-title">Roles</div>
             <div className="chip-select">
-              {ROLES.map(r => <button key={r.id} aria-pressed={roles.includes(r.id)} onClick={() => toggle(roles, setRoles, r.id)}>{r.name}</button>)}
+              {ROLES.map(r => <button key={r.id} aria-pressed={roles.includes(r.id)} onClick={() => toggle(roles, setRoles, r.id)} title={r.blurb}>{r.name}</button>)}
             </div>
+            {ROLES.filter(r => r.focuses && roles.includes(r.id)).map(r => (
+              <div key={r.id} className="focus-pick">
+                <div className="tiny muted" style={{ marginBottom: 6 }}>{r.name} focus (optional, pick any)</div>
+                <div className="chip-select" role="group" aria-label={`${r.name} focus`}>
+                  {r.focuses!.map(f => <button key={f.module} aria-pressed={extra.includes(f.module)} onClick={() => toggle(extra, setExtra, f.module)}>{f.label}</button>)}
+                </div>
+              </div>
+            ))}
             <div className="group-title">Target companies (optional)</div>
             {groups.map(g => (
               <div key={g} style={{ marginBottom: 10 }}>

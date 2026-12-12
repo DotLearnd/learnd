@@ -1,0 +1,38 @@
+[
+  {
+    "q": "What is waterfall enrichment?",
+    "options": ["Trying several data providers in order and stopping when each field is found", "Sending every lead to every provider at once", "Enriching only the top 10 leads", "Copying data from one CRM field to another"],
+    "answer": 0,
+    "why": "A waterfall maximises coverage while keeping cost low by asking later providers only for what's still missing."
+  },
+  {
+    "q": "Why cache enrichment results by domain?",
+    "options": ["It makes data more accurate", "Providers require it", "So you don't pay twice for the same lookup; an expiry keeps it from going stale", "To slow the pipeline down"],
+    "answer": 2,
+    "why": "Many leads share a company. Caching avoids repeat costs, and expiry handles changes over time."
+  },
+  {
+    "q": "You use an LLM to write a research brief about a company. What is the safest approach?",
+    "options": ["Ask it what it remembers about the company", "Give it the facts you gathered and ask it to use only those, with structured output", "Let it browse anything and send emails", "Use the highest temperature"],
+    "answer": 1,
+    "why": "Grounding the model in collected facts reduces made-up details, and structured output keeps results usable."
+  },
+  {
+    "q": "How do you check whether your lead score works?",
+    "options": ["Ask reps if they like it", "Make sure scores are between 0 and 100", "Count how many rules it has", "Compare past conversion rates across score bands; higher bands should convert clearly better"],
+    "answer": 3,
+    "why": "A score is only useful if it predicts outcomes. Checking against history shows whether it does."
+  },
+  {
+    "q": "A demo request arrives from a company that already has an open deal. Where should routing send it?",
+    "options": ["To the existing deal owner", "Round robin to anyone", "To marketing nurture", "Nowhere; ignore it"],
+    "answer": 0,
+    "why": "Existing ownership comes first, so the customer deals with one rep who has the context."
+  },
+  {
+    "q": "Leads stopped reaching reps for a whole day and nobody noticed. What was missing?",
+    "options": ["A bigger scoring model", "More enrichment providers", "Alerts on volume drops and error rates at each step", "Longer email templates"],
+    "answer": 2,
+    "why": "Pipelines fail silently without monitoring; volume and error alerts catch it within hours."
+  }
+]

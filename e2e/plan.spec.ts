@@ -36,7 +36,11 @@ async function wizardToPlacement(page: Page, name = 'E2E Tester') {
   await next.click();
   // Goal: SDE is picked by default; add a company and an extra subject.
   await expect(page.getByRole('heading', { name: 'What are you preparing for?' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Software engineer (SDE)' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Software engineer', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  const focus = page.getByRole('group', { name: 'Software engineer focus' });
+  await expect(focus, 'Software engineer should offer a focus').toBeVisible();
+  await focus.getByRole('button', { name: 'Backend', exact: true }).click();
+  await expect(focus.getByRole('button', { name: 'Backend', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Amazon', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Amazon', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await next.click();
@@ -71,6 +75,7 @@ test.describe('Setup wizard', () => {
     await expect(page.locator('.card', { hasText: 'You are here' })).toContainText('Step 10 of');
     await expect(page.locator('.stat-pill[title="Points"]'), 'Placement quiz should give 20 points').toContainText('20');
     const s = await readState(page);
+    expect(s.profile.extraModules, 'The Backend focus should add the backend course').toContain('backend');
     expect(s.profile).toMatchObject({ name: 'E2E Tester', roles: ['sde'], companies: ['amazon'], level: 'advanced', placementScore: 100, dailyHours: 3, interviewDate: day(45), onboarded: true });
     expect(s.profile.handle, 'A public handle should be made up during setup').toMatch(/^[a-z0-9-]{3,24}$/);
     expect(s.done.placement).toMatchObject({ score: 100, of: 100 });

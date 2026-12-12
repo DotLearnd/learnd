@@ -1,5 +1,6 @@
 // Python practice exercises, run and checked in the browser (see lib/py-runner.ts).
-// Original problems tied to the DSA articles. Reference solutions live in
+// Original problems tied to DSA articles, and to subject articles for the courses (those
+// set `module`). Reference solutions live in
 // lib/py-solutions.ts, which only the tests import, so they never reach the site.
 import type { Compare, TestCase } from './py-runner';
 import { POINTS, type Difficulty } from './dsa';
@@ -8,8 +9,10 @@ export interface PyExercise {
   id: string;
   title: string;
   topic: string;
-  /** DSA article slug for "Learn the idea" (app/learn/dsa/[slug]). */
+  /** Article slug for "Learn the idea": a DSA article, or one in `module` when that is set. */
   article: string;
+  /** Subject module the exercise belongs to (its course's practice). Unset for DSA. */
+  module?: string;
   difficulty: Extract<Difficulty, 'Easy' | 'Medium'>;
   /** The function the tests call. */
   fn: string;
@@ -202,6 +205,184 @@ export const PY_EXERCISES: PyExercise[] = [
       'def squeeze(s):\n    # Your code here\n    return s\n\n\nif __name__ == "__main__":\n    print(squeeze("aaabcc"))  # expect "a3bc2"\n',
     tests: [t('a3bc2', 'aaabcc'), t('', ''), t('xyz', 'xyz'), t('z12', 'zzzzzzzzzzzz')],
     hidden: [t('ab2a', 'abba'), t(' 2a', '  a'), t('a2b3a', 'aabbba')],
+  },
+  // ---------- course practice: subject modules ----------
+  {
+    id: 'trim-history',
+    title: 'Fit a chat into the context budget',
+    topic: 'LLM calls',
+    module: 'ai-agents',
+    article: 'llm-calls-for-engineers',
+    difficulty: 'Easy',
+    fn: 'trim_history',
+    prompt:
+      'A chat is a list of token counts, one per message, oldest first. Message 0 holds the instructions and is always kept. Keep as many of the newest messages as fit, so that the total stays at or under `budget`: walk back from the newest message and stop at the first one that does not fit.\n\nReturn the indexes you keep, in increasing order. If message 0 alone is over the budget, return `[0]`.',
+    starter:
+      'def trim_history(tokens, budget):\n    # Your code here\n    return [0]\n\n\nif __name__ == "__main__":\n    print(trim_history([100, 40, 30, 20], 160))  # expect [0, 2, 3]\n',
+    tests: [t([0, 2, 3], [100, 40, 30, 20], 160), t([0, 1, 2, 3], [10, 10, 10, 10], 40), t([0], [500, 10], 100), t([0], [50], 60)],
+    hidden: [t([0, 3], [30, 5, 50, 10], 45), t([0, 1, 2], [1, 2, 3], 6), t([0, 4], [10, 1, 1, 50, 5], 20)],
+  },
+  {
+    id: 'check-tool-args',
+    title: 'Check a tool call\'s arguments',
+    topic: 'Tool calling',
+    module: 'ai-agents',
+    article: 'tool-calling-and-structured-output',
+    difficulty: 'Medium',
+    fn: 'check_args',
+    prompt:
+      'A model asked to call a tool. `schema` maps each allowed argument name to its type, `"string"`, `"integer"` or `"boolean"`; `required` lists the names that must be present; `args` is what the model sent.\n\nReturn a sorted list of problems, each one of `"missing: NAME"`, `"unknown: NAME"` or `"wrong type: NAME"`. An empty list means the call is safe to run. `True` and `False` are not integers here, even though Python treats bool as a kind of int.',
+    starter:
+      'def check_args(schema, required, args):\n    # Your code here\n    return []\n\n\nif __name__ == "__main__":\n    print(check_args({"order_id": "string"}, ["order_id"], {}))  # expect ["missing: order_id"]\n',
+    tests: [
+      t(['missing: order_id'], { order_id: 'string' }, ['order_id'], {}),
+      t([], { order_id: 'string', limit: 'integer' }, ['order_id'], { order_id: 'A-1', limit: 5 }),
+      t(['unknown: page', 'wrong type: limit'], { order_id: 'string', limit: 'integer' }, ['order_id'], { order_id: 'A-1', limit: '5', page: 2 }),
+      t(['wrong type: limit'], { limit: 'integer' }, [], { limit: true }),
+    ],
+    hidden: [
+      t([], { urgent: 'boolean' }, ['urgent'], { urgent: false }),
+      t(['missing: a', 'missing: b'], { a: 'string', b: 'string' }, ['b', 'a'], {}),
+      t(['wrong type: name'], { name: 'string' }, ['name'], { name: 7 }),
+    ],
+  },
+  {
+    id: 'company-key',
+    title: 'Company key from an email address',
+    topic: 'CRM data',
+    module: 'gtm',
+    article: 'crm-data-and-apis',
+    difficulty: 'Easy',
+    fn: 'company_key',
+    prompt:
+      'Return the company key for a lead\'s email address: the part after the `@`, in lower case, with spaces trimmed and a leading `www.` removed.\n\nReturn `None` when the address has no `@`, has nothing after it, or uses a free mail domain: `gmail.com`, `yahoo.com`, `outlook.com` or `hotmail.com`. A free address says nothing about the employer.',
+    starter:
+      'FREE_MAIL = {"gmail.com", "yahoo.com", "outlook.com", "hotmail.com"}\n\n\ndef company_key(email):\n    # Your code here\n    return None\n\n\nif __name__ == "__main__":\n    print(company_key("Priya@Acme.com"))  # expect "acme.com"\n',
+    tests: [t('acme.com', 'Priya@Acme.com'), t(null, 'sam@gmail.com'), t(null, 'not-an-email'), t('globex.io', '  lee@www.Globex.io ')],
+    hidden: [t(null, 'x@'), t(null, 'A@HOTMAIL.COM'), t('data.acme.co.in', 'ops@data.acme.co.in')],
+  },
+  {
+    id: 'waterfall-enrich',
+    title: 'Waterfall enrichment',
+    topic: 'Enrichment',
+    module: 'gtm',
+    article: 'enrichment-scoring-and-routing',
+    difficulty: 'Easy',
+    fn: 'waterfall',
+    prompt:
+      '`providers` is a list of answers from data providers, in the order you trust them; each answer is a dictionary of field to value. For every field in `fields`, take the value from the first provider that has it with a value that is not `None` and not an empty string.\n\nReturn a dictionary of the fields you found. Leave out fields no provider had.',
+    starter:
+      'def waterfall(providers, fields):\n    # Your code here\n    return {}\n\n\nif __name__ == "__main__":\n    print(waterfall([{"industry": ""}, {"industry": "fintech"}], ["industry"]))  # expect {"industry": "fintech"}\n',
+    tests: [
+      t({ industry: 'fintech' }, [{ industry: '' }, { industry: 'fintech' }], ['industry']),
+      t({ industry: 'retail', employees: 120 }, [{ industry: 'retail' }, { employees: 120, industry: 'software' }], ['industry', 'employees']),
+      t({}, [{}, { country: null }], ['country']),
+      t({}, [], ['industry']),
+    ],
+    hidden: [t({ employees: 0 }, [{ employees: 0 }, { employees: 50 }], ['employees']), t({ country: 'IN' }, [{ country: 'IN', city: 'Pune' }], ['country']), t({ a: 1, b: 2 }, [{ a: 1 }, { b: 2 }, { a: 3, b: 4 }], ['b', 'a'])],
+  },
+  {
+    id: 'mixed-dates',
+    title: 'Dates in three formats',
+    topic: 'Messy data',
+    module: 'fde',
+    article: 'building-in-customer-environments',
+    difficulty: 'Easy',
+    fn: 'to_iso',
+    prompt:
+      'A customer\'s export writes dates three ways: `2025-04-03`, `03/04/2025` (day first) and `3 Apr 2025`. Turn each text in the list `texts` into `YYYY-MM-DD`, or `None` when it matches none of the formats. Ignore spaces at either end.\n\nUse `datetime.strptime` with the formats `%Y-%m-%d`, `%d/%m/%Y` and `%d %b %Y`, trying each in turn. Never guess a date you can\'t read: return `None` so someone can look at it.',
+    starter:
+      'from datetime import datetime\n\n\ndef to_iso(texts):\n    # Your code here\n    return []\n\n\nif __name__ == "__main__":\n    print(to_iso(["2025-04-03", "03/04/2025", "3 Apr 2025", "soon"]))\n',
+    tests: [
+      t(['2025-04-03', '2025-04-03', '2025-04-03', null], ['2025-04-03', '03/04/2025', '3 Apr 2025', 'soon']),
+      t([], []),
+      t(['2024-12-31'], [' 31/12/2024 ']),
+      t([null, '2026-01-09'], ['2026-13-01', '9 Jan 2026']),
+    ],
+    hidden: [t([null], ['']), t(['2020-02-29'], ['29/02/2020']), t([null], ['31/02/2021'])],
+  },
+  {
+    id: 'conversion-lift',
+    title: 'Lift of an A/B test',
+    topic: 'A/B tests',
+    module: 'analytics',
+    article: 'hypothesis-testing-and-ab-tests',
+    difficulty: 'Easy',
+    fn: 'lift',
+    prompt:
+      'Version A had `a_users` visitors and `a_conv` conversions; version B had `b_users` and `b_conv`. Return the relative lift of B over A in percent, `(rate_b - rate_a) / rate_a * 100`, rounded to 1 decimal place with `round`.\n\nReturn `None` when either group has no visitors or A\'s conversion rate is 0, since the lift is then undefined.',
+    starter:
+      'def lift(a_users, a_conv, b_users, b_conv):\n    # Your code here\n    return None\n\n\nif __name__ == "__main__":\n    print(lift(1000, 50, 1000, 60))  # expect 20.0\n',
+    tests: [t(20, 1000, 50, 1000, 60), t(-50, 200, 20, 200, 10), t(null, 100, 0, 100, 5), t(null, 0, 0, 10, 1)],
+    hidden: [t(0, 500, 25, 1000, 50), t(12.5, 800, 40, 800, 45), t(null, 10, 1, 0, 0)],
+  },
+  {
+    id: 'precision-recall',
+    title: 'Precision and recall',
+    topic: 'Model evaluation',
+    module: 'ml',
+    article: 'evaluation-metrics',
+    difficulty: 'Easy',
+    fn: 'precision_recall',
+    prompt:
+      '`actual` and `predicted` are lists of 0s and 1s of the same length, where 1 means "positive". Return `[precision, recall]`, each rounded to 3 decimal places.\n\nPrecision is true positives divided by everything predicted positive; recall is true positives divided by everything actually positive. When a denominator is 0, that value is `0.0`.',
+    starter:
+      'def precision_recall(actual, predicted):\n    # Your code here\n    return [0.0, 0.0]\n\n\nif __name__ == "__main__":\n    print(precision_recall([1, 0, 1, 1], [1, 1, 0, 1]))  # expect [0.667, 0.667]\n',
+    tests: [t([0.667, 0.667], [1, 0, 1, 1], [1, 1, 0, 1]), t([1, 0.5], [1, 1, 0, 0], [1, 0, 0, 0]), t([0, 0], [0, 0, 0], [0, 0, 0]), t([0, 0], [1, 1], [0, 0])],
+    hidden: [t([0.5, 1], [1, 0], [1, 1]), t([1, 1], [1], [1]), t([0.333, 1], [0, 1, 0], [1, 1, 1])],
+  },
+  {
+    id: 'latest-records',
+    title: 'Keep the latest version of each record',
+    topic: 'Data quality',
+    module: 'data-eng',
+    article: 'data-quality-and-sql',
+    difficulty: 'Medium',
+    fn: 'latest',
+    prompt:
+      'A change feed sent some records more than once. Each record is a dictionary with an `id` and an `updated` time as an ISO text such as `"2026-03-01T10:00:00"`, which sorts correctly as text. Keep one record per `id`: the one with the latest `updated`. When two copies have the same `updated`, keep the one that came later in the list.\n\nReturn the kept records sorted by `id`. Re-running a load on its own output must change nothing, which is what makes it idempotent.',
+    starter:
+      'def latest(records):\n    # Your code here\n    return records\n\n\nif __name__ == "__main__":\n    print(latest([{"id": 2, "updated": "2026-01-02"}, {"id": 2, "updated": "2026-01-01"}]))\n',
+    tests: [
+      t([{ id: 2, updated: '2026-01-02' }], [{ id: 2, updated: '2026-01-02' }, { id: 2, updated: '2026-01-01' }]),
+      t([], []),
+      t([{ id: 1, updated: 'b', v: 2 }, { id: 3, updated: 'a', v: 1 }], [{ id: 3, updated: 'a', v: 1 }, { id: 1, updated: 'a', v: 1 }, { id: 1, updated: 'b', v: 2 }]),
+      t([{ id: 5, updated: 'x', v: 'new' }], [{ id: 5, updated: 'x', v: 'old' }, { id: 5, updated: 'x', v: 'new' }]),
+    ],
+    hidden: [
+      t([{ id: 1, updated: '2026-05-01' }, { id: 2, updated: '2026-04-01' }], [{ id: 2, updated: '2026-04-01' }, { id: 1, updated: '2026-05-01' }]),
+      t([{ id: 'a', updated: '2026-02-10T09:00:00' }], [{ id: 'a', updated: '2026-02-10T09:00:00' }, { id: 'a', updated: '2026-02-09T23:59:59' }]),
+    ],
+  },
+  {
+    id: 'sliding-rate-limit',
+    title: 'A sliding-window rate limiter',
+    topic: 'Backend',
+    module: 'backend',
+    article: 'caching-and-performance',
+    difficulty: 'Medium',
+    fn: 'allowed',
+    prompt:
+      'Requests arrive at the times in `times` (seconds, in increasing order). A request is allowed when fewer than `limit` allowed requests happened in the `window` seconds before it, that is at times greater than `t - window`. Rejected requests do not count.\n\nReturn a list of `True` or `False`, one per request.',
+    starter:
+      'def allowed(times, limit, window):\n    # Your code here\n    return [True for _ in times]\n\n\nif __name__ == "__main__":\n    print(allowed([0, 1, 2, 3], 2, 10))  # expect [True, True, False, False]\n',
+    tests: [t([true, true, false, false], [0, 1, 2, 3], 2, 10), t([true, true, true], [0, 10, 20], 1, 10), t([], [], 3, 5), t([true, false, true], [0, 5, 10], 1, 10)],
+    hidden: [t([true, true, true, false, true], [0, 1, 2, 3, 11], 3, 10), t([true, false, false], [5, 5, 5], 1, 1), t([true, true], [0, 0.5], 2, 1)],
+  },
+  {
+    id: 'server-error-rate',
+    title: 'Error rate from access logs',
+    topic: 'Observability',
+    module: 'devops',
+    article: 'observability-and-sre',
+    difficulty: 'Easy',
+    fn: 'error_rate',
+    prompt:
+      'Each line of `lines` looks like `"GET /orders 200 35ms"`: method, path, status code and time. Return the share of requests with a 5xx status (500 to 599) as a percentage rounded to 1 decimal place. Skip lines that do not have four parts or whose status is not a number. Return `0.0` when no line counts.',
+    starter:
+      'def error_rate(lines):\n    # Your code here\n    return 0.0\n\n\nif __name__ == "__main__":\n    print(error_rate(["GET / 200 5ms", "POST /pay 503 900ms"]))  # expect 50.0\n',
+    tests: [t(50, ['GET / 200 5ms', 'POST /pay 503 900ms']), t(0, []), t(33.3, ['GET /a 500 1ms', 'GET /b 404 2ms', 'GET /c 200 3ms']), t(0, ['garbage', 'GET /x abc 1ms'])],
+    hidden: [t(100, ['PUT /x 599 1ms']), t(0, ['GET /x 600 1ms', 'GET /y 499 1ms']), t(25, ['GET /a 502 1ms', 'bad line', 'GET /b 200 1ms', 'GET /c 201 1ms', 'GET /d 204 1ms'])],
   },
 ];
 

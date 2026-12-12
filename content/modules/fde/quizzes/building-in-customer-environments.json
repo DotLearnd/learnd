@@ -1,0 +1,44 @@
+[
+  {
+    "q": "A sync job is re-run after a failure and creates duplicate records. What design prevents this?",
+    "options": ["Running the job less often", "Idempotent upserts keyed on a stable source id", "Deleting all records before each run", "Bigger page sizes"],
+    "answer": 1,
+    "why": "Idempotency means re-running produces the same result. Upserting on a stable key avoids duplicates."
+  },
+  {
+    "q": "One record in a load of 50,000 has an invalid date. What should the pipeline do?",
+    "options": ["Stop the whole load", "Silently drop the record", "Quarantine it with the reason, load the rest, and alert someone", "Guess a date"],
+    "answer": 2,
+    "why": "A quarantine keeps one bad row from blocking everything while keeping it visible for review."
+  },
+  {
+    "q": "Before building on a customer's data, what habit saves the most time?",
+    "options": ["Profiling it: row counts, nulls, distinct values, ranges and random samples, then asking about surprises", "Trusting the sample file they emailed", "Building the UI first", "Reading only the official documentation"],
+    "answer": 0,
+    "why": "Real data almost always differs from samples; profiling finds the surprises early."
+  },
+  {
+    "q": "Where should the customer's API credentials live?",
+    "options": ["In the code repository", "In a shared spreadsheet", "In a chat message to the team", "In a secrets manager, rotated when the project ends"],
+    "answer": 3,
+    "why": "Secrets in code, chat or sheets leak easily. A secrets manager with rotation limits exposure."
+  },
+  {
+    "q": "Requests to the customer's API seem to vanish. What is the best first debugging move?",
+    "options": ["Rewrite the integration", "Check logs at each hop to find where the request stops: did it leave, arrive, and what came back", "Blame the customer's network", "Increase timeouts to ten minutes"],
+    "answer": 1,
+    "why": "Finding the boundary where things break narrows the problem quickly."
+  },
+  {
+    "q": "The customer's deployment approval process is slow. What should an FDE do?",
+    "options": ["Deploy around it to save time", "Skip testing to compensate", "Follow it and plan for it, since going around it damages trust", "Ask the customer to remove it"],
+    "answer": 2,
+    "why": "Respecting the customer's processes is part of being trusted with their systems."
+  },
+  {
+    "q": "Which item matters most in a handover so the work keeps running?",
+    "options": ["A runbook explaining what runs, how to check it and how to fix common errors", "A list of every meeting held", "The FDE's personal notes only", "A slide deck of the original pitch"],
+    "answer": 0,
+    "why": "A runbook, with owners and monitoring, lets the customer operate the system without you."
+  }
+]

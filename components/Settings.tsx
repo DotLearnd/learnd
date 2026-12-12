@@ -94,6 +94,12 @@ function SettingsInner() {
         <h3>Goal</h3>
         <div className="group-title">Roles</div>
         <div className="chip-select">{ROLES.map(r => <button key={r.id} aria-pressed={p.roles.includes(r.id)} onClick={() => toggle('roles', r.id)}>{r.name}</button>)}</div>
+        {ROLES.filter(r => r.focuses && p.roles.includes(r.id)).map(r => (
+          <div key={r.id} className="focus-pick">
+            <div className="tiny muted" style={{ marginBottom: 6 }}>{r.name} focus</div>
+            <div className="chip-select" role="group" aria-label={`${r.name} focus`}>{r.focuses!.map(f => <button key={f.module} aria-pressed={p.extraModules.includes(f.module)} onClick={() => toggle('extraModules', f.module)}>{f.label}</button>)}</div>
+          </div>
+        ))}
         <div className="group-title">Companies</div>
         <div className="chip-select">{COMPANIES.map(c => <button key={c.id} aria-pressed={p.companies.includes(c.id)} onClick={() => toggle('companies', c.id)}>{c.name}</button>)}</div>
         <div className="group-title">Extra subjects</div>

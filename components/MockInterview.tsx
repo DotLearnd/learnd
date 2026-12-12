@@ -18,7 +18,7 @@ const KINDS: { id: Kind; label: string; blurb: string }[] = [
   { id: 'system-design', label: 'System design', blurb: 'Design a large system: requirements, scale, data, trade-offs.' },
   { id: 'lld', label: 'Low-level design', blurb: 'Classes, interfaces and patterns for a small system.' },
   { id: 'behavioural', label: 'Behavioural', blurb: 'Stories from your past, STAR format, Amazon Leadership Principles.' },
-  { id: 'role', label: 'Role-specific', blurb: 'Technical questions for one of the 14 roles.' },
+  { id: 'role', label: 'Role-specific', blurb: 'Technical questions for one of the 9 roles.' },
   { id: 'hr', label: 'HR round', blurb: 'Motivation, salary, relocation, notice period, "why us".' },
 ];
 

@@ -1,0 +1,38 @@
+[
+  {
+    "q": "What best describes a forward deployed engineer?",
+    "options": ["A salesperson who gives demos", "A software engineer who works closely with specific customers to build what makes the product succeed for them", "An engineer who only answers support tickets", "A manager of a remote team"],
+    "answer": 1,
+    "why": "FDEs write real code and own customer outcomes, working close to a few important customers."
+  },
+  {
+    "q": "Compared with a solutions engineer, an FDE usually...",
+    "options": ["Builds production solutions and owns the customer's results after the sale", "Only joins before the contract is signed", "Never writes code", "Works only on the core product"],
+    "answer": 0,
+    "why": "Solutions engineers mainly support the sale; FDEs deliver and stay accountable for outcomes."
+  },
+  {
+    "q": "You've built the same connector for five customers. What is the FDE move?",
+    "options": ["Keep building it by hand for every new customer", "Stop supporting it", "Hide it from the product team", "Push the core product team to make it a standard feature"],
+    "answer": 3,
+    "why": "FDEs feed repeated needs back into the product so later customers get them for free."
+  },
+  {
+    "q": "Which measure best shows an FDE engagement worked?",
+    "options": ["Lines of code written", "Number of meetings held", "A measurable change for the customer, such as hours saved or cases closed, with users actually adopting it", "How complex the integration was"],
+    "answer": 2,
+    "why": "FDEs are judged on outcomes, not output."
+  },
+  {
+    "q": "Requirements from the customer are vague. What should an FDE do first?",
+    "options": ["Wait until requirements are complete", "Build every possible feature", "Refuse the work", "Turn the goal into a small first version for one workflow, ship it and improve with feedback"],
+    "answer": 3,
+    "why": "Starting small and visible turns ambiguity into learning quickly."
+  },
+  {
+    "q": "Why is the FDE role growing fast at AI companies?",
+    "options": ["Getting AI products to work inside real companies depends on messy data, existing systems and changing needs", "AI products need no integration", "AI companies don't have product teams", "Customers prefer fewer engineers"],
+    "answer": 0,
+    "why": "The gap between a demo and daily use is mostly integration and data work, which FDEs close."
+  }
+]

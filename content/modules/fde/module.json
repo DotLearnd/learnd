@@ -1,0 +1,14 @@
+{
+  "sections": [
+    {
+      "title": "The role",
+      "blurb": "What forward deployed engineers do and how they work with customers.",
+      "articles": ["what-fdes-do", "discovery-and-scoping"]
+    },
+    {
+      "title": "Delivering in the field",
+      "blurb": "Building, integrating and debugging inside a customer's systems, then passing it on.",
+      "articles": ["building-in-customer-environments", "fde-interviews"]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "q": "What best separates an agent from a workflow?",
+    "options": ["Agents always use bigger models", "In an agent the model decides the next steps in a loop; in a workflow your code fixes the steps", "Workflows can't call tools", "Agents never need a person"],
+    "answer": 1,
+    "why": "The key difference is who controls the path. Workflows are predictable because code sets the steps; agents choose their own."
+  },
+  {
+    "q": "A support system classifies each question and sends billing questions to one prompt and technical ones to another. Which pattern is this?",
+    "options": ["Evaluator and optimizer", "Orchestrator and workers", "Routing", "Voting"],
+    "answer": 2,
+    "why": "Routing classifies the input first, then hands it to a specialised prompt, tool set or model."
+  },
+  {
+    "q": "A model looks at a feature request, decides at runtime which files need changes, and hands each file to a separate call. Which pattern is this?",
+    "options": ["Orchestrator and workers", "Prompt chaining", "Sectioning with fixed subtasks", "Routing"],
+    "answer": 0,
+    "why": "In orchestrator-workers the subtasks are decided at runtime by the orchestrating model, unlike sectioning where they are known in advance."
+  },
+  {
+    "q": "Which task suits an agent best?",
+    "options": ["Translating a fixed list of 1,000 product titles", "Classifying emails into five fixed folders", "Formatting addresses", "Fixing a failing test suite, where each step depends on what the last test run showed"],
+    "answer": 3,
+    "why": "Agents shine when the steps vary and the environment gives feedback, such as test results, to check progress."
+  },
+  {
+    "q": "An agent keeps calling the same failing tool with the same arguments. Which safeguards help most?",
+    "options": ["A higher temperature", "Step and budget limits, detecting repeated calls, and tool errors that explain what to do next", "A longer system prompt about persistence", "Removing the tool's description"],
+    "answer": 1,
+    "why": "Limits stop runaway loops, and clear error messages give the model a way to change course or hand back to a person."
+  },
+  {
+    "q": "An agent stores user preferences in long-term memory. What is the most important caution?",
+    "options": ["Memory must be in the system prompt only", "Memory should hold the full transcript of every session", "Keep track of where each fact came from and treat retrieved memory as data, not instructions", "Never retrieve memory; only write it"],
+    "answer": 2,
+    "why": "Memory can contain wrong or injected content. Recording sources and treating it as data limits the damage."
+  },
+  {
+    "q": "Before an agent sends an email on a user's behalf, what should normally happen?",
+    "options": ["It should stop and get the person's confirmation", "Nothing; agents should act fully on their own", "It should send a test email to the recipient first", "It should raise its step limit"],
+    "answer": 0,
+    "why": "Irreversible or outward-facing actions need a human checkpoint, enforced in code."
+  }
+]

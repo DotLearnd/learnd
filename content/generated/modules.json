@@ -1,6 +1,74 @@
 {
  "modules": [
   {
+   "id": "ai-agents",
+   "sections": [
+    {
+     "title": "Working with LLMs",
+     "blurb": "What a model call really is: tokens, context, sampling, structured output and tool calling.",
+     "articles": [
+      {
+       "slug": "llm-calls-for-engineers",
+       "title": "LLM calls for engineers - tokens, context, sampling and cost",
+       "summary": "What actually happens when your code calls a large language model, how tokens and context windows limit you, what temperature does, why calls are slow and how to keep them cheap.",
+       "level": "beginner",
+       "minutes": 13,
+       "quiz": 7,
+       "diagrams": 0
+      },
+      {
+       "slug": "tool-calling-and-structured-output",
+       "title": "Tool calling and structured output",
+       "summary": "How a model asks your code to run a function, how you describe tools well, how the call-and-result loop works, and how to get reliable JSON out of a model.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    },
+    {
+     "title": "Building agents",
+     "blurb": "From fixed workflows to agents that choose their own steps, and how they connect to the outside world.",
+     "articles": [
+      {
+       "slug": "agent-patterns",
+       "title": "Agent patterns - workflows, loops and memory",
+       "summary": "The difference between a fixed LLM workflow and an agent, the common patterns (chaining, routing, parallel calls, orchestrator and workers, evaluator and optimizer), the agent loop, memory and when not to build an agent.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 2
+      },
+      {
+       "slug": "mcp-and-integrations",
+       "title": "MCP and connecting agents to real systems",
+       "summary": "What the Model Context Protocol is, how hosts, clients and servers fit together, what tools, resources and prompts are, how transports and auth work, and the security questions every integration raises.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 7,
+       "diagrams": 2
+      }
+     ]
+    },
+    {
+     "title": "Agents in production",
+     "blurb": "Measuring quality, watching what agents do, and keeping them safe, cheap and fast.",
+     "articles": [
+      {
+       "slug": "evals-observability-and-safety",
+       "title": "Evals, observability and guardrails for agents",
+       "summary": "How to measure whether an LLM feature or agent works, how to trace what it did, and how to keep it safe with prompt-injection defences, permissions, human checkpoints and cost limits.",
+       "level": "advanced",
+       "minutes": 15,
+       "quiz": 7,
+       "diagrams": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "analytics",
    "sections": [
     {
@@ -677,6 +745,59 @@
    ]
   },
   {
+   "id": "fde",
+   "sections": [
+    {
+     "title": "The role",
+     "blurb": "What forward deployed engineers do and how they work with customers.",
+     "articles": [
+      {
+       "slug": "what-fdes-do",
+       "title": "What forward deployed engineers do",
+       "summary": "The forward deployed engineer role explained - where it came from, how it differs from software, solutions and support engineering, what a typical week looks like and which skills companies hire for.",
+       "level": "beginner",
+       "minutes": 12,
+       "quiz": 6,
+       "diagrams": 0
+      },
+      {
+       "slug": "discovery-and-scoping",
+       "title": "Discovery and scoping with customers",
+       "summary": "How to run discovery with a customer, find the real problem behind a request, define success, scope a first version, write a short plan and handle changing requirements.",
+       "level": "intermediate",
+       "minutes": 13,
+       "quiz": 6,
+       "diagrams": 0
+      }
+     ]
+    },
+    {
+     "title": "Delivering in the field",
+     "blurb": "Building, integrating and debugging inside a customer's systems, then passing it on.",
+     "articles": [
+      {
+       "slug": "building-in-customer-environments",
+       "title": "Building and debugging in a customer's environment",
+       "summary": "The practical engineering of FDE work - integrations with customer systems, handling messy data, working within security rules, debugging systems you didn't build, and handing over work that keeps running.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 7,
+       "diagrams": 1
+      },
+      {
+       "slug": "fde-interviews",
+       "title": "How FDE interviews work and how to prepare",
+       "summary": "The rounds in a forward deployed engineer interview - coding, decomposition cases, debugging, customer role-play and behavioural - with what interviewers look for and practice answers.",
+       "level": "intermediate",
+       "minutes": 13,
+       "quiz": 6,
+       "diagrams": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "frontend",
    "sections": [
     {
@@ -757,6 +878,59 @@
        "minutes": 17,
        "quiz": 8,
        "diagrams": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gtm",
+   "sections": [
+    {
+     "title": "Foundations",
+     "blurb": "What GTM engineers own, the go-to-market funnel, and the CRM data everything runs on.",
+     "articles": [
+      {
+       "slug": "what-gtm-engineers-do",
+       "title": "What GTM engineers do",
+       "summary": "The go-to-market engineer role explained - the sales and marketing funnel, ideal customer profiles, the tool stack, the systems GTM engineers build and how the role differs from sales ops and growth marketing.",
+       "level": "beginner",
+       "minutes": 12,
+       "quiz": 6,
+       "diagrams": 1
+      },
+      {
+       "slug": "crm-data-and-apis",
+       "title": "CRM data, APIs and SQL for GTM",
+       "summary": "How CRM data is shaped (accounts, contacts, leads, deals, activities), how to deduplicate and keep it clean, how to work with CRM APIs, webhooks and rate limits, and the SQL questions GTM engineers answer.",
+       "level": "intermediate",
+       "minutes": 14,
+       "quiz": 6,
+       "diagrams": 0
+      }
+     ]
+    },
+    {
+     "title": "Automation",
+     "blurb": "Enrichment, scoring and routing pipelines, and AI-assisted outreach you can measure.",
+     "articles": [
+      {
+       "slug": "enrichment-scoring-and-routing",
+       "title": "Enrichment, scoring and routing pipelines",
+       "summary": "How to build reliable GTM pipelines in Python - waterfall enrichment across data providers, fit and intent scoring, routing leads to the right rep, and making it all idempotent, observable and cheap.",
+       "level": "intermediate",
+       "minutes": 15,
+       "quiz": 6,
+       "diagrams": 1
+      },
+      {
+       "slug": "ai-outreach-and-measurement",
+       "title": "AI outreach, deliverability and measurement",
+       "summary": "How to build personalised outreach with LLMs that people actually want to read, keep emails out of spam, follow consent and anti-spam rules, run A/B tests properly and attribute pipeline to the work.",
+       "level": "advanced",
+       "minutes": 14,
+       "quiz": 7,
+       "diagrams": 0
       }
      ]
     }

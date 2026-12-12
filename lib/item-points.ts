@@ -5,6 +5,7 @@
 import { ALL_ITEMS, ARTICLES, POINTS, keyFor, pointsForItem } from './dsa';
 import { MODULE_CONTENT, moduleKey } from './modules';
 import { PY_EXERCISES, pointsForPyKey } from './py-exercises';
+import { finalKey, finalLength } from './course';
 
 export type ItemKind = 'article' | 'concept' | 'problem' | 'quiz' | 'placement' | 'python';
 
@@ -45,6 +46,11 @@ export function itemPoints(): ItemPoints[] {
         add({ key: moduleKey.article(m.id, a.slug), kind: 'article', points: POINTS.article, max: null });
         if (a.quiz > 0) add({ key: moduleKey.quiz(m.id, a.slug), kind: 'quiz', points: POINTS.quizCorrect, max: a.quiz });
       }
+  // Each course's final test is scored like a quiz.
+  for (const m of MODULE_CONTENT) {
+    const n = finalLength(m.id);
+    if (n > 0) add({ key: finalKey(m.id), kind: 'quiz', points: POINTS.quizCorrect, max: n });
+  }
   // The placement quiz stores a score out of 100.
   add({ key: 'placement', kind: 'placement', points: POINTS.placement, max: 100 });
   for (const e of PY_EXERCISES) add({ key: `py:${e.id}`, kind: 'python', points: pointsForPyKey(`py:${e.id}`), max: null });
